@@ -15,13 +15,6 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { useViewportHeight } from "@/hooks/useViewportHeight";
-import {
-  getStableViewportHeight,
-  isLikelyMobileBrowserChromeResize,
-  refreshStableViewport,
-  shouldIgnoreMobileViewportResize,
-  shouldUseNativeMobileScroll,
-} from "@/lib/viewport";
 import { LenisContext } from "@/components/common/LenisContext";
 import BlurScrollRoot from "@/components/animations/BlurScrollRoot";
 import { CursorProvider } from "@/components/cursor/CursorContext";
@@ -32,12 +25,14 @@ CustomEase.create("hop", ".87, 0, .13, 1");
 CustomEase.create("common", ".23, .65, .74, 1.09");
 CustomEase.create("custom", ".23, .65, .74, 1.09");
 
-ScrollTrigger.config({
-  ignoreMobileResize: true,
-  autoRefreshEvents: "visibilitychange,DOMContentLoaded,load",
-});
-
 let pageTransitionRevealCompleted = false;
+
+function isMobileTouch(): boolean {
+  return (
+    "ontouchstart" in window &&
+    window.matchMedia("(max-width: 1024px)").matches
+  );
+}
 
 export default function TemplateRuntimeProvider({
   children,
@@ -53,12 +48,6 @@ export default function TemplateRuntimeProvider({
   const isFirstPathRef = useRef(true);
 
   useEffect(() => {
-    const useNativeMobileScroll = shouldUseNativeMobileScroll();
-    document.documentElement.classList.toggle(
-      "native-mobile-scroll",
-      useNativeMobileScroll,
-    );
-
     const transitionEl = pageTransitionRef.current;
     let transitionTween: gsap.core.Tween | null = null;
     if (transitionEl) {
@@ -77,28 +66,12 @@ export default function TemplateRuntimeProvider({
       }
     }
 
-    const prevScrollTriggerDefaults = (
-      ScrollTrigger.defaults as unknown as () => ScrollTrigger.StaticVars
-    )();
-
-    ScrollTrigger.defaults({
-      ...prevScrollTriggerDefaults,
-      scroller: document.documentElement,
-      pinType: useNativeMobileScroll
-        ? "transform"
-        : document.documentElement.style.transform
-          ? "transform"
-          : "fixed",
-    });
-
+    const useNormalizedScroll = isMobileTouch();
     let instance: Lenis | null = null;
     let tickerFn: ((time: number) => void) | null = null;
 
-    if (useNativeMobileScroll) {
-      // JS-driven scroll prevents iOS Safari URL bar from toggling on direction change.
-      ScrollTrigger.normalizeScroll({
-        allowNestedScroll: true,
-      });
+    if (useNormalizedScroll) {
+      ScrollTrigger.normalizeScroll({ allowNestedScroll: true });
     } else {
       instance = new Lenis();
       lenisRef.current = instance;
@@ -123,14 +96,22 @@ export default function TemplateRuntimeProvider({
             top: 0,
             left: 0,
             width: window.innerWidth,
-            height: getStableViewportHeight(),
+            height: window.innerHeight,
           };
         },
-        pinType: document.documentElement.style.transform
-          ? "transform"
-          : "fixed",
+        pinType: document.documentElement.style.transform ? "transform" : "fixed",
       });
+    }
 
+    const prevScrollTriggerDefaults = (
+      ScrollTrigger.defaults as unknown as () => ScrollTrigger.StaticVars
+    )();
+    ScrollTrigger.defaults({
+      ...prevScrollTriggerDefaults,
+      scroller: document.documentElement,
+    });
+
+    if (instance) {
       tickerFn = (time: number) => {
         instance?.raf(time * 1000);
       };
@@ -148,44 +129,8 @@ export default function TemplateRuntimeProvider({
 
     void document.fonts.ready.then(() => ScrollTrigger.refresh());
 
-    let lastWidth = window.innerWidth;
-    let lastHeight = window.innerHeight;
-
-    const onResize = () => {
-      if (isLikelyMobileBrowserChromeResize(lastWidth, lastHeight)) {
-        return;
-      }
-
-      const widthChanged = window.innerWidth !== lastWidth;
-      const heightChanged = window.innerHeight !== lastHeight;
-      lastWidth = window.innerWidth;
-      lastHeight = window.innerHeight;
-
-      if (shouldIgnoreMobileViewportResize()) {
-        if (widthChanged) {
-          refreshStableViewport();
-          ScrollTrigger.refresh();
-        }
-        return;
-      }
-
-      if (widthChanged || heightChanged) {
-        refreshStableViewport();
-        ScrollTrigger.refresh();
-      }
-    };
-
-    const onOrientationChange = () => {
-      requestAnimationFrame(() => {
-        lastWidth = window.innerWidth;
-        lastHeight = window.innerHeight;
-        refreshStableViewport();
-        ScrollTrigger.refresh();
-      });
-    };
-
+    const onResize = () => ScrollTrigger.refresh();
     window.addEventListener("resize", onResize);
-    window.addEventListener("orientationchange", onOrientationChange);
 
     const onPageShow = (event: PageTransitionEvent) => {
       const navEntry = performance.getEntriesByType("navigation")[0] as
@@ -206,10 +151,8 @@ export default function TemplateRuntimeProvider({
       cancelAnimationFrame(lenisStateRafId);
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("orientationchange", onOrientationChange);
       window.removeEventListener("pageshow", onPageShow);
       window.history.scrollRestoration = prevScrollRestoration;
-      document.documentElement.classList.remove("native-mobile-scroll");
       ScrollTrigger.normalizeScroll(false);
       ScrollTrigger.getAll().forEach((st) => st.kill());
       ScrollTrigger.defaults(prevScrollTriggerDefaults);

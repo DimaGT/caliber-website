@@ -1,33 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
-import {
-  captureStableViewport,
-  refreshStableViewport,
-  shouldIgnoreMobileViewportResize,
-} from "@/lib/viewport";
 
-/** Sets a stable `--vh` on the root element (ignores mobile URL bar resize on scroll). */
+/** Sets `--vh` on the root element (same as `mxdViewportHeight` in app.js). */
 export function useViewportHeight(): void {
   useEffect(() => {
-    captureStableViewport();
-
-    const onResize = () => {
-      if (shouldIgnoreMobileViewportResize()) return;
-      refreshStableViewport();
+    const root = document.documentElement;
+    const setVH = () => {
+      const vh = window.innerHeight * 0.01;
+      root.style.setProperty("--vh", `${vh}px`);
     };
-
-    const onOrientationChange = () => {
-      requestAnimationFrame(() => {
-        refreshStableViewport();
-      });
-    };
-
-    window.addEventListener("resize", onResize);
-    window.addEventListener("orientationchange", onOrientationChange);
+    setVH();
+    window.addEventListener("resize", setVH);
+    window.addEventListener("orientationchange", setVH);
     return () => {
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("orientationchange", onOrientationChange);
+      window.removeEventListener("resize", setVH);
+      window.removeEventListener("orientationchange", setVH);
     };
   }, []);
 }

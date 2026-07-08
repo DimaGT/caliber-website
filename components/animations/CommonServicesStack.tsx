@@ -17,7 +17,6 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText.js";
-import { getStableViewportHeight } from "@/lib/viewport";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -180,7 +179,7 @@ export default function CommonServicesStack({
       splits: SplitTextInstance[],
     ) {
       if (!cardList.length) return;
-      const vh = getStableViewportHeight();
+      const vh = window.innerHeight;
       const revealY = vh * 0.4;
       cardList.forEach((card, i) => {
         const lines = splits[i]?.lines;
@@ -276,7 +275,7 @@ export default function CommonServicesStack({
         const pinSt = ScrollTrigger.create({
           trigger: card,
           start: "top top",
-          end: isLast ? `+=${getStableViewportHeight()}px` : "top top",
+          end: isLast ? "+=100vh" : "top top",
           endTrigger: isLast ? undefined : lastCard,
           pin: true,
           pinSpacing: isLast,

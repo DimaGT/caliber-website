@@ -17,7 +17,6 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText.js";
-import { getStableViewportHeight } from "@/lib/viewport";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -123,7 +122,7 @@ export default function CommonHero3DImages({
 
     const getRuntime = () => {
       const screenWidth = window.innerWidth;
-      const screenHeight = getStableViewportHeight();
+      const screenHeight = window.innerHeight;
       const isMobile = screenWidth < 768;
       const scatterMultiplier = isMobile ? 2.5 : 0.5;
       const scaleMultiplier = isMobile ? 4 : 2;
@@ -152,7 +151,7 @@ export default function CommonHero3DImages({
     const trigger = ScrollTrigger.create({
       trigger: container,
       start: "top top",
-      end: `+=${getStableViewportHeight() * 10}px`,
+      end: `+=${window.innerHeight * 10}px`,
       pin: true,
       pinSpacing: true,
       scrub: 1,
