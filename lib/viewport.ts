@@ -43,6 +43,14 @@ export function getStableViewportWidth(): number {
   return window.innerWidth;
 }
 
+/**
+ * Mobile/touch layouts where native scroll + browser chrome must be stabilized
+ * (Lenis off, ScrollTrigger.normalizeScroll on).
+ */
+export function shouldUseNativeMobileScroll(): boolean {
+  return shouldIgnoreMobileViewportResize();
+}
+
 /** Touch layouts where scroll-driven URL bar resize should be ignored. */
 export function shouldIgnoreMobileViewportResize(): boolean {
   if (typeof window === "undefined") return false;
@@ -62,3 +70,4 @@ export function isLikelyMobileBrowserChromeResize(
   const heightDelta = Math.abs(window.innerHeight - prevHeight);
   return heightDelta > 0 && heightDelta < 200;
 }
+

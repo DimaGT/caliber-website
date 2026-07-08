@@ -53,6 +53,11 @@
  * URL bar does not resize heroes, pinned stacks, or clip-path scroll sections.
  */
 @media (max-width: 1024px) and (hover: none) {
+  html.native-mobile-scroll,
+  html.native-mobile-scroll body {
+    overscroll-behavior-y: none;
+  }
+
   .mxd-hero-02,
   .mxd-hero-fullheight,
   .mxd-hero-04__wrap,

@@ -5,6 +5,11 @@ import { useEffect, type RefObject } from "react";
 
 const THRESHOLD = 10;
 
+function getScrollY(lenis: Lenis | null): number {
+  if (lenis) return lenis.animatedScroll;
+  return window.scrollY || document.documentElement.scrollTop;
+}
+
 /** Hides header past scroll offset (Lenis-aware, replaces jQuery scroll on `.mxd-header`). */
 export function useHeaderScrollHidden(
   headerRef: RefObject<HTMLElement | null>,
@@ -12,10 +17,10 @@ export function useHeaderScrollHidden(
 ): void {
   useEffect(() => {
     const el = headerRef.current;
-    if (!el || !lenis) return;
+    if (!el) return;
 
     const sync = () => {
-      if (lenis.animatedScroll > THRESHOLD) {
+      if (getScrollY(lenis) > THRESHOLD) {
         el.classList.add("is-hidden");
       } else {
         el.classList.remove("is-hidden");
@@ -23,9 +28,17 @@ export function useHeaderScrollHidden(
     };
 
     sync();
-    const unsub = lenis.on("scroll", sync);
+
+    if (lenis) {
+      const unsub = lenis.on("scroll", sync);
+      return () => {
+        unsub();
+      };
+    }
+
+    window.addEventListener("scroll", sync, { passive: true });
     return () => {
-      unsub();
+      window.removeEventListener("scroll", sync);
     };
   }, [headerRef, lenis]);
 }

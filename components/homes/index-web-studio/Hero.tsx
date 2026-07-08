@@ -12,6 +12,7 @@ import CommonLoadAnimation, {
 } from "@/components/animations/CommonLoadAnimation";
 import TextScramble from "@/components/animations/TextScramble";
 import SmoothAnchorLink from "@/components/common/SmoothAnchorLink";
+import { getStableViewportHeight } from "@/lib/viewport";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -85,7 +86,7 @@ export default function Hero() {
     const st = ScrollTrigger.create({
       trigger: stickySection,
       start: "top top",
-      end: () => `+=${window.innerHeight * (slideCount - 0.5)}`,
+      end: () => `+=${getStableViewportHeight() * (slideCount - 0.5)}`,
       scrub: true,
       pin: true,
       pinSpacing: true,

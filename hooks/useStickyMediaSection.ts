@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, type RefObject } from "react";
+import { getStableViewportHeight } from "@/lib/viewport";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -101,10 +102,10 @@ export function useStickyMediaSection({
     };
 
     const computeTotalScroll = () =>
-      steps * (window.innerHeight || document.documentElement.clientHeight);
+      steps * getStableViewportHeight();
 
     const applySectionHeight = (totalScroll: number) => {
-      const stickyH = sticky.getBoundingClientRect().height || window.innerHeight;
+      const stickyH = sticky.getBoundingClientRect().height || getStableViewportHeight();
       section.style.minHeight = `${stickyH + totalScroll}px`;
     };
 

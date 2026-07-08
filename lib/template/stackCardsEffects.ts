@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText.js";
+import { getStableViewportHeight } from "@/lib/viewport";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -158,7 +159,7 @@ export function initStackCardsEffects(refs: StackCardsRefs): () => void {
   let introRevealed = false;
 
   const updateClip = (progress: number) => {
-    const cutY = ((window.innerHeight - baseSize) / 2) * (1 - progress);
+    const cutY = ((getStableViewportHeight() - baseSize) / 2) * (1 - progress);
     const cutX = ((window.innerWidth - baseSize) / 2) * (1 - progress);
     gsap.set(introImageWrapper, {
       clipPath: `inset(${cutY}px ${cutX}px ${cutY}px ${cutX}px)`,
@@ -212,7 +213,7 @@ export function initStackCardsEffects(refs: StackCardsRefs): () => void {
       ScrollTrigger.create({
         trigger: card,
         start: "top top",
-        end: isLastCard ? "+=100vh" : "top top",
+        end: isLastCard ? `+=${getStableViewportHeight()}px` : "top top",
         endTrigger: isLastCard ? undefined : cards[cards.length - 1],
         pin: true,
         pinSpacing: isLastCard,

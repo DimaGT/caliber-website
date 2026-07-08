@@ -20,6 +20,7 @@ import {
   isLikelyMobileBrowserChromeResize,
   refreshStableViewport,
   shouldIgnoreMobileViewportResize,
+  shouldUseNativeMobileScroll,
 } from "@/lib/viewport";
 import { LenisContext } from "@/components/common/LenisContext";
 import BlurScrollRoot from "@/components/animations/BlurScrollRoot";
@@ -52,6 +53,12 @@ export default function TemplateRuntimeProvider({
   const isFirstPathRef = useRef(true);
 
   useEffect(() => {
+    const useNativeMobileScroll = shouldUseNativeMobileScroll();
+    document.documentElement.classList.toggle(
+      "native-mobile-scroll",
+      useNativeMobileScroll,
+    );
+
     const transitionEl = pageTransitionRef.current;
     let transitionTween: gsap.core.Tween | null = null;
     if (transitionEl) {
@@ -70,48 +77,66 @@ export default function TemplateRuntimeProvider({
       }
     }
 
-    const instance = new Lenis();
-    lenisRef.current = instance;
-    instance.on("scroll", ScrollTrigger.update);
-
-    ScrollTrigger.scrollerProxy(document.documentElement, {
-      scrollTop(value) {
-        const l = lenisRef.current;
-        if (!l) {
-          if (arguments.length) {
-            window.scrollTo(0, value as number);
-          }
-          return window.pageYOffset || document.documentElement.scrollTop;
-        }
-        if (arguments.length) {
-          l.scrollTo(value ?? 0, { immediate: true });
-        }
-        return l.scroll;
-      },
-      getBoundingClientRect() {
-        return {
-          top: 0,
-          left: 0,
-          width: window.innerWidth,
-          height: getStableViewportHeight(),
-        };
-      },
-      pinType: document.documentElement.style.transform ? "transform" : "fixed",
-    });
-
     const prevScrollTriggerDefaults = (
       ScrollTrigger.defaults as unknown as () => ScrollTrigger.StaticVars
     )();
+
     ScrollTrigger.defaults({
       ...prevScrollTriggerDefaults,
       scroller: document.documentElement,
+      pinType: useNativeMobileScroll
+        ? "transform"
+        : document.documentElement.style.transform
+          ? "transform"
+          : "fixed",
     });
 
-    const tickerFn = (time: number) => {
-      instance.raf(time * 1000);
-    };
-    gsap.ticker.add(tickerFn);
-    gsap.ticker.lagSmoothing(0);
+    let instance: Lenis | null = null;
+    let tickerFn: ((time: number) => void) | null = null;
+
+    if (useNativeMobileScroll) {
+      // JS-driven scroll prevents iOS Safari URL bar from toggling on direction change.
+      ScrollTrigger.normalizeScroll({
+        allowNestedScroll: true,
+      });
+    } else {
+      instance = new Lenis();
+      lenisRef.current = instance;
+      instance.on("scroll", ScrollTrigger.update);
+
+      ScrollTrigger.scrollerProxy(document.documentElement, {
+        scrollTop(value) {
+          const l = lenisRef.current;
+          if (!l) {
+            if (arguments.length) {
+              window.scrollTo(0, value as number);
+            }
+            return window.pageYOffset || document.documentElement.scrollTop;
+          }
+          if (arguments.length) {
+            l.scrollTo(value ?? 0, { immediate: true });
+          }
+          return l.scroll;
+        },
+        getBoundingClientRect() {
+          return {
+            top: 0,
+            left: 0,
+            width: window.innerWidth,
+            height: getStableViewportHeight(),
+          };
+        },
+        pinType: document.documentElement.style.transform
+          ? "transform"
+          : "fixed",
+      });
+
+      tickerFn = (time: number) => {
+        instance?.raf(time * 1000);
+      };
+      gsap.ticker.add(tickerFn);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const lenisStateRafId = requestAnimationFrame(() => {
       setLenis(instance);
@@ -184,11 +209,15 @@ export default function TemplateRuntimeProvider({
       window.removeEventListener("orientationchange", onOrientationChange);
       window.removeEventListener("pageshow", onPageShow);
       window.history.scrollRestoration = prevScrollRestoration;
+      document.documentElement.classList.remove("native-mobile-scroll");
+      ScrollTrigger.normalizeScroll(false);
       ScrollTrigger.getAll().forEach((st) => st.kill());
       ScrollTrigger.defaults(prevScrollTriggerDefaults);
       lenisRef.current = null;
-      gsap.ticker.remove(tickerFn);
-      instance.destroy();
+      if (tickerFn) {
+        gsap.ticker.remove(tickerFn);
+      }
+      instance?.destroy();
     };
   }, []);
 
