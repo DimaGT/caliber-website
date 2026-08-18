@@ -8,7 +8,7 @@ export const aboutMeTestimonialSlides: TestimonialSliderSlide[] = [
     descriptionSpan:
       "and translated them into a beautifully designed, user-friendly website.",
     photoSrc: "/img/avatars/300x300_ava-02.webp",
-    photoAlt: "Azurio Template Example Image",
+    photoAlt: "CaliberSystems Template Example Image",
     name: "Ashley Cherry",
     rolePrefix: "SEO in",
     companyName: "Eye Candy",
@@ -19,7 +19,7 @@ export const aboutMeTestimonialSlides: TestimonialSliderSlide[] = [
     descriptionSpan:
       "He understood our vision and delivered a sleek, intuitive site that our clients love.",
     photoSrc: "/img/avatars/300x300_ava-05.webp",
-    photoAlt: "Azurio Template Example Image",
+    photoAlt: "CaliberSystems Template Example Image",
     name: "Lea Tomato",
     rolePrefix: "Senior designer in",
     companyName: "The Way",
@@ -31,7 +31,7 @@ export const aboutMeTestimonialSlides: TestimonialSliderSlide[] = [
     descriptionSpan:
       "We've received so much positive feedback from our customers already.",
     photoSrc: "/img/avatars/300x300_ava-04.webp",
-    photoAlt: "Azurio Template Example Image",
+    photoAlt: "CaliberSystems Template Example Image",
     name: "Patrick Pineapple",
     rolePrefix: "SEO in",
     companyName: "Instant Design",
@@ -42,7 +42,7 @@ export const aboutMeTestimonialSlides: TestimonialSliderSlide[] = [
     descriptionSpan:
       "He took the time to understand our business needs and translated them into a beautifully designed website.",
     photoSrc: "/img/avatars/300x300_ava-01.webp",
-    photoAlt: "Azurio Template Example Image",
+    photoAlt: "CaliberSystems Template Example Image",
     name: "John Lemon",
     rolePrefix: "Brand Manager in",
     companyName: "Instant Design",
@@ -54,22 +54,22 @@ export const teamTestimonialSlides: TestimonialSliderSlide[] = [
   {
     id: "team-ashley-cherry",
     descriptionLead:
-      "Azurio team took the time to understand our business needs",
+      "CaliberSystems team took the time to understand our business needs",
     descriptionSpan:
       "and translated them into a beautifully designed, user-friendly website.",
     photoSrc: "/img/avatars/300x300_ava-02.webp",
-    photoAlt: "Azurio Template Example Image",
+    photoAlt: "CaliberSystems Template Example Image",
     name: "Ashley Cherry",
     rolePrefix: "SEO in",
     companyName: "Eye Candy",
   },
   {
     id: "team-lea-tomato",
-    descriptionLead: "Azurio team nailed it!",
+    descriptionLead: "CaliberSystems team nailed it!",
     descriptionSpan:
       "They understood our vision and delivered a sleek, intuitive site that our clients love.",
     photoSrc: "/img/avatars/300x300_ava-05.webp",
-    photoAlt: "Azurio Template Example Image",
+    photoAlt: "CaliberSystems Template Example Image",
     name: "Lea Tomato",
     rolePrefix: "Senior designer in",
     companyName: "The Way",
@@ -81,18 +81,18 @@ export const teamTestimonialSlides: TestimonialSliderSlide[] = [
     descriptionSpan:
       "We've received so much positive feedback from our customers already.",
     photoSrc: "/img/avatars/300x300_ava-04.webp",
-    photoAlt: "Azurio Template Example Image",
+    photoAlt: "CaliberSystems Template Example Image",
     name: "Patrick Pineapple",
     rolePrefix: "SEO in",
     companyName: "Instant Design",
   },
   {
     id: "team-john-lemon",
-    descriptionLead: "Working with Azurio team was an absolute pleasure!",
+    descriptionLead: "Working with CaliberSystems team was an absolute pleasure!",
     descriptionSpan:
       "They took the time to understand our business needs and translated them into a beautifully designed, user-friendly website.",
     photoSrc: "/img/avatars/300x300_ava-01.webp",
-    photoAlt: "Azurio Template Example Image",
+    photoAlt: "CaliberSystems Template Example Image",
     name: "John Lemon",
     rolePrefix: "Brand Manager in",
     companyName: "Instant Design",

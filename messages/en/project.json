@@ -8,7 +8,7 @@
     "breadcrumbs": {
       "works": "Works"
     },
-    "name": "Azurio",
+    "name": "CaliberSystems",
     "subtitle": "Digital agency & personal portfolio",
     "subtitleAccent": "React Nextjs Template",
     "tags": {
@@ -24,14 +24,14 @@
   },
   "overview": {
     "label": "Overview",
-    "manifest": "Stand out and express your uniqueness with Azurio - a vibrant and minimal React Nextjs Template for creatives, studios and freelancers.",
+    "manifest": "Stand out and express your uniqueness with CaliberSystems - a vibrant and minimal React Nextjs Template for creatives, studios and freelancers.",
     "manifestAccent": "Impress your website visitors with a clean, stylish layout and stunning visuals.",
     "button": "See it live",
     "detailsLabel": "Project Details",
     "info": {
       "name": {
         "label": "Name:",
-        "value": "Azurio - digital agency & personal portfolio React Nextjs Template"
+        "value": "CaliberSystems - digital agency & personal portfolio React Nextjs Template"
       },
       "client": {
         "label": "Client:",
@@ -62,7 +62,7 @@
       },
       "2": {
         "name": "Branding",
-        "description": "The project relies on a minimal yet expressive identity that highlights Azurio's character. Carefully selected colors, type, and graphic accents reinforce recognition and visual cohesion."
+        "description": "The project relies on a minimal yet expressive identity that highlights CaliberSystems's character. Carefully selected colors, type, and graphic accents reinforce recognition and visual cohesion."
       },
       "3": {
         "name": "Web development",
@@ -72,7 +72,7 @@
   },
   "solution": {
     "label": "Solution",
-    "manifest": "Azurio was built using modern web technologies with a focus on flexibility.",
+    "manifest": "CaliberSystems was built using modern web technologies with a focus on flexibility.",
     "manifestAccent": "Clean React Nextjs structure, scalable CSS architecture and GSAP-powered animations create smooth interactions without sacrificing speed.",
     "stackLabel": "Tech stack",
     "stack": {
@@ -91,7 +91,7 @@
     }
   },
   "images": {
-    "alt": "Azurio Template Sample Image"
+    "alt": "CaliberSystems Template Sample Image"
   },
   "feedback": {
     "label": "Client's Feedback",
