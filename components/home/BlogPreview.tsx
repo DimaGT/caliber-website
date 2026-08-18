@@ -91,7 +91,7 @@ export default function BlogPreview() {
                       <InsightGridCard
                         key={post.slug}
                         post={post}
-                        autoPlayVideo={index === 1 ? "mobile" : false}
+                        autoPlayVideo={index === 1}
                         className={`col-12 col-lg-4 mxd-blog-item animate-card-3${index === posts.length - 1 ? " has-margin-bottom" : ""}`}
                       />
                     ))}
