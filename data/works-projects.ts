@@ -4,7 +4,7 @@ import worksProjectsJson from "./works-projects.json";
 /** First N projects from the JSON appear on the landing page. */
 export const FEATURED_WORKS_COUNT = 6;
 
-export const worksProjects = worksProjectsJson as WorkProject[];
+export const worksProjects = worksProjectsJson as unknown as WorkProject[];
 
 export function getFeaturedWorks(): WorkProject[] {
   return worksProjects.slice(0, FEATURED_WORKS_COUNT);

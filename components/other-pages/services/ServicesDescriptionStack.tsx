@@ -63,8 +63,10 @@ function ServiceCard({
 }) {
   const t = useTranslations("services");
   const prefix = `stack.cards.${serviceKey}` as const;
-  const tagsA = [1, 2, 3, 4].map((n) => t(`${prefix}.tagsA.${n}`));
-  const tagsB = [1, 2, 3].map((n) => t(`${prefix}.tagsB.${n}`));
+  const tagsA = (["1", "2", "3", "4"] as const).map((n) =>
+    t(`${prefix}.tagsA.${n}`),
+  );
+  const tagsB = (["1", "2", "3"] as const).map((n) => t(`${prefix}.tagsB.${n}`));
 
   return (
     <ServicesStackSlot part="card" index={index}>
