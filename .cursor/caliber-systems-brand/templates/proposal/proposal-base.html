@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposal · Caliber Systems</title>
+<style>
+/* === GOOGLE FONTS === */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap');
+/* === tokens/colors.css === */
+/* ============================================================
+   CALIBER SYSTEMS — Color tokens
+   The 5-color palette. No deviations.
+   Balance rule: 2 Signal · 1 Deep · 2 Surface in any composition.
+   ============================================================ */
+
+:root {
+  /* Deep — ink, the void from which fire emerges */
+  --ink:    #0A0B0D;
+
+  /* Signal — the controlled fire */
+  --flare:  #FF0000;   /* peak signal, accent edge */
+  --ember:  #FF3B00;   /* primary signal */
+
+  /* Warm — the dawn before full ember */
+  --dawn:   #FFA12E;
+
+  /* Surface — paper for contrast canvas */
+  --paper:  #F4F6F8;
+
+  /* Semantic aliases — never invent new ones, use these */
+  --bg-deep:        var(--ink);
+  --bg-paper:       var(--paper);
+  --fg-on-deep:     var(--paper);
+  --fg-on-paper:    var(--ink);
+  --accent:         var(--ember);
+  --accent-peak:    var(--flare);
+  --accent-warm:    var(--dawn);
+
+  /* Subtle dividers — never invent grays, use this scale */
+  --rule-on-deep:   rgba(244, 246, 248, 0.12);
+  --rule-on-paper:  rgba(10, 11, 13, 0.12);
+  --rule-ember:     rgba(255, 59, 0, 0.32);
+
+  /* Mono caption color (kept slightly muted vs body text) */
+  --mono-on-deep:   rgba(244, 246, 248, 0.72);
+  --mono-on-paper:  rgba(10, 11, 13, 0.64);
+}
+
+/* === tokens/gradients.css === */
+/* ============================================================
+   CALIBER SYSTEMS — Gradient tokens
+   Four gradients. Each has a direction — never use flat
+   monochromatic gradients across whole surfaces.
+   Always read as energy emerging from a source.
+   ============================================================ */
+
+:root {
+  /* G·01 Plate — diagonal ember-to-paper, used for plate edges */
+  --g-plate:   linear-gradient(45deg,
+                 #FF3B00 0%,
+                 #F4F6F8 100%);
+
+  /* G·02 Horizon — vertical sunrise into ink, used for hero covers */
+  --g-horizon: linear-gradient(180deg,
+                 #FFA12E 0%,
+                 #FF3B00 10%,
+                 #FF0000 20%,
+                 #0A0B0D 100%);
+
+  /* G·03 Solar — radial ember on ink, used for "sun" surfaces */
+  --g-solar:   radial-gradient(circle at 50% 50%,
+                 #FFA12E 0%,
+                 #FF3B00 15%,
+                 #FF0000 20%,
+                 #0A0B0D 100%);
+
+  /* G·04 Sweep — diagonal ember sweep, used for plate-with-rule
+     and chapter-opener surfaces. Reads as "directional fire". */
+  --g-sweep:   linear-gradient(135deg,
+                 #FFA12E 0%,
+                 #FF3B00 75%,
+                 #FF0000 100%);
+
+  /* Plate-with-rule composite — the signature surface from
+     the brand guidelines color page and chapter openers.
+     A 6px ember rule on the left, then a directional sweep
+     fading into ink on the right. Use as background-image
+     on a section. */
+  --g-plate-rule: linear-gradient(90deg,
+                    #FF3B00 0px,
+                    #FF3B00 6px,
+                    rgba(255, 59, 0, 0.55) 6px,
+                    rgba(255, 59, 0, 0.18) 60%,
+                    rgba(10, 11, 13, 0.85) 100%);
+
+  /* Arc — soft radial used for cover sweeps (bottom-arc on hero).
+     Tune position with background-position when applying. */
+  --g-arc:     radial-gradient(ellipse 90% 60% at 50% 100%,
+                 #FFA12E 0%,
+                 #FF3B00 20%,
+                 #FF0000 35%,
+                 rgba(10, 11, 13, 0) 70%);
+}
+
+/* === tokens/typography.css === */
+/* ============================================================
+   CALIBER SYSTEMS — Typography tokens
+   IBM Plex Sans (400/500) + IBM Plex Mono (400). Nothing else.
+   φ-tuned 6-step scale. Pick a step — never between.
+   ============================================================ */
+
+/* Font loading. Templates should @import this OR include the
+   Google Fonts <link> tag in <head>. */
+:root {
+  /* Font stacks */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Default surface: web desktop (1440-2560).
+     Override these variables in @media or in a containing
+     class for other surfaces — see overrides below. */
+  --fs-display: 144px;  /* cover hero            · weight 500 */
+  --fs-h1:      89px;   /* chapter title         · weight 500 */
+  --fs-h2:      55px;   /* hero subheading       · weight 500 */
+  --fs-h3:      34px;   /* section heading       · weight 400 */
+  --fs-body:    18px;   /* body                  · weight 400 / lh 1.55 */
+  --fs-caption: 11px;   /* mono caption          · weight 400 */
+
+  /* Weights */
+  --fw-display: 500;
+  --fw-body:    400;
+
+  /* Line heights */
+  --lh-display: 1.02;
+  --lh-h1:      1.05;
+  --lh-h2:      1.10;
+  --lh-h3:      1.25;
+  --lh-body:    1.55;
+  --lh-caption: 1.50;
+
+  /* Letter-spacing — mono captions read better tracked out */
+  --tracking-mono:    0.06em;
+  --tracking-display: -0.02em;
+  --tracking-h1:      -0.015em;
+}
+
+/* ---------- Surface overrides ---------- */
+
+/* Mobile (375-430) — apply via media query OR by adding
+   .surface-mobile on the root container. */
+@media (max-width: 640px) {
+  :root {
+    --fs-display: 56px;
+    --fs-h1:      40px;
+    --fs-h2:      28px;
+    --fs-h3:      22px;
+    --fs-body:    16px;
+    --fs-caption: 11px;
+  }
+}
+
+/* Presentation (slide-style, 2560×1440 export).
+   Apply by wrapping the slide in <div class="surface-presentation">. */
+.surface-presentation {
+  --fs-display: 200px;
+  --fs-h1:      120px;
+  --fs-h2:      72px;
+  --fs-h3:      44px;
+  --fs-body:    24px;
+  --fs-caption: 14px;
+}
+
+/* Social posts (1080×1080 / 1080×1350 / 1080×1920).
+   Apply by wrapping in <div class="surface-social">. */
+.surface-social {
+  --fs-display: 96px;
+  --fs-h1:      64px;
+  --fs-h2:      44px;
+  --fs-h3:      28px;
+  --fs-body:    18px;
+  --fs-caption: 12px;
+}
+
+/* Print / PDF (A4) — apply by wrapping in <div class="surface-print">. */
+.surface-print {
+  --fs-display: 64px;
+  --fs-h1:      40px;
+  --fs-h2:      28px;
+  --fs-h3:      18px;
+  --fs-body:    11px;
+  --fs-caption: 8.5px;
+}
+
+/* ---------- Utility classes ---------- */
+/* Use these instead of styling raw elements — they preserve
+   the φ-scale and tracking rules. */
+
+.t-display { font-family: var(--font-sans); font-size: var(--fs-display); font-weight: var(--fw-display); line-height: var(--lh-display); letter-spacing: var(--tracking-display); }
+.t-h1      { font-family: var(--font-sans); font-size: var(--fs-h1);      font-weight: var(--fw-display); line-height: var(--lh-h1);      letter-spacing: var(--tracking-h1); }
+.t-h2      { font-family: var(--font-sans); font-size: var(--fs-h2);      font-weight: var(--fw-display); line-height: var(--lh-h2); }
+.t-h3      { font-family: var(--font-sans); font-size: var(--fs-h3);      font-weight: var(--fw-body);    line-height: var(--lh-h3); }
+.t-body    { font-family: var(--font-sans); font-size: var(--fs-body);    font-weight: var(--fw-body);    line-height: var(--lh-body); }
+.t-mono    { font-family: var(--font-mono); font-size: var(--fs-caption); font-weight: var(--fw-body);    line-height: var(--lh-caption); letter-spacing: var(--tracking-mono); text-transform: uppercase; }
+
+/* === tokens/spacing.css === */
+/* ============================================================
+   CALIBER SYSTEMS — Spacing, grid, layout
+   8pt baseline. 12-column grid. Generous whitespace is
+   non-negotiable — the brand is confident in pause.
+   ============================================================ */
+
+:root {
+  /* 8pt baseline scale — use these, not arbitrary px values */
+  --s-1:    4px;
+  --s-2:    8px;
+  --s-3:   12px;
+  --s-4:   16px;
+  --s-5:   24px;
+  --s-6:   32px;
+  --s-7:   48px;
+  --s-8:   64px;
+  --s-9:   96px;
+  --s-10: 128px;
+  --s-11: 192px;
+  --s-12: 256px;
+
+  /* Grid */
+  --grid-cols:        12;
+  --grid-gutter:      24px;
+  --grid-gutter-mob:  16px;
+
+  /* Content max-widths */
+  --content-max:      1280px;  /* web */
+  --slide-max:        2400px;  /* presentation */
+  --doc-max:          780px;   /* one-column long-form like a proposal body */
+
+  /* Page margins (for print artifacts) */
+  --page-margin:      48px;
+  --page-margin-mob:  24px;
+}
+
+/* Grid container utility — apply on any block needing the brand
+   12-col grid. Children become grid items. */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  gap: var(--grid-gutter);
+}
+
+@media (max-width: 640px) {
+  .grid-12 { gap: var(--grid-gutter-mob); }
+}
+
+/* The "margin metadata" frame — used at the page edges on
+   multi-page artifacts. Applied as position: absolute on a
+   .page-frame ancestor that is position: relative.
+
+   Layout:
+     [chapter / page-id top-left]                [I / VII top-right]
+     ...
+     [CALIBER · NN bottom-left]                  [NN / NN bottom-right]
+*/
+.page-frame {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.page-frame > .meta-tl,
+.page-frame > .meta-tr,
+.page-frame > .meta-bl,
+.page-frame > .meta-br {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--mono-on-deep);
+  pointer-events: none;
+  user-select: none;
+}
+.page-frame.on-paper > .meta-tl,
+.page-frame.on-paper > .meta-tr,
+.page-frame.on-paper > .meta-bl,
+.page-frame.on-paper > .meta-br {
+  color: var(--mono-on-paper);
+}
+
+.page-frame > .meta-tl { top: var(--s-6); left:  var(--s-7); }
+.page-frame > .meta-tr { top: var(--s-6); right: var(--s-7); }
+.page-frame > .meta-bl { bottom: var(--s-6); left:  var(--s-7); }
+.page-frame > .meta-br { bottom: var(--s-6); right: var(--s-7); }
+
+/* === tokens/brand.css (primitives) === */
+/* ============================================================
+   CALIBER SYSTEMS — Brand bundle
+   Import this one file to get the full brand system.
+   Order matters: colors → gradients → typography → spacing → primitives.
+   ============================================================ */
+
+/* ---------- Resets minimal ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* ---------- Brand primitives ---------- */
+
+/* The square accent — A · Square. Used as a bullet, a corner
+   marker on grid intersections, or as a leading mark. */
+.sq-accent {
+  display: inline-block;
+  width: 12px; height: 12px;
+  background: var(--ember);
+  vertical-align: middle;
+}
+.sq-accent--lg { width: 18px; height: 18px; }
+.sq-accent--sm { width: 8px; height: 8px; }
+
+/* Square-pair — C · Element. Two ember→dawn gradient squares
+   offset diagonally. Used as a "brandmark partner" — paired
+   with slogans, product-name labels, or as grid-intersection
+   markers in formal compositions.
+
+   Usage: <span class="sq-pair" aria-hidden="true"></span>
+   Or as a larger marker: <span class="sq-pair sq-pair--lg"></span>
+
+   The pair reads as the transition mark from the brand book:
+   one square = single accent / 1 row, two squares offset =
+   pairing / context-to-action / 2+ rows. */
+.sq-pair {
+  display: inline-block;
+  position: relative;
+  width: 24px; height: 24px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.sq-pair::before,
+.sq-pair::after {
+  content: "";
+  position: absolute;
+  width: 11px; height: 11px;
+  background: linear-gradient(135deg, #FF3700 0%, #F81F01 100%);
+  border: 0.5px solid;
+  border-image: linear-gradient(135deg, #FF3C00 0%, #FFA200 100%) 1;
+  /* Subtle ember glow */
+  box-shadow:
+    0 0 0 1px rgba(255, 60, 0, 0.18),
+    0 0 6px rgba(255, 162, 0, 0.22);
+  border-radius: 2px;
+}
+.sq-pair::before { top: 0;    left: 0; }
+.sq-pair::after  { bottom: 0; right: 0; }
+
+.sq-pair--lg { width: 36px; height: 36px; }
+.sq-pair--lg::before,
+.sq-pair--lg::after { width: 16px; height: 16px; border-radius: 3px; }
+
+.sq-pair--sm { width: 18px; height: 18px; }
+.sq-pair--sm::before,
+.sq-pair--sm::after { width: 8px; height: 8px; border-radius: 2px; }
+
+/* Stat-bar — the "5+ YEARS · 80+ PROJECTS · 100% JOB SCORE"
+   format from Behance covers. Big ember numerals with mono
+   labels underneath. Use as a horizontal strip with 3 stats. */
+.stat-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-6);
+  padding: var(--s-6) 0;
+}
+.stat-bar__item {
+  display: flex; flex-direction: column; gap: var(--s-3);
+}
+.stat-bar__num {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 64px;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ember);
+}
+.stat-bar__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.66;
+}
+
+/* Grid frame — visible grid lines with square-pair markers
+   at the intersections. Used as a formal background on paper
+   surfaces (banners, covers). Apply to a container with
+   position: relative. */
+.grid-frame {
+  position: relative;
+}
+.grid-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent 0%, transparent calc(50% - 0.5px), rgba(10,11,13,0.10) calc(50% - 0.5px), rgba(10,11,13,0.10) calc(50% + 0.5px), transparent calc(50% + 0.5px)) no-repeat,
+    linear-gradient(to bottom, transparent 0%, transparent calc(50% - 0.5px), rgba(10,11,13,0.10) calc(50% - 0.5px), rgba(10,11,13,0.10) calc(50% + 0.5px), transparent calc(50% + 0.5px)) no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.grid-frame > * { position: relative; z-index: 1; }
+
+/* The plate-with-rule — D · Rule. The signature surface from
+   the brand guidelines: a 6px ember rule on the left edge,
+   ember sweep fading to ink. Used for chapter headings,
+   hero section labels, and key result blocks. */
+.plate-rule {
+  position: relative;
+  background: var(--g-plate-rule);
+  padding: var(--s-7) var(--s-7) var(--s-7) var(--s-8);
+  color: var(--paper);
+}
+
+/* The arc surface — B · Arc. A full-bleed cover element:
+   deep ink with an ember arc rising from the bottom.
+   Apply to a section with min-height. */
+.arc-surface {
+  background-color: var(--ink);
+  background-image: var(--g-arc);
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  color: var(--paper);
+}
+
+/* Cut-45 — E. Diagonal block edge. Apply via clip-path. */
+.cut-45 {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), calc(100% - 48px) 100%, 0 100%);
+}
+
+/* ---------- Common composition helpers ---------- */
+
+.body-deep {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+}
+.body-paper {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+/* Bright ember surface — full ember field for cover blocks
+   with minimal copy. Use sparingly: cover bands on social
+   shots, final CTA blocks, AI/showcase compositions where
+   a paper UI mockup will sit on the surface.
+   Logo variant must be `_ink` or `_ember_dark` here. */
+.body-bright {
+  background: linear-gradient(135deg, #FF3B00 0%, #FF5A1F 100%);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.body-bright .mono-label,
+.body-bright .sec-label .txt { color: rgba(10, 11, 13, 0.86); }
+.body-bright .stat-bar__num { color: var(--ink); }
+.body-bright .stat-bar__label { color: rgba(10, 11, 13, 0.78); }
+
+/* "Numbers > adjectives" stat block. Use for trust numbers
+   like "50+ projects delivered". */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.stat .stat__num {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tracking-h1);
+}
+.stat .stat__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--mono-on-deep);
+}
+.body-paper .stat .stat__label { color: var(--mono-on-paper); }
+
+/* CTA button — solid ember on ink, or outlined ember on paper.
+   Always rectangular, never rounded — Caliber doesn't do soft. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-6);
+  background: var(--ember);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  border: 1px solid var(--ember);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.cta:hover { background: var(--flare); border-color: var(--flare); text-decoration: none; }
+.cta--ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--rule-on-deep);
+}
+.body-paper .cta--ghost { color: var(--ink); border-color: var(--rule-on-paper); }
+.cta--ghost:hover { border-color: var(--ember); color: var(--ember); background: transparent; }
+
+/* The em-dash list. Caliber writes with em-dashes, not bullets.
+   Use this for short scannable item lists. */
+.dash-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dash-list > li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: var(--s-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.dash-list > li::before {
+  content: "—";
+  position: absolute;
+  left: 0; top: 0;
+  color: var(--ember);
+  font-weight: 500;
+}
+
+/* Contrast list ✅ / ❌ — used for "Good fit / Not a fit",
+   "Use / Avoid", etc. */
+.contrast-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.contrast-list > li {
+  padding-left: 28px;
+  position: relative;
+  margin-bottom: var(--s-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.contrast-list > li.ok::before  { content: "✓"; color: var(--ember); }
+.contrast-list > li.no::before  { content: "✕"; color: var(--mono-on-deep); }
+.body-paper .contrast-list > li.no::before { color: var(--mono-on-paper); }
+.contrast-list > li::before {
+  position: absolute;
+  left: 0; top: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+/* Mono label — the "CALIBER · 04" / "I / VII" small caps texture.
+   Color defaults to `currentColor` so it inherits the surface's
+   foreground (which is paper on ink, ink on paper) and the right
+   muted tone is just `opacity` away. Use .mono-label--muted for
+   the muted variant. */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.72;
+}
+.mono-label--muted { opacity: 0.64; }
+.mono-label .dot { color: var(--ember); opacity: 1; }
+
+/* Section rule — 1px hairline divider with optional ember stub */
+.rule {
+  border: none;
+  border-top: 1px solid var(--rule-on-deep);
+  margin: var(--s-7) 0;
+}
+.body-paper .rule { border-top-color: var(--rule-on-paper); }
+.rule--ember {
+  border-top-color: var(--rule-ember);
+}
+
+/* ---------- Print rules ---------- */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-break { page-break-after: always; }
+  .no-print   { display: none !important; }
+}
+
+
+/* === Artifact-specific === */
+
+    body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
+
+    .brandmark { height: 26px; width: auto; display: block; }
+    .topbar .brandmark { height: 22px; }
+    .hero .brandmark { height: 22px; }
+
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 56px 56px;
+      position: relative;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--s-5);
+      padding-bottom: var(--s-4);
+      border-bottom: 1px solid var(--rule-on-paper);
+      margin-bottom: var(--s-6);
+    }
+    .topbar .brandmark-row {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .topbar .center { font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: var(--tracking-mono); text-transform: uppercase;
+      color: var(--ink); opacity: 0.55; text-align: center; }
+    .topbar .right { font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: var(--tracking-mono); text-transform: uppercase;
+      color: var(--ink); }
+    .topbar .right .dot { color: var(--ember); }
+
+    /* Hero (ink) */
+    .hero {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 32px 36px 36px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: var(--s-6);
+      min-height: 220px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 55% 85% at 100% 130%,
+        #FFA12E 0%,
+        #FF3B00 18%,
+        #FF0000 32%,
+        rgba(255, 0, 0, 0.20) 50%,
+        rgba(10, 11, 13, 0) 70%);
+      pointer-events: none;
+    }
+    .hero__top {
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: var(--s-5);
+    }
+    .hero__label {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: var(--tracking-mono); text-transform: uppercase;
+      color: var(--paper); opacity: 0.66;
+    }
+    .hero__label .dot { color: var(--ember); opacity: 1; }
+    .hero__h {
+      font-family: var(--font-sans); font-weight: 500;
+      font-size: 32px; line-height: 1.15; letter-spacing: -0.015em;
+      margin: 0; color: var(--paper);
+      position: relative; z-index: 2;
+      max-width: 90%;
+    }
+    .hero__h em { font-style: normal; color: var(--ember); }
+
+    /* Meta row */
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--rule-on-paper);
+      border: 1px solid var(--rule-on-paper);
+      margin-bottom: var(--s-6);
+    }
+    .meta-cell { background: var(--paper); padding: 16px 18px; }
+    .meta-cell__label {
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: var(--tracking-mono); text-transform: uppercase;
+      color: var(--ink); opacity: 0.55; margin-bottom: 6px;
+    }
+    .meta-cell__value {
+      font-family: var(--font-sans); font-size: 14px; font-weight: 500;
+      color: var(--ink); line-height: 1.30;
+    }
+
+    /* Section labels */
+    .sec-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin: var(--s-6) 0 var(--s-4);
+    }
+    .sec-label .sq {
+      width: 10px; height: 10px; background: var(--ember);
+      display: inline-block;
+    }
+    .sec-label .txt {
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: var(--tracking-mono); text-transform: uppercase;
+      color: var(--ink); opacity: 0.66;
+    }
+    .sec-label .dot { color: var(--ember); opacity: 1; }
+
+    /* Why-us card */
+    .why-us {
+      background: #FFFFFF;
+      border: 1px solid var(--rule-on-paper);
+      border-left: 4px solid var(--ember);
+      padding: 18px 22px;
+      margin-bottom: var(--s-6);
+      font-size: 14px; line-height: 1.55;
+      color: var(--ink);
+    }
+    .why-us strong { font-weight: 500; }
+
+    /* Cases grid */
+    .cases {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: var(--s-6);
+    }
+    .case {
+      background: #FFFFFF;
+      border: 1px solid var(--rule-on-paper);
+      padding: 18px 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .case__tag {
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: var(--tracking-mono); text-transform: uppercase;
+      color: var(--ink); opacity: 0.55;
+    }
+    .case__tag .dot { color: var(--ember); opacity: 1; }
+    .case__metric {
+      font-family: var(--font-sans); font-weight: 500;
+      font-size: 22px; line-height: 1.10; letter-spacing: -0.01em;
+      color: var(--ink); margin: 0;
+    }
+    .case__metric .arrow { color: var(--ember); margin: 0 4px; }
+    .case__desc {
+      font-size: 12.5px; line-height: 1.50;
+      color: var(--ink); opacity: 0.78; margin: 0;
+    }
+    .case__stack {
+      margin-top: auto; padding-top: 8px;
+      border-top: 1px solid var(--rule-on-paper);
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 0.04em;
+      color: var(--ink); opacity: 0.60;
+    }
+
+    /* Approach */
+    .approach {
+      list-style: none; padding: 0; margin: 0 0 var(--s-6) 0;
+      counter-reset: step;
+    }
+    .approach > li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-on-paper);
+      align-items: baseline;
+    }
+    .approach > li:first-child { border-top: 1px solid var(--rule-on-paper); }
+    .approach > li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--font-mono); font-size: 18px;
+      color: var(--ember); letter-spacing: 0.04em;
+    }
+    .approach__row { display: flex; flex-direction: column; gap: 4px; }
+    .approach__h {
+      font-family: var(--font-sans); font-weight: 500;
+      font-size: 15px; line-height: 1.30; color: var(--ink); margin: 0;
+    }
+    .approach__p {
+      font-size: 13.5px; line-height: 1.55;
+      color: var(--ink); opacity: 0.78; margin: 0;
+    }
+
+    /* TRUST BAR (new) — stat-bar with grid frame */
+    .trust-bar {
+      position: relative;
+      padding: 24px 36px;
+      margin-bottom: var(--s-6);
+      background: #FFFFFF;
+      border: 1px solid var(--rule-on-paper);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .trust-bar__sqp {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .trust-bar__slogan {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .trust-bar__nums {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .trust-num__val {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 36px;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--ember);
+    }
+    .trust-num__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: var(--tracking-mono);
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0.55;
+      margin-top: 4px;
+    }
+
+    /* CTA bar (bright ember) */
+    .ctabar {
+      background: var(--ember);
+      color: var(--paper);
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px; align-items: center;
+    }
+    .ctabar__line {
+      font-family: var(--font-sans); font-weight: 500;
+      font-size: 16px; line-height: 1.30; color: var(--paper); margin: 0;
+    }
+    .ctabar .btn {
+      background: var(--ink); color: var(--paper);
+      font-family: var(--font-sans); font-weight: 500; font-size: 13px;
+      padding: 12px 20px; text-decoration: none;
+      border: 1px solid var(--ink); white-space: nowrap;
+    }
+
+    /* Foot */
+    .foot {
+      display: flex; justify-content: space-between; margin-top: var(--s-5);
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: var(--tracking-mono); text-transform: uppercase;
+      color: var(--ink); opacity: 0.5;
+    }
+    .foot .dot { color: var(--ember); opacity: 1; }
+    
+</style>
+</head>
+<body>
+
+<article class="page">
+
+  <!-- Topbar with brandmark + square-pair -->
+  <header class="topbar">
+    <div class="brandmark-row">
+      <svg class="brandmark" viewBox="0 0 627 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_86_1504)">
+<path d="M218.513 71.4921L226.409 63.3417H231.265L220.231 74.7001V84.6249H216.794V74.6991L205.79 63.3417H210.643L218.513 71.4921ZM387.619 66.8495H376.026V84.6249H372.573V66.8495H360.622V63.3417H387.619V66.8495ZM155.172 66.7469H133.892C133.136 66.7469 132.511 67.0116 131.987 67.5546C131.462 68.0983 131.199 68.7538 131.199 69.5536C131.199 70.3312 131.46 70.9783 131.987 71.5243C132.511 72.0673 133.136 72.3319 133.892 72.3319H149.285C150.906 72.332 152.303 72.9375 153.449 74.1249C154.595 75.3119 155.172 76.7512 155.172 78.413C155.172 79.5116 154.911 80.5358 154.387 81.4755C153.864 82.4133 153.145 83.1586 152.236 83.703C151.326 84.2476 150.339 84.5223 149.285 84.5223H128.789V81.2206H149.285C150.02 81.2205 150.636 80.9573 151.162 80.412C151.689 79.866 151.949 79.2188 151.949 78.4413C151.949 77.6415 151.687 76.9859 151.162 76.4423C150.636 75.8969 150.02 75.6348 149.285 75.6346H133.892C132.255 75.6346 130.847 75.0308 129.699 73.8417C128.554 72.6546 127.976 71.2155 127.976 69.5536C127.976 67.8747 128.552 66.4256 129.699 65.2372C130.847 64.0481 132.255 63.4442 133.892 63.4442H155.172V66.7469ZM309.093 66.7469H287.812C287.056 66.747 286.432 67.0116 285.907 67.5546C285.383 68.0983 285.12 68.7536 285.12 69.5536C285.12 70.3313 285.38 70.9782 285.907 71.5243C286.432 72.0673 287.056 72.3319 287.812 72.3319H303.205C304.826 72.3319 306.224 72.9373 307.37 74.1249C308.516 75.3119 309.093 76.7512 309.093 78.413C309.093 79.5116 308.832 80.5358 308.308 81.4755C307.785 82.4133 307.066 83.1586 306.156 83.703C305.247 84.2477 304.259 84.5223 303.205 84.5223H282.71V81.2206H303.205C303.94 81.2206 304.556 80.9575 305.082 80.412C305.609 79.8659 305.869 79.2189 305.869 78.4413C305.869 77.6414 305.607 76.986 305.082 76.4423C304.556 75.8969 303.94 75.6346 303.205 75.6346H287.812C286.175 75.6346 284.767 75.0307 283.619 73.8417C282.474 72.6547 281.897 71.2154 281.897 69.5536C281.897 67.8748 282.472 66.4255 283.619 65.2372C284.767 64.0481 286.175 63.4442 287.812 63.4442H309.093V66.7469ZM532.174 74.4979L542.873 63.4442H545.787V84.5223H542.564V68.4491L532.174 79.1844L521.812 68.4774V84.5223H518.588V63.4442H521.503L532.174 74.4979ZM626.255 66.7469H604.974C604.218 66.747 603.594 67.0116 603.07 67.5546C602.545 68.0983 602.283 68.7537 602.282 69.5536C602.283 70.3313 602.543 70.9782 603.07 71.5243C603.594 72.0672 604.218 72.3318 604.974 72.3319H620.367C621.988 72.3319 623.386 72.9373 624.532 74.1249C625.678 75.3119 626.255 76.7512 626.255 78.413C626.255 79.5116 625.994 80.5358 625.47 81.4755C624.947 82.4133 624.228 83.1586 623.319 83.703C622.409 84.2477 621.421 84.5223 620.367 84.5223H599.872V81.2206H620.367C621.102 81.2206 621.718 80.9575 622.244 80.412C622.771 79.8659 623.032 79.219 623.032 78.4413C623.032 77.6414 622.769 76.986 622.244 76.4423C621.718 75.897 621.102 75.6346 620.367 75.6346H604.974C603.337 75.6346 601.929 75.0307 600.781 73.8417C599.636 72.6547 599.059 71.2153 599.059 69.5536C599.059 67.8748 599.635 66.4255 600.781 65.2372C601.929 64.0482 603.337 63.4443 604.974 63.4442H626.255V66.7469ZM466.539 66.3309H442.357V72.6415H466.539V75.327H442.357V81.6376H466.539V84.3221H439.679V83.5653H439.67V66.3309H439.669V63.6454H466.539V66.3309ZM152.477 78.6952L152.482 78.6112C152.483 78.5905 152.482 78.5696 152.483 78.5487C152.481 78.5979 152.48 78.6468 152.477 78.6952ZM306.398 78.6952L306.402 78.6112C306.402 78.6018 306.401 78.5923 306.402 78.5829C306.4 78.6205 306.4 78.658 306.398 78.6952ZM623.56 78.6952L623.564 78.6112C623.564 78.6018 623.563 78.5923 623.564 78.5829C623.562 78.6205 623.562 78.658 623.56 78.6952ZM303.961 75.1854C303.933 75.1787 303.905 75.1719 303.876 75.1659C303.905 75.1719 303.933 75.1786 303.961 75.1854ZM621.123 75.1854C621.095 75.1787 621.067 75.1719 621.038 75.1659C621.067 75.1719 621.095 75.1786 621.123 75.1854ZM150.038 75.1844L149.999 75.1747C149.986 75.1717 149.973 75.1697 149.959 75.1669C149.986 75.1725 150.012 75.1782 150.038 75.1844ZM149.559 75.1093C149.541 75.1078 149.522 75.1065 149.504 75.1053C149.522 75.1065 149.541 75.1078 149.559 75.1093ZM303.48 75.1093C303.462 75.1078 303.443 75.1065 303.425 75.1053C303.443 75.1065 303.462 75.1078 303.48 75.1093ZM620.642 75.1093C620.624 75.1078 620.605 75.1065 620.587 75.1053C620.605 75.1065 620.624 75.1078 620.642 75.1093ZM133.724 66.2137C133.708 66.2145 133.692 66.2157 133.676 66.2167C133.719 66.2141 133.764 66.2118 133.808 66.2108L133.724 66.2137ZM287.645 66.2137C287.629 66.2145 287.613 66.2157 287.597 66.2167C287.64 66.2141 287.684 66.2118 287.728 66.2108L287.645 66.2137ZM604.807 66.2137C604.791 66.2145 604.775 66.2157 604.759 66.2167C604.802 66.2141 604.846 66.2118 604.89 66.2108L604.807 66.2137ZM130.181 65.5116L130.184 65.5096C130.208 65.4856 130.233 65.4618 130.257 65.4384C130.232 65.4626 130.206 65.4868 130.181 65.5116ZM231.574 -0.00012207C234.564 -0.00010207 237.264 1.78941 238.432 4.5448L256.83 47.9452C257.192 48.7978 256.567 49.743 255.642 49.743H251.239C250.391 49.743 249.625 49.2361 249.294 48.455L244.264 36.5887C244.158 36.3393 243.914 36.1768 243.643 36.1766H205.888C205.617 36.1767 205.373 36.3392 205.267 36.5887L200.237 48.455C199.905 49.236 199.14 49.7429 198.292 49.743H194.504C193.58 49.743 192.954 48.7987 193.315 47.9462L200.37 31.2655C200.798 30.2556 201.787 29.5996 202.882 29.5995H240.281C240.764 29.5995 241.091 29.105 240.903 28.6591L232.779 9.49402C232.029 7.72573 230.296 6.57807 228.377 6.578H212.78C211.868 6.57784 211.244 5.65706 211.579 4.80847L212.953 1.33582C213.272 0.529579 214.051 1.2067e-05 214.917 -0.00012207H231.574ZM175.862 0.0203857C177.028 0.0203891 177.973 0.967177 177.973 2.13464V4.72058C177.973 5.8882 177.028 6.83484 175.862 6.83484H143.57C138.576 6.83486 134.331 8.59619 130.795 12.1366C127.307 15.6292 125.569 19.8564 125.569 24.8593C125.569 29.8607 127.306 34.1112 130.795 37.6503C134.33 41.1437 138.575 42.8836 143.57 42.8837H175.862C177.028 42.8837 177.973 43.8303 177.973 44.9979V47.5829C177.973 48.7505 177.028 49.6971 175.862 49.6971H143.57C139.086 49.6971 134.924 48.5849 131.097 46.3612L131.093 46.3593C127.317 44.138 124.316 41.1323 122.098 37.3514L122.096 37.3485C119.875 33.5161 118.764 29.3484 118.764 24.8593C118.764 20.37 119.875 16.2238 122.098 12.4354C124.316 8.60975 127.316 5.58019 131.093 3.35828L131.097 3.35632C134.924 1.13272 139.086 0.0204029 143.57 0.0203857H175.862ZM278.618 0.0203857C279.784 0.0203857 280.73 0.967175 280.731 2.13464V35.5399C280.731 37.5518 281.433 39.278 282.862 40.7528C284.334 42.1806 286.056 42.8836 288.064 42.8837H330.845C332.011 42.8839 332.956 43.8304 332.956 44.9979V47.5829C332.956 48.7504 332.011 49.6969 330.845 49.6971H288.064C284.158 49.6971 280.809 48.3126 278.059 45.5585C275.308 42.8042 273.925 39.4508 273.925 35.5399V2.13464C273.925 0.967175 274.871 0.0203857 276.037 0.0203857H278.618ZM360.178 0.0203857C361.344 0.0205025 362.289 0.967239 362.289 2.13464V47.5829C362.289 48.7505 361.344 49.697 360.178 49.6971H357.596C356.43 49.6971 355.485 48.7505 355.485 47.5829V2.13464C355.485 0.967185 356.43 0.0203857 357.596 0.0203857H360.178ZM435.874 0.0203857C438.386 0.0203857 440.735 0.651352 442.909 1.90906C445.083 3.16651 446.802 4.88807 448.058 7.06433C449.315 9.24321 449.944 11.6192 449.944 14.1776C449.944 16.4049 449.435 18.5161 448.42 20.5009C447.745 21.8825 446.88 23.105 445.823 24.163C445.449 24.5383 445.446 25.1979 445.816 25.577C446.09 25.8579 446.354 26.1526 446.607 26.4598C447.332 27.2843 447.938 28.1826 448.423 29.1542C448.907 30.1235 449.269 31.1618 449.51 32.2665C449.799 33.334 449.944 34.4258 449.944 35.5399C449.944 38.0985 449.315 40.4742 448.058 42.6532C446.802 44.8297 445.083 46.5519 442.909 47.8094C440.736 49.0671 438.386 49.6971 435.874 49.6971H385.446C384.279 49.6971 383.334 48.7505 383.334 47.5829V23.5663C383.334 22.3987 384.279 21.4521 385.446 21.452H435.874C437.886 21.452 439.585 20.7475 441.01 19.3202C442.435 17.8929 443.139 16.1915 443.139 14.1776C443.139 12.1134 442.432 10.3908 441.01 8.96667C439.585 7.53935 437.886 6.83484 435.874 6.83484H385.446C384.279 6.83481 383.334 5.88817 383.334 4.72058V2.13464C383.334 0.967199 384.28 0.0204129 385.446 0.0203857H435.874ZM533.37 21.452C534.536 21.4521 535.482 22.3987 535.482 23.5663V26.1522C535.481 27.3197 534.536 28.2664 533.37 28.2665H476.351C475.979 28.2666 475.677 28.5684 475.677 28.9413V42.2079C475.677 42.5808 475.978 42.8835 476.351 42.8837H533.37C534.536 42.8838 535.482 43.8303 535.482 44.9979V47.5829C535.482 48.7505 534.536 49.697 533.37 49.6971H471.043C469.877 49.6969 468.932 48.7504 468.932 47.5829V23.5663C468.932 22.3988 469.877 21.4523 471.043 21.452H533.37ZM608.939 0.0203857C613.902 0.0204034 618.168 1.79753 621.697 5.33093C625.227 8.86593 627 13.1609 627 18.1747C627 22.2804 625.757 25.9485 623.275 29.1532C621.074 32.0481 618.278 34.091 614.9 35.2684L625.952 47.538C626.702 48.3697 626.112 49.6971 624.993 49.6971H619.33C618.733 49.6971 618.163 49.4439 617.763 48.9999L606.481 36.4823C606.353 36.3405 606.171 36.2597 605.98 36.2596H563.877C563.505 36.2599 563.204 36.5619 563.203 36.9344V47.5829C563.203 48.7504 562.258 49.6969 561.092 49.6971H558.51C557.344 49.6971 556.399 48.7505 556.399 47.5829V31.5604C556.399 30.3927 557.344 29.4462 558.51 29.4462H608.939C612.051 29.4461 614.69 28.3506 616.896 26.1425C619.101 23.9342 620.195 21.2912 620.195 18.1747C620.195 15.0093 619.099 12.3447 616.896 10.1385C614.69 7.93026 612.051 6.83486 608.939 6.83484H558.51C557.344 6.83484 556.399 5.88821 556.399 4.72058V2.13464C556.399 0.967166 557.344 0.0203857 558.51 0.0203857H608.939ZM390.814 28.2665C390.441 28.2665 390.139 28.5683 390.139 28.9413V42.2079C390.139 42.5808 390.441 42.8836 390.814 42.8837H435.874C437.886 42.8837 439.585 42.1782 441.01 40.7509C442.435 39.3236 443.139 37.623 443.139 35.6093C443.139 33.545 442.432 31.8225 441.01 30.3983C439.585 28.971 437.886 28.2665 435.874 28.2665H390.814ZM533.37 0.0203857C534.536 0.0204815 535.481 0.967226 535.482 2.13464V4.72058C535.482 5.88816 534.536 6.83474 533.37 6.83484H471.043C469.877 6.83461 468.932 5.88806 468.932 4.72058V2.13464C468.932 0.967322 469.877 0.0206114 471.043 0.0203857H533.37Z" fill="#0A0B0D"/>
+<path d="M42.3285 65.5191C42.3254 66.6216 41.4277 67.5222 40.3289 67.4332C28.4597 66.4721 18.9927 57.0068 18.029 45.1383C17.9396 44.0374 18.8436 43.1388 19.9481 43.1388H40.3846C41.4913 43.1388 42.3876 44.0376 42.3846 45.1443L42.3285 65.5191Z" fill="#0A0B0D"/>
+<path d="M78.197 9.05818H83.5777C84.3188 9.05818 84.9196 8.45738 84.9196 7.71624C84.9196 3.64001 81.6152 0.335571 77.539 0.335571C76.7978 0.335571 76.197 0.936377 76.197 1.67751V7.05818C76.197 8.16275 77.0925 9.05818 78.197 9.05818Z" fill="#0A0B0D"/>
+<path d="M85.0002 79.4466V83.5214C85.0002 84.626 84.1048 85.5214 83.0002 85.5214H42.255C18.7234 85.5214 -0.352661 66.4453 -0.352661 42.9121C-0.352661 19.3789 17.6853 1.36386 40.3179 0.351929C19.3637 1.36059 2.68478 18.6715 2.68478 39.8763C2.68478 61.0811 20.4018 79.4466 42.255 79.4466H85.0002Z" fill="#0A0B0D"/>
+<path d="M83.0004 12.4512C84.105 12.4512 85.0004 13.3466 85.0004 14.4512V22.6108C85.0004 23.7153 84.105 24.6108 83.0004 24.6108H74.8523C73.7477 24.6108 72.8523 23.7153 72.8523 22.6108V14.6011C72.8523 13.4418 71.9337 12.4954 70.7842 12.4544L70.7825 12.4512H42.2552C25.4322 12.4512 11.794 26.0894 11.794 42.9124C11.794 59.7354 24.8001 72.7333 41.0779 73.3506C41.0091 73.349 40.9387 73.3457 40.8699 73.3441C40.7569 73.3408 40.6439 73.3359 40.531 73.3293C40.3934 73.3228 40.2542 73.3146 40.1167 73.3064C22.6141 72.2028 8.75818 58.5215 8.75818 39.8749C8.75818 22.0924 23.0004 6.37793 42.2552 6.37793H72.8523V10.3012C72.8523 11.4884 73.8151 12.4512 75.0022 12.4512H83.0004Z" fill="#0A0B0D"/>
+<path d="M70.8522 0.303711C71.9568 0.303711 72.8522 1.19914 72.8522 2.30371V6.37695H42.2551C23.7554 6.37695 8.75811 21.3742 8.75811 39.8739C8.75811 58.3737 22.6141 72.2018 40.1166 73.3054C20.4996 72.5215 5.72067 56.2974 5.72067 36.8381C5.49963 17.0215 21.2632 1.13225 40.7356 0.334822C40.7716 0.333185 40.8076 0.331547 40.8436 0.32991C41.0221 0.321723 41.2006 0.31681 41.3791 0.313536C41.5002 0.311898 41.6214 0.308623 41.7442 0.306986C41.9145 0.305348 42.0848 0.303711 42.2551 0.303711H70.8522Z" fill="#0A0B0D"/>
+<path d="M83.0004 61.1826C84.105 61.1826 85.0004 62.0781 85.0004 63.1826V79.4466H42.2552C20.402 79.4466 2.68494 61.7312 2.68494 39.8763C2.68494 18.0215 19.3638 1.36061 40.3181 0.351946C40.4573 0.345396 40.5964 0.340484 40.7356 0.335571C21.2633 1.133 5.72074 17.17 5.72074 36.8389C5.72074 56.5078 20.9358 72.2026 40.1167 73.3062C40.2542 73.3144 40.3934 73.3226 40.531 73.3291C40.6439 73.3357 40.7569 73.3406 40.8699 73.3439C41.0435 73.352 41.217 73.3586 41.3906 73.3619C41.4135 73.3635 41.4365 73.3635 41.4594 73.3635C41.723 73.37 41.9899 73.3733 42.2552 73.3733H70.8097C71.9143 73.3733 72.8097 72.4779 72.8097 71.3733V63.1826C72.8097 62.0781 73.7051 61.1826 74.8097 61.1826H83.0004Z" fill="#0A0B0D"/>
+</g>
+<defs>
+<clipPath id="clip0_86_1504">
+<rect width="627" height="86.0003" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+      <span style="display:inline-block;position:relative;width:28px;height:28px;flex-shrink:0;vertical-align:middle;">
+<span style="position:absolute;top:0;left:0;width:13px;height:13px;background:linear-gradient(135deg,#FF3700 0%,#F81F01 100%);border-radius:2px;box-shadow:0 0 0 0.5px rgba(255,162,0,0.7) inset, 0 0 4px rgba(255,59,0,0.45);"></span>
+<span style="position:absolute;bottom:0;right:0;width:13px;height:13px;background:linear-gradient(135deg,#FF3700 0%,#F81F01 100%);border-radius:2px;box-shadow:0 0 0 0.5px rgba(255,162,0,0.7) inset, 0 0 4px rgba(255,59,0,0.45);"></span>
+</span>
+    </div>
+    <span class="center">PROPOSAL <span class="dot">·</span> 30 MIN READ <span class="dot">·</span> CONFIDENTIAL</span>
+    <span class="right">2026 <span class="dot">/</span> 014</span>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__top">
+      <div class="hero__label">DIAGNOSIS <span class="dot">·</span> BRIEF <span class="dot">·</span> 014</div>
+    </div>
+    <h1 class="hero__h">
+      Your dashboard isn't slow because of charts.<br/>
+      It's slow because <em>every page reloads the full event history</em>.
+    </h1>
+  </section>
+
+  <!-- Meta row -->
+  <div class="meta-row">
+    <div class="meta-cell">
+      <div class="meta-cell__label">SCOPE</div>
+      <div class="meta-cell__value">Analytics rebuild</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-cell__label">TIMELINE</div>
+      <div class="meta-cell__value">8 weeks · phased</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-cell__label">TEAM</div>
+      <div class="meta-cell__value">2 senior engineers</div>
+    </div>
+  </div>
+
+  <!-- Trust bar with square-pair + stat-bar -->
+  <section class="trust-bar">
+    <div class="trust-bar__sqp">
+      <span style="display:inline-block;position:relative;width:32px;height:32px;flex-shrink:0;vertical-align:middle;">
+<span style="position:absolute;top:0;left:0;width:15px;height:15px;background:linear-gradient(135deg,#FF3700 0%,#F81F01 100%);border-radius:2px;box-shadow:0 0 0 0.5px rgba(255,162,0,0.7) inset, 0 0 4px rgba(255,59,0,0.45);"></span>
+<span style="position:absolute;bottom:0;right:0;width:15px;height:15px;background:linear-gradient(135deg,#FF3700 0%,#F81F01 100%);border-radius:2px;box-shadow:0 0 0 0.5px rgba(255,162,0,0.7) inset, 0 0 4px rgba(255,59,0,0.45);"></span>
+</span>
+      <span class="trust-bar__slogan">We build systems,<br/>not just websites.</span>
+    </div>
+    <div class="trust-bar__nums">
+      <div>
+        <div class="trust-num__val">5+</div>
+        <div class="trust-num__label">YEARS / DEV</div>
+      </div>
+      <div>
+        <div class="trust-num__val">80+</div>
+        <div class="trust-num__label">PROJECTS</div>
+      </div>
+      <div>
+        <div class="trust-num__val">100%</div>
+        <div class="trust-num__label">JOB SCORE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <div class="sec-label">
+    <span class="sq"></span>
+    <span class="txt">WHY US <span class="dot">·</span> ONE LINE</span>
+  </div>
+  <p class="why-us">
+    Top Rated Plus on Upwork. <strong>5+ years per developer.</strong> Last three engagements: B2B SaaS, customer analytics, six-figure row counts.
+  </p>
+
+  <!-- Cases -->
+  <div class="sec-label">
+    <span class="sq"></span>
+    <span class="txt">RELEVANT WORK <span class="dot">·</span> 3 CASES</span>
+  </div>
+  <div class="cases">
+    <div class="case">
+      <div class="case__tag">FINTECH <span class="dot">·</span> SERIES A</div>
+      <p class="case__metric">4.2s <span class="arrow">→</span> 0.9s</p>
+      <p class="case__desc">Aggregations moved to materialized views. Hourly refresh.</p>
+      <div class="case__stack">NEXT.JS · POSTGRES · PG_CRON</div>
+    </div>
+    <div class="case">
+      <div class="case__tag">B2B SAAS <span class="dot">·</span> US</div>
+      <p class="case__metric">12k rows</p>
+      <p class="case__desc">Per-customer event timeline. Windowed scroll, zero virtualization tax.</p>
+      <div class="case__stack">TANSTACK · DRIZZLE · NEON</div>
+    </div>
+    <div class="case">
+      <div class="case__tag">OPS PLATFORM <span class="dot">·</span> EU</div>
+      <p class="case__metric">1.8s <span class="arrow">→</span> 180ms</p>
+      <p class="case__desc">ClickHouse mirror, change-data-capture from Postgres.</p>
+      <div class="case__stack">CLICKHOUSE · DEBEZIUM</div>
+    </div>
+  </div>
+
+  <!-- Approach -->
+  <div class="sec-label">
+    <span class="sq"></span>
+    <span class="txt">APPROACH <span class="dot">·</span> 4 STEPS</span>
+  </div>
+  <ol class="approach">
+    <li><div class="approach__row">
+      <h3 class="approach__h">Diagnose before designing</h3>
+      <p class="approach__p">Half a day with pg_stat_statements and EXPLAIN ANALYZE on top 10 slow queries.</p>
+    </div></li>
+    <li><div class="approach__row">
+      <h3 class="approach__h">Materialized rollups</h3>
+      <p class="approach__p">Pre-aggregate per-customer metrics. Dashboards query the rollup, not raw events.</p>
+    </div></li>
+    <li><div class="approach__row">
+      <h3 class="approach__h">Frontend windowing</h3>
+      <p class="approach__p">TanStack Table with row virtualization. UI shell stays. DOM stays small.</p>
+    </div></li>
+    <li><div class="approach__row">
+      <h3 class="approach__h">Observability before launch</h3>
+      <p class="approach__p">OpenTelemetry on every query. P95 dashboard in Grafana from day one.</p>
+    </div></li>
+  </ol>
+
+  <!-- CTA bar -->
+  <div class="ctabar">
+    <p class="ctabar__line">Want a 30-minute teardown of your query plan?</p>
+    <a class="btn" href="mailto:info@calibersystems.io">Reply for tech brief →</a>
+  </div>
+
+  <!-- Foot -->
+  <div class="foot">
+    <span>CALIBER SYSTEMS <span class="dot">·</span> calibersystems.dev</span>
+    <span>PROPOSAL 014 <span class="dot">·</span> 01 / 01</span>
+  </div>
+
+</article>
+
+</body>
+</html>

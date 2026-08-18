@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "title": "Caliber Systems | Custom Software for Web, Mobile, IoT & AI",
+    "description": "Caliber Systems designs and ships production software: web platforms, mobile apps, hardware IoT, and AI — as a complete system, or the part you need.",
+    "keywords": "Caliber Systems, custom software development, SaaS development, web platforms, mobile apps, IoT, AI products, full-stack engineering"
+  },
+  "header": {
+    "startProject": "Start a project",
+    "startProjectAria": "Start a project with Caliber Systems"
+  },
+  "themeSwitcher": {
+    "day": "Day",
+    "night": "Night",
+    "ariaLabel": "Toggle light and dark mode"
+  },
+  "langSwitcher": {
+    "ariaLabel": "Switch language"
+  },
+  "menu": {
+    "captionLine1": "We design systems.",
+    "captionLine2": "We ship products.",
+    "sections": {
+      "home": "Home",
+      "works": "Works",
+      "pages": "Pages",
+      "insights": "Insights",
+      "contact": "Contact"
+    },
+    "links": {
+      "home": "Home",
+      "works": "Works",
+      "aboutUs": "About us",
+      "services": "Services",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "blog": "Blog",
+      "singlePost": "Single post"
+    },
+    "openAria": "Open menu",
+    "contactLabel": "Contact",
+    "engineeredBy": "Engineered by",
+    "brand": "Caliber Systems",
+    "copyright": "Copyright Caliber Systems"
+  },
+  "footer": {
+    "discover": "Discover",
+    "contact": "Contact",
+    "focus": "Focus",
+    "ecosystem": "Ecosystem",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "systems": "Systems",
+      "services": "Services",
+      "contact": "Contact"
+    },
+    "focusItems": {
+      "web": "Web Systems",
+      "mobile": "Mobile Apps",
+      "iot": "Hardware & IoT"
+    },
+    "copyright": "Copyright Caliber Systems. All rights reserved",
+    "slogan": "Web, mobile, hardware — together or on their own",
+    "backToTop": "Back to Top"
+  }
+}

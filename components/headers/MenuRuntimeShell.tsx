@@ -4,7 +4,11 @@ import { useCallback, useEffect, useState } from "react";
 import Nav from "@/components/headers/Nav";
 import NavTrigger from "@/components/headers/NavTrigger";
 
-export default function MenuRuntimeShell() {
+type MenuRuntimeShellProps = {
+  initialTheme: "light" | "dark";
+};
+
+export default function MenuRuntimeShell({ initialTheme }: MenuRuntimeShellProps) {
   const [toggleNode, setToggleNode] = useState<HTMLDivElement | null>(null);
   const [navNode, setNavNode] = useState<HTMLElement | null>(null);
   const [hamburgerNode, setHamburgerNode] = useState<HTMLElement | null>(null);
@@ -31,6 +35,7 @@ export default function MenuRuntimeShell() {
   return (
     <>
       <NavTrigger
+        initialTheme={initialTheme}
         setToggleNode={setToggleNode}
         setHamburgerNode={setHamburgerNode}
       />

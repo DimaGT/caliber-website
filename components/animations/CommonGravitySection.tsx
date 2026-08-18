@@ -100,13 +100,29 @@ export default function CommonGravitySection({
       const objects = objectRefs.current.filter(
         (node): node is HTMLElement => Boolean(node && node.isConnected),
       );
-      if (!objects.length) {
+      const visibleObjects = objects.filter((obj) => {
+        const rect = obj.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+      });
+      if (!visibleObjects.length) {
         if (attempt < 20) {
           retryTimerRef.current = window.setTimeout(
             () => initPhysics(attempt + 1),
             120,
           );
         }
+        return;
+      }
+
+      const imagesStillLoading = visibleObjects.some((obj) => {
+        const img = obj.tagName === "IMG" ? obj : obj.querySelector("img");
+        return img instanceof HTMLImageElement && !img.complete;
+      });
+      if (imagesStillLoading && attempt < 20) {
+        retryTimerRef.current = window.setTimeout(
+          () => initPhysics(attempt + 1),
+          120,
+        );
         return;
       }
 
@@ -163,7 +179,7 @@ export default function CommonGravitySection({
       ];
       Matter.World.add(engine.world, walls);
 
-      objects.forEach((obj, index) => {
+      visibleObjects.forEach((obj, index) => {
         const img = obj.tagName === "IMG" ? obj : obj.querySelector("img");
         if (img) {
           (img as HTMLImageElement).draggable = false;
@@ -224,7 +240,16 @@ export default function CommonGravitySection({
         Matter.World.add(engine.world, topWall);
       }, 5000);
 
-      const mouse = Matter.Mouse.create(container);
+      const mouseRoot =
+        (container.closest(".mxd-promo__wrap") as HTMLElement | null) ??
+        (container.closest(".mxd-gravity-section") as HTMLElement | null) ??
+        container;
+      const mouse = Matter.Mouse.create(mouseRoot);
+      const rootRect = mouseRoot.getBoundingClientRect();
+      Matter.Mouse.setOffset(mouse, {
+        x: rootRect.left - containerRect.left,
+        y: rootRect.top - containerRect.top,
+      });
       const mousewheelHandler = (
         mouse as unknown as { mousewheel?: EventListener }
       ).mousewheel;
@@ -241,6 +266,15 @@ export default function CommonGravitySection({
         },
       });
       mouseConstraint.mouse.element.oncontextmenu = () => false;
+
+      const stopMatterOnUi = (event: Event) => {
+        const target = event.target as HTMLElement | null;
+        if (target?.closest("a, button, input, textarea, label")) {
+          event.stopPropagation();
+        }
+      };
+      mouseRoot.addEventListener("mousedown", stopMatterOnUi);
+      mouseRoot.addEventListener("touchstart", stopMatterOnUi, { passive: true });
 
       let dragging: Matter.Body | null = null;
       let originalInertia: number | null = null;
@@ -293,8 +327,8 @@ export default function CommonGravitySection({
       const releaseMouse = () => {
         mouseConstraint.constraint.bodyB = null;
       };
-      container.addEventListener("mouseleave", releaseMouse);
-      container.addEventListener("mouseup", releaseMouse);
+      mouseRoot.addEventListener("mouseleave", releaseMouse);
+      mouseRoot.addEventListener("mouseup", releaseMouse);
 
       Matter.World.add(engine.world, mouseConstraint);
 
@@ -320,8 +354,10 @@ export default function CommonGravitySection({
 
       cleanupRef.current = () => {
         window.clearTimeout(topWallTimer);
-        container.removeEventListener("mouseleave", releaseMouse);
-        container.removeEventListener("mouseup", releaseMouse);
+        mouseRoot.removeEventListener("mousedown", stopMatterOnUi);
+        mouseRoot.removeEventListener("touchstart", stopMatterOnUi);
+        mouseRoot.removeEventListener("mouseleave", releaseMouse);
+        mouseRoot.removeEventListener("mouseup", releaseMouse);
         if (updateRaf) window.cancelAnimationFrame(updateRaf);
         Matter.Events.off(mouseConstraint, "startdrag", onStartDrag);
         Matter.Events.off(mouseConstraint, "enddrag", onEndDrag);

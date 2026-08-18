@@ -9,7 +9,9 @@ import {
 } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link, { type LinkProps } from "next/link";
+import { Link } from "@/i18n/navigation";
+
+type LinkProps = ComponentPropsWithoutRef<typeof Link>;
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -1,21 +1,24 @@
 "use client";
 
 import BlurSection from "@/components/animations/BlurSection";
-import Link from "next/link";
-import Image from "next/image";
 import CommonLoadAnimation, {
-  CommonLoadFade,
-  CommonLoadItem,
+    CommonLoadFade,
+    CommonLoadItem,
 } from "@/components/animations/CommonLoadAnimation";
-import {
-  useHeroBannersHover,
-  type HeroBannerGroupRefs,
-} from "@/hooks/useHeroBannersHover";
-import { useMemo, useRef } from "react";
 import TextScramble from "@/components/animations/TextScramble";
 import SmoothAnchorLink from "@/components/common/SmoothAnchorLink";
+import { socialProfiles } from "@/data/contact";
+import {
+    useHeroBannersHover,
+    type HeroBannerGroupRefs,
+} from "@/hooks/useHeroBannersHover";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useMemo, useRef } from "react";
 
 export default function InnerHeadline() {
+  const t = useTranslations("about");
   const bannersHoverRef = useRef<HTMLDivElement>(null);
   const trigger1Ref = useRef<HTMLAnchorElement>(null);
   const trigger2Ref = useRef<HTMLAnchorElement>(null);
@@ -23,31 +26,19 @@ export default function InnerHeadline() {
   const heroBanner1_0 = useRef<HTMLDivElement>(null);
   const heroBanner1_1 = useRef<HTMLDivElement>(null);
   const heroBanner1_2 = useRef<HTMLDivElement>(null);
-  const heroBanner1_3 = useRef<HTMLDivElement>(null);
   const heroBanner2_0 = useRef<HTMLDivElement>(null);
   const heroBanner2_1 = useRef<HTMLDivElement>(null);
   const heroBanner2_2 = useRef<HTMLDivElement>(null);
-  const heroBanner2_3 = useRef<HTMLDivElement>(null);
 
   const heroBannerGroups = useMemo((): readonly HeroBannerGroupRefs[] => {
     return [
       {
         triggerRef: trigger1Ref,
-        bannerRefs: [
-          heroBanner1_0,
-          heroBanner1_1,
-          heroBanner1_2,
-          heroBanner1_3,
-        ],
+        bannerRefs: [heroBanner1_0, heroBanner1_1, heroBanner1_2],
       },
       {
         triggerRef: trigger2Ref,
-        bannerRefs: [
-          heroBanner2_0,
-          heroBanner2_1,
-          heroBanner2_2,
-          heroBanner2_3,
-        ],
+        bannerRefs: [heroBanner2_0, heroBanner2_1, heroBanner2_2],
       },
     ];
   }, [
@@ -56,11 +47,9 @@ export default function InnerHeadline() {
     heroBanner1_0,
     heroBanner1_1,
     heroBanner1_2,
-    heroBanner1_3,
     heroBanner2_0,
     heroBanner2_1,
     heroBanner2_2,
-    heroBanner2_3,
   ]);
 
   useHeroBannersHover(bannersHoverRef, heroBannerGroups);
@@ -84,7 +73,7 @@ export default function InnerHeadline() {
                             targetId="process"
                           >
                             <TextScramble className="btn-caption mxd-scramble">
-                              Studio
+                              {t("headline.studio")}
                             </TextScramble>
                           </SmoothAnchorLink>
                         </div>
@@ -95,35 +84,35 @@ export default function InnerHeadline() {
                           className="inner-headline__title banners-hover centered loading-item"
                         >
                           <h1 className="small">
-                            Creating engaging{" "}
+                            {t("headline.title.lead")}{" "}
                             <Link
                               ref={trigger1Ref}
                               className="inner-headline__trigger banners-trigger-1"
-                              href={`/works-default`}
+                              href={`/works`}
                             >
-                              user experiences
+                              {t("headline.title.link1")}
                             </Link>{" "}
-                            and{" "}
+                            {t("headline.title.and")}{" "}
                             <Link
                               ref={trigger2Ref}
                               className="inner-headline__trigger banners-trigger-2"
-                              href={`/works-default`}
+                              href={`/works`}
                             >
-                              design solutions
+                              {t("headline.title.link2")}
                             </Link>
                           </h1>
                         </div>
                       </CommonLoadItem>
-                      {/* banners */}
+                      {/* banners — branded cutouts, object-fit contain */}
                       <div
                         ref={heroBanner1_0}
-                        className="headline-banner-01 landscape image-01"
+                        className="headline-banner-01 portrait image-01"
                       >
                         <Image
-                          alt="Azurio Template Sample Image"
-                          src="/img/illustrations/about-us-01.webp"
-                          width={640}
-                          height={480}
+                          alt={t("headline.bannerAlt")}
+                          src="/img/branded/computer.png"
+                          width={378}
+                          height={484}
                         />
                       </div>
                       <div
@@ -131,32 +120,21 @@ export default function InnerHeadline() {
                         className="headline-banner-01 portrait image-02"
                       >
                         <Image
-                          alt="Azurio Template Sample Image"
-                          src="/img/illustrations/about-us-02.webp"
-                          width={560}
-                          height={700}
+                          alt={t("headline.bannerAlt")}
+                          src="/img/branded/TV.png"
+                          width={403}
+                          height={500}
                         />
                       </div>
                       <div
                         ref={heroBanner1_2}
-                        className="headline-banner-01 landscape image-03"
+                        className="headline-banner-01 portrait image-03"
                       >
                         <Image
-                          alt="Azurio Template Sample Image"
-                          src="/img/illustrations/about-us-03.webp"
-                          width={640}
-                          height={480}
-                        />
-                      </div>
-                      <div
-                        ref={heroBanner1_3}
-                        className="headline-banner-01 portrait image-04"
-                      >
-                        <Image
-                          alt="Azurio Template Sample Image"
-                          src="/img/illustrations/about-us-04.webp"
-                          width={560}
-                          height={700}
+                          alt={t("headline.bannerAlt")}
+                          src="/img/branded/duck.png"
+                          width={387}
+                          height={494}
                         />
                       </div>
                       <div
@@ -164,21 +142,21 @@ export default function InnerHeadline() {
                         className="headline-banner-02 portrait image-05"
                       >
                         <Image
-                          alt="Azurio Template Sample Image"
-                          src="/img/illustrations/about-us-05.webp"
-                          width={560}
-                          height={700}
+                          alt={t("headline.bannerAlt")}
+                          src="/img/branded/cosmo.png"
+                          width={443}
+                          height={500}
                         />
                       </div>
                       <div
                         ref={heroBanner2_1}
-                        className="headline-banner-02 landscape image-06"
+                        className="headline-banner-02 portrait image-06"
                       >
                         <Image
-                          alt="Azurio Template Sample Image"
-                          src="/img/illustrations/about-us-06.webp"
-                          width={640}
-                          height={480}
+                          alt={t("headline.bannerAlt")}
+                          src="/img/branded/strawberry.png"
+                          width={376}
+                          height={487}
                         />
                       </div>
                       <div
@@ -186,21 +164,10 @@ export default function InnerHeadline() {
                         className="headline-banner-02 portrait image-07"
                       >
                         <Image
-                          alt="Azurio Template Sample Image"
-                          src="/img/illustrations/about-us-07.webp"
-                          width={560}
-                          height={700}
-                        />
-                      </div>
-                      <div
-                        ref={heroBanner2_3}
-                        className="headline-banner-02 landscape image-08"
-                      >
-                        <Image
-                          alt="Azurio Template Sample Image"
-                          src="/img/illustrations/about-us-08.webp"
-                          width={640}
-                          height={480}
+                          alt={t("headline.bannerAlt")}
+                          src="/img/branded/unicorn.png"
+                          width={374}
+                          height={487}
                         />
                       </div>
                     </div>
@@ -212,71 +179,22 @@ export default function InnerHeadline() {
                     <div className="headline-dataline">
                       <div className="headline-dataline__socials">
                         <ul className="mxd-socials-line centered-mobile">
-                          <CommonLoadItem index={2}>
-                            <li className="loading-item">
-                              <a
-                                className="mxd-socials-line__link"
-                                href="https://dribbble.com/"
-                                target="_blank"
-                              >
-                                <TextScramble className="mxd-scramble">
-                                  Dribbble
-                                </TextScramble>
-                              </a>
-                            </li>
-                          </CommonLoadItem>
-                          <CommonLoadItem index={3}>
-                            <li className="loading-item">
-                              <a
-                                className="mxd-socials-line__link"
-                                href="https://www.behance.net/"
-                                target="_blank"
-                              >
-                                <TextScramble className="mxd-scramble">
-                                  Behance
-                                </TextScramble>
-                              </a>
-                            </li>
-                          </CommonLoadItem>
-                          <CommonLoadItem index={4}>
-                            <li className="loading-item">
-                              <a
-                                className="mxd-socials-line__link"
-                                href="https://github.com/"
-                                target="_blank"
-                              >
-                                <TextScramble className="mxd-scramble">
-                                  Github
-                                </TextScramble>
-                              </a>
-                            </li>
-                          </CommonLoadItem>
-                          <CommonLoadItem index={5}>
-                            <li className="loading-item">
-                              <a
-                                className="mxd-socials-line__link"
-                                href="https://codepen.io/"
-                                target="_blank"
-                              >
-                                <TextScramble className="mxd-scramble">
-                                  Codepen
-                                </TextScramble>
-                              </a>
-                            </li>
-                          </CommonLoadItem>
-                          <CommonLoadItem index={6}>
-                            <li className="loading-item">
-                              <a
-                                className="mxd-socials-line__link"
-                                href="https://www.figma.com/community"
-                                target="_blank"
-                              >
-                                <TextScramble className="mxd-scramble">
-                                  Figma Community
-                                </TextScramble>
-                              </a>
-                            </li>
-                          </CommonLoadItem>
+                          {socialProfiles.map((profile, index) => (
+                            <CommonLoadItem key={profile.name} index={index + 2}>
+                              <li className="loading-item">
+                                <a
+                                  className="mxd-socials-line__link"
+                                  href={profile.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <TextScramble className="mxd-scramble">
+                                    {profile.name}
+                                  </TextScramble>
+                                </a>
+                              </li>
+                            </CommonLoadItem>
+                          ))}
                         </ul>
                       </div>
                       <CommonLoadItem index={7}>
@@ -286,7 +204,7 @@ export default function InnerHeadline() {
                             targetId="process"
                           >
                             <TextScramble className="btn-caption mxd-scramble">
-                              Scroll to explore
+                              {t("headline.scrollToExplore")}
                             </TextScramble>
                             <i>
                               <svg
@@ -314,11 +232,13 @@ export default function InnerHeadline() {
                               <span>
                                 <Link href={`/`}>
                                   <TextScramble className="mxd-scramble">
-                                    Home
+                                    {t("headline.breadcrumbs.home")}
                                   </TextScramble>
                                 </Link>
                               </span>
-                              <span className="current-item">About Us </span>
+                              <span className="current-item">
+                                {t("headline.breadcrumbs.current")}{" "}
+                              </span>
                             </div>
                           </div>
                         </CommonLoadFade>

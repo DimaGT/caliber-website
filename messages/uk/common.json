@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "title": "Caliber Systems | Розробка ПЗ: веб, мобайл, IoT та AI",
+    "description": "Caliber Systems проєктує й запускає продакшен-софт: вебплатформи, мобільні застосунки, апаратний IoT і AI — як повну систему, так і окрему частину.",
+    "keywords": "Caliber Systems, розробка ПЗ на замовлення, SaaS, вебплатформи, мобільні застосунки, IoT, AI-продукти, full-stack"
+  },
+  "header": {
+    "startProject": "Почати проєкт",
+    "startProjectAria": "Почати проєкт із Caliber Systems"
+  },
+  "themeSwitcher": {
+    "day": "День",
+    "night": "Ніч",
+    "ariaLabel": "Перемкнути світлу і темну тему"
+  },
+  "langSwitcher": {
+    "ariaLabel": "Змінити мову"
+  },
+  "menu": {
+    "captionLine1": "Проєктуємо системи.",
+    "captionLine2": "Запускаємо продукти.",
+    "sections": {
+      "home": "Головна",
+      "works": "Роботи",
+      "pages": "Сторінки",
+      "insights": "Інсайти",
+      "contact": "Контакти"
+    },
+    "links": {
+      "home": "Головна",
+      "works": "Роботи",
+      "aboutUs": "Про нас",
+      "services": "Послуги",
+      "faq": "FAQ",
+      "contact": "Контакти",
+      "blog": "Блог",
+      "singlePost": "Окрема стаття"
+    },
+    "openAria": "Відкрити меню",
+    "contactLabel": "Контакти",
+    "engineeredBy": "Створено командою",
+    "brand": "Caliber Systems",
+    "copyright": "Copyright Caliber Systems"
+  },
+  "footer": {
+    "discover": "Навігація",
+    "contact": "Контакти",
+    "focus": "Напрями",
+    "ecosystem": "Екосистема",
+    "nav": {
+      "home": "Головна",
+      "about": "Про нас",
+      "systems": "Системи",
+      "services": "Послуги",
+      "contact": "Контакти"
+    },
+    "focusItems": {
+      "web": "Веб-системи",
+      "mobile": "Мобільні застосунки",
+      "iot": "Залізо та IoT"
+    },
+    "copyright": "Caliber Systems. Усі права захищено",
+    "slogan": "Веб, мобайл, хардвер — разом або окремо",
+    "backToTop": "Нагору"
+  }
+}

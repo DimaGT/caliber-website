@@ -1,7 +1,9 @@
 import BlurSection from "@/components/animations/BlurSection";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import { CommonScrollAnimated } from "@/components/animations/CommonScrollAnimated";
+import { useTranslations } from "next-intl";
 export default function SplitList2() {
+  const t = useTranslations("project");
   return (
     <>
       <BlurSection className="mxd-section padding-top-subtitle padding-bottom-default">
@@ -19,7 +21,7 @@ export default function SplitList2() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Challenge</span>
+                          <span>/ {t("challenge.label")}</span>
                         </CommonScrollAnimated>
                       </div>
                       <div className="mxd-block-split__manifest">
@@ -28,14 +30,8 @@ export default function SplitList2() {
                           className="manifest manifest-s mxd-split-lines"
                           animation="splitLines"
                         >
-                          The challenge was to create a template that feels bold
-                          and contemporary without overwhelming content or
-                          performance.
-                          <span>
-                            It needed to serve a wide range of creatives while
-                            remaining flexible and easy to customize for
-                            different project types and personal styles.
-                          </span>
+                          {t("challenge.manifest")}{" "}
+                          <span>{t("challenge.manifestAccent")}</span>
                         </CommonAnimatedText>
                       </div>
                     </div>
@@ -48,7 +44,7 @@ export default function SplitList2() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Provided Services</span>
+                          <span>/ {t("challenge.servicesLabel")}</span>
                         </CommonScrollAnimated>
                       </div>
                       {/* split data list */}
@@ -62,7 +58,7 @@ export default function SplitList2() {
                               as="p"
                               animation="inUp"
                             >
-                              Art direction
+                              {t("challenge.services.1.name")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__descr">
@@ -71,10 +67,7 @@ export default function SplitList2() {
                               as="p"
                               animation="inUp"
                             >
-                              Visual decisions were guided by a strong creative
-                              framework built around clarity and balance.
-                              Layout, typography, and motion work together to
-                              create a consistent and engaging experience.
+                              {t("challenge.services.1.description")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__divider divider-bottom" />
@@ -88,7 +81,7 @@ export default function SplitList2() {
                               as="p"
                               animation="inUp"
                             >
-                              Branding
+                              {t("challenge.services.2.name")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__descr">
@@ -97,10 +90,7 @@ export default function SplitList2() {
                               as="p"
                               animation="inUp"
                             >
-                              The project relies on a minimal yet expressive
-                              identity that highlights Azurio&apos;s character.
-                              Carefully selected colors, type, and graphic
-                              accents reinforce recognition and visual cohesion.
+                              {t("challenge.services.2.description")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__divider divider-bottom" />
@@ -114,7 +104,7 @@ export default function SplitList2() {
                               as="p"
                               animation="inUp"
                             >
-                              Web development
+                              {t("challenge.services.3.name")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__descr">
@@ -123,10 +113,7 @@ export default function SplitList2() {
                               as="p"
                               animation="inUp"
                             >
-                              Implementation focused on modern front-end
-                              standards and performance. Clear structure, smooth
-                              interactions and clean code provide flexibility
-                              and long-term maintainability.
+                              {t("challenge.services.3.description")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__divider divider-bottom" />

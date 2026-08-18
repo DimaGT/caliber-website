@@ -1,0 +1,54 @@
+/* ============================================================
+   CALIBER SYSTEMS — Gradient tokens
+   Four gradients. Each has a direction — never use flat
+   monochromatic gradients across whole surfaces.
+   Always read as energy emerging from a source.
+   ============================================================ */
+
+:root {
+  /* G·01 Plate — diagonal ember-to-paper, used for plate edges */
+  --g-plate:   linear-gradient(45deg,
+                 #FF3B00 0%,
+                 #F4F6F8 100%);
+
+  /* G·02 Horizon — vertical sunrise into ink, used for hero covers */
+  --g-horizon: linear-gradient(180deg,
+                 #FFA12E 0%,
+                 #FF3B00 10%,
+                 #FF0000 20%,
+                 #0A0B0D 100%);
+
+  /* G·03 Solar — radial ember on ink, used for "sun" surfaces */
+  --g-solar:   radial-gradient(circle at 50% 50%,
+                 #FFA12E 0%,
+                 #FF3B00 15%,
+                 #FF0000 20%,
+                 #0A0B0D 100%);
+
+  /* G·04 Sweep — diagonal ember sweep, used for plate-with-rule
+     and chapter-opener surfaces. Reads as "directional fire". */
+  --g-sweep:   linear-gradient(135deg,
+                 #FFA12E 0%,
+                 #FF3B00 75%,
+                 #FF0000 100%);
+
+  /* Plate-with-rule composite — the signature surface from
+     the brand guidelines color page and chapter openers.
+     A 6px ember rule on the left, then a directional sweep
+     fading into ink on the right. Use as background-image
+     on a section. */
+  --g-plate-rule: linear-gradient(90deg,
+                    #FF3B00 0px,
+                    #FF3B00 6px,
+                    rgba(255, 59, 0, 0.55) 6px,
+                    rgba(255, 59, 0, 0.18) 60%,
+                    rgba(10, 11, 13, 0.85) 100%);
+
+  /* Arc — soft radial used for cover sweeps (bottom-arc on hero).
+     Tune position with background-position when applying. */
+  --g-arc:     radial-gradient(ellipse 90% 60% at 50% 100%,
+                 #FFA12E 0%,
+                 #FF3B00 20%,
+                 #FF0000 35%,
+                 rgba(10, 11, 13, 0) 70%);
+}

@@ -2,13 +2,15 @@
 
 import BackToTop from "@/components/common/BackToTop";
 import TextScramble from "@/components/animations/TextScramble";
+import { useTranslations } from "next-intl";
 
 /** Same markup as the React Nextjs Template; click uses Lenis (`mxdToTop` parity). */
 export default function FooterBackToTop() {
+  const t = useTranslations("common.footer");
   return (
     <BackToTop className="btn btn-line-icon btn-line-default slide-up">
       <TextScramble className="btn-caption mxd-scramble">
-        Back to Top
+        {t("backToTop")}
       </TextScramble>
       <i>
         <svg

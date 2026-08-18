@@ -69,8 +69,8 @@
   align-items: center;
   z-index: 1000;
   font:
-    normal 600 1.4rem/1.6 "JetBrains Mono",
-    sans-serif;
+    normal 400 1.4rem/1.6 var(--_font-accent, "IBM Plex Mono"),
+    monospace;
   text-transform: uppercase;
   letter-spacing: 0.05rem;
   color: #e3e3f0;

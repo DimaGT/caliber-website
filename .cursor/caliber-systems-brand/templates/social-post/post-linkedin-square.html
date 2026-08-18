@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LinkedIn Statement — Caliber Systems</title>
+<link rel="stylesheet" href="../../tokens/brand.css" />
+<style>
+  /* Statement post 1080×1080. To export as PNG, screenshot the
+     .post element OR use scripts/render_social_post.py.
+     For browser viewing, body just provides a checker bg. */
+  body {
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+  }
+
+  .post {
+    width: 1080px;
+    height: 1080px;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    /* Scale down for viewing in browser; PNG export is at native size */
+    transform-origin: top left;
+  }
+  /* Auto-fit viewer: scale to fit viewport, no scrollbars */
+  @media (max-width: 1200px) {
+    .post { transform: scale(0.55); }
+    body { height: 1080px; padding: 12px; }
+  }
+
+  /* Arc surface — emerging from bottom-right */
+  .post::after {
+    content: "";
+    position: absolute;
+    inset: auto -20% -55% auto;
+    width: 100%;
+    height: 80%;
+    background: var(--g-arc);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .post__inner {
+    position: relative;
+    z-index: 2;
+    padding: 80px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Top: brand mark */
+  .post__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .post__top .logo { height: 36px; }
+  .post__top .id {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--mono-on-deep);
+  }
+  .post__top .id .dot { color: var(--ember); }
+
+  /* Middle: the statement */
+  .post__statement {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 84px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--paper);
+    max-width: 92%;
+  }
+  .post__statement strong {
+    color: var(--ember);
+    font-weight: 500;
+  }
+
+  /* Bottom: lead + sign-off */
+  .post__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .post__lead {
+    font-family: var(--font-sans);
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--paper);
+    opacity: 0.78;
+    max-width: 62%;
+    margin: 0;
+  }
+  .post__sign {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--paper);
+    text-align: right;
+    line-height: 1.6;
+  }
+  .post__sign .accent { color: var(--ember); }
+  .post__sign .sq {
+    display: inline-block;
+    width: 10px; height: 10px;
+    background: var(--ember);
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="post">
+  <div class="post__inner">
+
+    <div class="post__top">
+      <img class="logo" src="../../assets/logos/logo_full_white.svg" alt="Caliber Systems" />
+      <span class="id">CALIBER <span class="dot">·</span> {POST_ID}</span>
+    </div>
+
+    <h1 class="post__statement">
+      {STATEMENT_LINE_1}<br/>
+      <strong>{STATEMENT_LINE_2}</strong>
+    </h1>
+
+    <div class="post__bottom">
+      <p class="post__lead">{LEAD_LINE}</p>
+      <div class="post__sign">
+        <span class="sq"></span>{SIGN_OFF}<br/>
+        <span class="accent">— {URL_OR_HANDLE}</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

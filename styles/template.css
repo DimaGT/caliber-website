@@ -4,6 +4,218 @@
 @import "../public/css/plugins.css";
 @import "../public/css/main.css";
 @import "./menu-open.css";
+
+/* Brand type: IBM Plex Sans 400/500 + IBM Plex Mono 400.
+   Loaded faces only — existing 600/700 rules resolve to the nearest face. */
+html {
+  font-synthesis-weight: none;
+}
+
+/* Caliber — paper surface + ember accent */
+:root {
+  --base--light: #f4f6f8;
+  --base-rgb--light: 244, 246, 248;
+  --base-tint--light: #f4f6f8;
+  --base-tint-rgb--light: 244, 246, 248;
+  --base-bright--light: #f4f6f8;
+  --base-bright-rgb--light: 244, 246, 248;
+  --pt-base: #f4f6f8;
+  --accent--light: #ff3b00;
+  --accent--dark: #ff3b00;
+  --highlight--light: #ff3b00;
+  --highlight--dark: #ff3b00;
+  --pt-t-accent-medium: #ff3b00;
+  --pt-t-accent-muted: #ff3b00;
+}
+
+/* Language switcher — reuses color-switcher look, text-only (no "/" divider, visible on mobile) */
+.caliber-lang-switcher .switcher-text::after {
+  content: none;
+}
+.caliber-lang-switcher .switcher-text {
+  display: inline-flex;
+  font: normal 400 1.8rem var(--_font-accent);
+  text-transform: uppercase;
+  letter-spacing: -0.05rem;
+  white-space: nowrap;
+}
+
+/* Pin language + theme next to the burger so they stay on scroll */
+.caliber-header-pin {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.caliber-header-pin .mxd-header__link {
+  margin-inline-end: 0.4rem;
+}
+
+.caliber-header-pin .caliber-lang-switcher {
+  margin-inline-end: 0.8rem;
+}
+
+@media only screen and (min-width: 768px) {
+  .caliber-header-pin {
+    gap: 1.2rem;
+  }
+
+  .caliber-header-pin .mxd-header__link {
+    margin-inline-end: 0.4rem;
+  }
+
+  .caliber-header-pin .caliber-lang-switcher {
+    margin-inline-end: 0.8rem;
+  }
+}
+
+/* Full CTA label needs ~18rem; below ~1100px it collides with the wordmark. */
+@media only screen and (min-width: 768px) and (max-width: 1099px) {
+  .caliber-header-pin .mxd-header__link {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .caliber-header-pin .mxd-header__link .btn-caption {
+    display: none;
+  }
+}
+
+@media only screen and (min-width: 1100px) {
+  .caliber-header-pin {
+    gap: 1.6rem;
+  }
+
+  .caliber-header-pin .mxd-header__link {
+    margin-inline-end: 0.8rem;
+  }
+
+  .caliber-header-pin .caliber-lang-switcher {
+    margin-inline-end: 1.4rem;
+  }
+}
+
+.mxd-menu__contain .mxd-color-switcher,
+.mxd-menu__contain .mxd-header__link {
+  color: var(--nl-white);
+}
+
+.mxd-menu__contain .mxd-header__link svg {
+  fill: currentColor;
+}
+
+.no-touch .mxd-menu__contain .mxd-color-switcher:hover,
+.no-touch .mxd-menu__contain .mxd-header__link:hover {
+  color: rgba(var(--nl-white-rgb), 0.7);
+}
+
+.caliber-lang-switcher {
+  width: auto;
+  min-width: 3.6rem;
+}
+
+.mxd-header.is-hidden {
+  pointer-events: none;
+}
+
+.mxd-logo {
+  max-width: 100%;
+}
+
+@media only screen and (max-width: 767px) {
+  .mxd-header {
+    top: 3rem;
+    padding-top: 0;
+    height: 3.6rem;
+    align-items: center;
+    width: auto;
+    max-width: calc(100% - 24rem);
+  }
+
+  .mxd-header__logo,
+  .mxd-logo {
+    display: flex;
+    align-items: center;
+    line-height: 0;
+  }
+
+  .mxd-menu__contain {
+    top: 3rem;
+    height: 3.6rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .caliber-header-pin {
+    height: 3.6rem;
+  }
+
+  /* Overlay wordmark sits in the same 3.6rem row as the pin controls */
+  .mxd-menu__logo {
+    top: 3rem;
+    height: 3.6rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .mxd-menu__logo .menu-logo {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    line-height: 0;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .mxd-header {
+    width: auto;
+    max-width: calc(100% - 6rem - 40rem);
+  }
+
+  .mxd-menu__contain {
+    height: 4rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .caliber-header-pin {
+    height: 4rem;
+  }
+
+  .mxd-menu__logo {
+    height: 4rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .mxd-menu__logo .menu-logo {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    line-height: 0;
+  }
+
+  .mxd-logo .caliber-logo,
+  .menu-logo .caliber-logo {
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+
+@media only screen and (min-width: 1100px) {
+  .mxd-header {
+    max-width: calc(100% - 6rem - 50rem);
+  }
+}
+
+@media only screen and (min-width: 1600px) {
+  .mxd-header {
+    width: auto;
+    max-width: calc(100% - 10rem - 52rem);
+  }
+}
+
 .image-auto {
   /* width: auto !important; */
   height: auto !important;
@@ -46,4 +258,1304 @@
 }
 .no-touch .mxd-menu .main-menu__item.main-menu__item--current .main-menu__toggle:hover svg {
   fill: var(--accent);
+}
+
+/* Overlay menu footer: solid plate so scrolled links don't collide with the line */
+@media only screen and (min-width: 1200px) {
+  .mxd-menu__left {
+    padding-bottom: 9rem;
+  }
+
+  .mxd-menu__data {
+    background-color: var(--base-opp);
+    box-shadow: 0 -3.2rem 2.4rem 1.2rem var(--base-opp);
+  }
+
+  .mxd-menu__data .menu-data__text {
+    white-space: nowrap;
+  }
+
+  .mxd-menu__data .menu-data__right {
+    justify-content: flex-end;
+  }
+}
+
+/* Hero #06 + ColorBends: show true shader colors (no difference blend / video layer hacks) */
+.mxd-hero-06__top {
+  mix-blend-mode: normal;
+}
+
+.mxd-hero-06__media > div {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.mxd-hero-06__media {
+  background-color: #0a0b0d;
+}
+
+.mxd-hero-06__tags .tags-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Inner must inherit the fullheight section — otherwise hero-06 % height
+   collapses to content and the shader only covers half the viewport. */
+.caliber-hero.mxd-hero-fullheight {
+  height: 100svh;
+  height: 100dvh;
+}
+
+.caliber-hero .pinned-section__inner,
+.caliber-hero .mxd-hero-06 {
+  height: 100%;
+  min-height: 0;
+}
+
+@media only screen and (max-width: 1199px) {
+  .caliber-hero {
+    overflow: hidden;
+  }
+
+  .caliber-hero .mxd-hero-06__wrap {
+    justify-content: flex-end;
+    padding-top: 8.8rem;
+  }
+
+  .caliber-hero .mxd-hero-06__top {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin-top: 0;
+    padding: 0;
+    width: 100%;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .caliber-hero .mxd-hero-06__tags {
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .caliber-hero .mxd-hero-06__tags .tags-column,
+  .caliber-hero .mxd-hero-06__tags .tags-column ul {
+    display: contents;
+  }
+
+  .caliber-hero .mxd-hero-06__headline h1 {
+    font-size: clamp(3.4rem, 8vw, 7.2rem);
+    line-height: 1.06;
+  }
+
+  .caliber-hero .mxd-hero-06__bottom {
+    flex-shrink: 0;
+    padding-bottom: 2.8rem;
+  }
+
+  .caliber-hero .mxd-hero-06__caption {
+    max-width: 36rem;
+    margin-bottom: 1.6rem;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .caliber-hero .mxd-hero-06__wrap {
+    padding: 8.4rem 2.4rem 0;
+  }
+
+  .caliber-hero .mxd-hero-06__tags {
+    gap: 0.4rem 1.2rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .caliber-hero .mxd-hero-06__bottom {
+    padding-bottom: 2.4rem;
+  }
+
+  .caliber-hero-controls {
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+
+  .caliber-home .caliber-hero + .mxd-section.padding-top-number {
+    padding-top: 4.8rem;
+  }
+}
+
+/* Desktop hero: template jumps to 12rem type at 1200px — too large for
+   ~1217–1400 laptops and long Ukrainian lines. Scale the whole stack together. */
+@media only screen and (min-width: 1200px) {
+  .caliber-hero .mxd-hero-06__wrap {
+    padding-left: clamp(4rem, 4.5vw, 10rem);
+    padding-right: clamp(4rem, 4.5vw, 10rem);
+  }
+
+  .caliber-hero .mxd-hero-06__top {
+    align-items: flex-start;
+    gap: clamp(2.4rem, 4vw, 8rem);
+    padding-top: clamp(5.6rem, 8vh, 8.1rem);
+  }
+
+  .caliber-hero .mxd-hero-06__tags {
+    flex-shrink: 0;
+    gap: clamp(1.2rem, 1.4vw, 2.3rem);
+    padding-top: clamp(0.4rem, 1.2vw, 3.9rem);
+  }
+
+  .caliber-hero .mxd-hero-06__headline {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .caliber-hero .mxd-hero-06__headline h1,
+  .caliber-hero .mxd-hero-06__headline h1.medium {
+    /* 7.2rem at 1200px → 12rem from ~1800px (full size on 1920) */
+    font-size: clamp(7.2rem, 8vw - 2.4rem, 12rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .caliber-hero .mxd-hero-06__bottom {
+    gap: clamp(2rem, 3vw, 4rem);
+    padding-bottom: clamp(2.4rem, 3.2vh, 3.5rem);
+  }
+
+  .caliber-hero .mxd-hero-06__caption {
+    flex: 1 1 auto;
+    max-width: min(56rem, 54%);
+  }
+
+  .caliber-hero .mxd-hero-06__caption p {
+    font-size: clamp(1.8rem, 2vw - 0.6rem, 3rem);
+  }
+
+  .caliber-hero .mxd-hero-06__controls {
+    flex-shrink: 0;
+  }
+}
+
+@media only screen and (min-width: 1200px) and (max-height: 820px) {
+  .caliber-hero .mxd-hero-06__top {
+    padding-top: 5.2rem;
+  }
+
+  .caliber-hero .mxd-hero-06__tags {
+    padding-top: 0.2rem;
+    gap: 1.2rem;
+  }
+
+  .caliber-hero .mxd-hero-06__bottom {
+    padding-bottom: 2.2rem;
+  }
+}
+
+/* Opaque surfaces for stacked pinned scroll sections (text must not bleed through) */
+.mxd-pinned-scroll-surface,
+.mxd-hero-scroll-surface {
+  position: relative;
+  background-color: var(--base);
+}
+
+.mxd-pinned-scroll-surface--1,
+.mxd-hero-scroll-surface {
+  z-index: 2;
+}
+
+.mxd-pinned-scroll-surface--2 {
+  z-index: 3;
+}
+
+.mxd-pinned-scroll-surface--3 {
+  z-index: 4;
+}
+
+.mxd-pinned-scroll-surface--4 {
+  z-index: 5;
+}
+
+.mxd-promo.mxd-gravity-section.caliber-gravity {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.mxd-gravity-section.caliber-gravity .mxd-promo__wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.mxd-gravity-section.caliber-gravity .mxd-promo__objects {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mxd-gravity-section.caliber-gravity .mxd-promo__objects .object {
+  pointer-events: auto;
+}
+
+.mxd-gravity-section.caliber-gravity .mxd-promo__content {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mxd-gravity-section.caliber-gravity .mxd-promo__content * {
+  pointer-events: none;
+}
+
+.mxd-gravity-section.caliber-gravity .mxd-promo__btngroup,
+.mxd-gravity-section.caliber-gravity .mxd-promo__btngroup *,
+.mxd-gravity-section.caliber-gravity .mxd-promo__caption a,
+.mxd-gravity-section.caliber-gravity .mxd-promo__caption a * {
+  pointer-events: auto;
+}
+
+.caliber-gravity__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.mxd-gravity-section.caliber-gravity .caliber-gravity__bg .caliber-plate-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: var(--caliber-plate-gradient-light);
+}
+
+html[color-scheme="dark"] .mxd-gravity-section.caliber-gravity .caliber-gravity__bg .caliber-plate-gradient {
+  background: var(--caliber-plate-gradient-dark);
+}
+
+@media only screen and (max-width: 767px) {
+  .mxd-gravity-section.caliber-gravity .object.caliber-gravity-chip--desktop {
+    display: none;
+  }
+}
+
+.mxd-gravity-section.caliber-gravity .object.object-permanent {
+  background-color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.mxd-gravity-section.caliber-gravity .object.object-permanent p {
+  color: #0f0f0f;
+}
+
+.mxd-gravity-section.caliber-gravity .object.object-image img {
+  height: auto;
+}
+
+.mxd-gravity-section.caliber-gravity .object.object-logo {
+  width: 5.6rem;
+  padding: 0;
+  overflow: visible;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.mxd-gravity-section.caliber-gravity .object.object-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media only screen and (min-width: 768px) {
+  .mxd-gravity-section.caliber-gravity .object.object-logo {
+    width: 8rem;
+  }
+}
+
+@media only screen and (min-width: 1600px) {
+  .mxd-gravity-section.caliber-gravity .object.object-logo {
+    width: 9.2rem;
+  }
+}
+
+/* Caliber brand marks & full-span guideline fields */
+.caliber-brand-section {
+  position: relative;
+}
+
+.pinned-section__inner.caliber-brand-section {
+  position: relative;
+}
+
+.caliber-brand-section > .mxd-container {
+  position: relative;
+  z-index: 1;
+}
+
+.caliber-brand-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.caliber-section-title__number-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.caliber-testimonials-mark {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+/* Testimonials — framed cards with ember corner brackets */
+.caliber-testimonials .mxd-testimonials-sticky__cards {
+  counter-reset: caliber-testimonial;
+}
+
+.caliber-testimonials .caliber-testimonial-card {
+  counter-increment: caliber-testimonial;
+  position: relative;
+  border: 1px solid rgba(10, 11, 13, 0.1);
+  background-color: var(--base-bright);
+  box-shadow: 0 1.6rem 4.8rem rgba(10, 11, 13, 0.04);
+  transition:
+    border-color var(--_animspeed-medium) var(--_animbezier),
+    box-shadow var(--_animspeed-medium) var(--_animbezier);
+}
+
+.caliber-testimonials .caliber-testimonial-card::before,
+.caliber-testimonials .caliber-testimonial-card::after {
+  content: "";
+  position: absolute;
+  width: 2.8rem;
+  height: 2.8rem;
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    width var(--_animspeed-medium) var(--_animbezier),
+    height var(--_animspeed-medium) var(--_animbezier);
+}
+
+.caliber-testimonials .caliber-testimonial-card::before {
+  top: 1.4rem;
+  left: 1.4rem;
+  border-top: 2px solid #ff3b00;
+  border-left: 2px solid #ff3b00;
+}
+
+.caliber-testimonials .caliber-testimonial-card::after {
+  right: 1.4rem;
+  bottom: 1.4rem;
+  border-right: 2px solid #ff3b00;
+  border-bottom: 2px solid #ff3b00;
+}
+
+.caliber-testimonials .caliber-testimonial-card .mxd-testimonials-card__quote::after {
+  content: "[" counter(caliber-testimonial, decimal-leading-zero) "]";
+  display: block;
+  margin-top: 1rem;
+  font: normal 400 1.1rem/1 var(--_font-accent);
+  letter-spacing: 0.08em;
+  color: #ff3b00;
+}
+
+.caliber-testimonials .caliber-testimonial-card .mxd-testimonials-card__controls {
+  position: relative;
+}
+
+.caliber-testimonials .caliber-testimonial-card .mxd-testimonials-card__quote svg {
+  fill: rgba(255, 59, 0, 0.55);
+  transition: fill var(--_animspeed-medium) var(--_animbezier);
+}
+
+.no-touch .caliber-testimonials .caliber-testimonial-card:hover {
+  border-color: rgba(255, 59, 0, 0.28);
+  box-shadow:
+    0 2rem 5.6rem rgba(10, 11, 13, 0.06),
+    inset 0 0 0 1px rgba(255, 59, 0, 0.06);
+}
+
+.no-touch .caliber-testimonials .caliber-testimonial-card:hover::before,
+.no-touch .caliber-testimonials .caliber-testimonial-card:hover::after {
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+.no-touch .caliber-testimonials .caliber-testimonial-card:hover .mxd-testimonials-card__quote svg {
+  fill: #ff3b00;
+}
+
+@media only screen and (min-width: 768px) {
+  .caliber-testimonials .caliber-testimonial-card::before,
+  .caliber-testimonials .caliber-testimonial-card::after {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .caliber-testimonials .caliber-testimonial-card::before {
+    top: 2rem;
+    left: 2rem;
+  }
+
+  .caliber-testimonials .caliber-testimonial-card::after {
+    right: 2rem;
+    bottom: 2rem;
+  }
+
+  .caliber-testimonials .caliber-testimonial-card .mxd-testimonials-card__quote::after {
+    font-size: 1.3rem;
+    margin-top: 1.2rem;
+  }
+
+  .no-touch .caliber-testimonials .caliber-testimonial-card:hover::before,
+  .no-touch .caliber-testimonials .caliber-testimonial-card:hover::after {
+    width: 4.8rem;
+    height: 4.8rem;
+  }
+}
+
+[color-scheme="dark"] .caliber-testimonials .caliber-testimonial-card {
+  border-color: rgba(244, 246, 248, 0.1);
+  box-shadow: 0 1.6rem 4.8rem rgba(0, 0, 0, 0.22);
+}
+
+[color-scheme="dark"] .no-touch .caliber-testimonials .caliber-testimonial-card:hover {
+  border-color: rgba(255, 59, 0, 0.35);
+  box-shadow:
+    0 2rem 5.6rem rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 59, 0, 0.1);
+}
+
+.caliber-testimonial-play-photo {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.caliber-testimonial-play-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 11, 13, 0.36);
+  opacity: 0;
+  transition: opacity var(--_animspeed-medium) var(--_animbezier);
+}
+
+.caliber-testimonial-play-photo__icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #ff3b00;
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.86);
+  transition:
+    opacity var(--_animspeed-medium) var(--_animbezier),
+    transform var(--_animspeed-medium) var(--_animbezier),
+    box-shadow var(--_animspeed-medium) var(--_animbezier);
+}
+
+.caliber-testimonial-play-photo__icon svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+  transform: translateX(0.08rem);
+}
+
+.no-touch .caliber-testimonial-card:hover .caliber-testimonial-play-photo::after,
+.caliber-testimonial-play-photo:focus-visible::after {
+  opacity: 1;
+}
+
+.no-touch .caliber-testimonial-card:hover .caliber-testimonial-play-photo__icon,
+.caliber-testimonial-play-photo:focus-visible .caliber-testimonial-play-photo__icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.no-touch .caliber-testimonial-card:hover .caliber-testimonial-play-photo:hover .caliber-testimonial-play-photo__icon {
+  transform: translate(-50%, -50%) scale(1.12);
+  box-shadow: 0 0 0 0.4rem rgba(255, 59, 0, 0.28);
+}
+
+.caliber-testimonial-video-thumb {
+  isolation: isolate;
+}
+
+.caliber-testimonial-video-thumb__play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: rgba(10, 11, 13, 0.18);
+  cursor: pointer;
+  transition: background var(--_animspeed-medium) var(--_animbezier);
+}
+
+.caliber-testimonial-video-thumb__play svg {
+  width: 5.6rem;
+  height: 5.6rem;
+  padding: 1.6rem 1.5rem 1.6rem 1.7rem;
+  border-radius: 50%;
+  background: #ff3b00;
+  fill: #fff;
+  transition:
+    transform var(--_animspeed-medium) var(--_animbezier),
+    box-shadow var(--_animspeed-medium) var(--_animbezier);
+}
+
+.no-touch .caliber-testimonial-video-thumb__play:hover {
+  background: rgba(10, 11, 13, 0.36);
+}
+
+.no-touch .caliber-testimonial-video-thumb__play:hover svg {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 0.8rem rgba(255, 59, 0, 0.28);
+}
+
+.caliber-video-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem;
+  background: rgba(10, 11, 13, 0.82);
+}
+
+.caliber-video-dialog__close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 1;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: normal 400 3.2rem/1 var(--_font-accent);
+  cursor: pointer;
+}
+
+.caliber-video-dialog__frame {
+  width: min(42rem, calc(100vw - 4.8rem));
+  aspect-ratio: 9 / 16;
+  max-height: min(86vh, calc((100vw - 4.8rem) * 16 / 9));
+  background: #000;
+  overflow: hidden;
+}
+
+.caliber-video-dialog__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Ember signal — highlighted words & UI accents */
+.caliber-signal,
+.caliber-signal .line,
+h2 .caliber-signal,
+h2 .caliber-signal .line,
+.manifest .caliber-signal,
+.manifest .caliber-signal .line,
+.mxd-services-list__number .caliber-signal {
+  color: #ff3b00;
+}
+
+.btn-line.caliber-signal-btn,
+.btn-line.caliber-signal-btn .btn-caption {
+  color: #ff3b00;
+}
+
+.no-touch .btn-line.caliber-signal-btn:hover,
+.no-touch .btn-line.caliber-signal-btn:hover .btn-caption {
+  color: #ff0000;
+}
+
+.caliber-hero-controls {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.caliber-works-archive {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 26rem;
+  padding: 2.4rem;
+  border: 1px solid rgba(10, 11, 13, 0.1);
+  background-color: var(--base-bright);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    border-color var(--_animspeed-medium) var(--_animbezier),
+    box-shadow var(--_animspeed-medium) var(--_animbezier);
+}
+
+.caliber-works-archive::before,
+.caliber-works-archive::after {
+  content: "";
+  position: absolute;
+  width: 2.8rem;
+  height: 2.8rem;
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    width var(--_animspeed-medium) var(--_animbezier),
+    height var(--_animspeed-medium) var(--_animbezier);
+}
+
+.caliber-works-archive::before {
+  top: 1.4rem;
+  left: 1.4rem;
+  border-top: 2px solid #ff3b00;
+  border-left: 2px solid #ff3b00;
+}
+
+.caliber-works-archive::after {
+  right: 1.4rem;
+  bottom: 1.4rem;
+  border-right: 2px solid #ff3b00;
+  border-bottom: 2px solid #ff3b00;
+}
+
+.caliber-works-archive__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.caliber-works-archive__index {
+  font: normal 400 1.3rem/1 var(--_font-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff3b00;
+}
+
+.caliber-works-archive__mark {
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+}
+
+.caliber-works-archive__mark::before,
+.caliber-works-archive__mark::after {
+  content: "";
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: linear-gradient(135deg, #ff3700 0%, #f81f01 100%);
+}
+
+.caliber-works-archive__mark::before {
+  top: 0;
+  left: 0;
+}
+
+.caliber-works-archive__mark::after {
+  right: 0;
+  bottom: 0;
+}
+
+.caliber-works-archive__count {
+  font: normal 400 8.8rem/0.85 var(--_font-accent);
+  letter-spacing: -0.06em;
+  color: var(--t-bright);
+}
+
+.caliber-works-archive__label {
+  font: normal 400 1.4rem/1.2 var(--_font-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-medium);
+}
+
+.no-touch .caliber-works-archive:hover {
+  border-color: rgba(255, 59, 0, 0.28);
+  box-shadow:
+    0 2rem 5.6rem rgba(10, 11, 13, 0.06),
+    inset 0 0 0 1px rgba(255, 59, 0, 0.06);
+}
+
+.no-touch .caliber-works-archive:hover::before,
+.no-touch .caliber-works-archive:hover::after {
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+.no-touch .caliber-works-archive:hover .caliber-works-archive__count {
+  color: #ff3b00;
+}
+
+@media only screen and (min-width: 1600px) {
+  .caliber-works-archive {
+    min-height: 32rem;
+    padding: 3.2rem;
+  }
+
+  .caliber-works-archive__count {
+    font-size: 11rem;
+  }
+}
+
+[color-scheme="dark"] .caliber-works-archive {
+  border-color: rgba(244, 246, 248, 0.1);
+  box-shadow: 0 1.6rem 4.8rem rgba(0, 0, 0, 0.22);
+}
+
+[color-scheme="dark"] .no-touch .caliber-works-archive:hover {
+  border-color: rgba(255, 59, 0, 0.35);
+  box-shadow:
+    0 2rem 5.6rem rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 59, 0, 0.1);
+}
+
+.caliber-split-descr__image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.15 / 1;
+}
+
+.caliber-split-descr__image video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: inherit;
+}
+
+.mxd-split-descr__content p + p {
+  margin-top: 1.6em;
+  color: var(--t-medium);
+}
+
+@media only screen and (min-width: 768px) {
+  .mxd-split-descr__content p + p {
+    margin-top: 1.8em;
+  }
+}
+
+.caliber-split-descr__tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2.4rem 3.2rem;
+}
+
+.caliber-split-descr__tag-col {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1.2rem;
+  flex: 0 1 auto;
+}
+
+.caliber-split-descr__tag-mark {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.caliber-split-descr__tag-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+@media only screen and (min-width: 768px) {
+  .caliber-split-descr__tags-row {
+    gap: 3.2rem 5.6rem;
+  }
+
+  .caliber-split-descr__tag-col {
+    gap: 1.6rem;
+  }
+
+  .caliber-split-descr__tag-list {
+    gap: 0.6rem;
+  }
+}
+
+.caliber-split-descr__image > :not(.caliber-brand-lines-field) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Full-bleed red guideline grid (CSS only — not SVG) */
+.caliber-brand-lines-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.caliber-brand-lines-field__line {
+  position: absolute;
+  background-color: var(--caliber-line-color, rgba(255, 0, 0, 0.22));
+}
+
+.caliber-brand-lines-field__line--v {
+  top: 0;
+  bottom: 0;
+  left: var(--caliber-line-x, 78%);
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.caliber-brand-lines-field__line--h {
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.caliber-brand-lines-field__line--h-1 {
+  top: var(--caliber-line-y-1, 28%);
+}
+
+.caliber-brand-lines-field__line--h-2 {
+  top: var(--caliber-line-y-2, 72%);
+}
+
+.caliber-brand-lines-field__mark {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+.caliber-brand-lines-field__mark--primary {
+  left: var(--caliber-line-x, 78%);
+  top: var(--caliber-line-y-2, 72%);
+}
+
+.caliber-brand-lines-field__mark--secondary {
+  left: var(--caliber-line-x, 78%);
+  top: var(--caliber-line-y-1, 28%);
+}
+
+.caliber-brand-lines-field--light {
+  --caliber-line-color: rgba(255, 0, 0, 0.2);
+}
+
+.caliber-brand-lines-field--dark {
+  --caliber-line-color: rgba(255, 59, 0, 0.38);
+}
+
+.caliber-brand-lines-field--section {
+  --caliber-line-x: 76%;
+  --caliber-line-y-1: 30%;
+  --caliber-line-y-2: 74%;
+}
+
+.caliber-brand-lines-field--section-alt {
+  --caliber-line-x: 24%;
+  --caliber-line-y-1: 22%;
+  --caliber-line-y-2: 68%;
+}
+
+.caliber-brand-lines-field--image {
+  --caliber-line-x: 82%;
+  --caliber-line-y-1: 24%;
+  --caliber-line-y-2: 78%;
+}
+
+.caliber-brand-lines-field--cta {
+  --caliber-line-x: 68%;
+  --caliber-line-y-1: 35%;
+  --caliber-line-y-2: 82%;
+}
+
+@media only screen and (min-width: 1200px) {
+  .caliber-brand-lines-field--section {
+    --caliber-line-x: 80%;
+  }
+
+  .caliber-brand-lines-field--section-alt {
+    --caliber-line-x: 20%;
+  }
+}
+
+.caliber-logo {
+  width: auto;
+  height: auto;
+}
+
+.mxd-logo .caliber-logo,
+.menu-logo .caliber-logo {
+  width: auto;
+  height: auto;
+  max-height: 2.2rem;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media only screen and (min-width: 768px) {
+  .mxd-logo .caliber-logo,
+  .menu-logo .caliber-logo {
+    max-height: 4rem;
+  }
+}
+
+.caliber-footer-logo {
+  display: block;
+  width: 100%;
+  font-size: 0;
+  line-height: 0;
+}
+
+.caliber-footer-logo .caliber-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Theme-aware logo: black on light, white on dark */
+.caliber-logo.caliber-logo--for-dark {
+  display: none;
+}
+
+html[color-scheme="dark"] .caliber-logo.caliber-logo--for-light {
+  display: none;
+}
+
+html[color-scheme="dark"] .caliber-logo.caliber-logo--for-dark {
+  display: block;
+}
+
+/* Overlay menu logo: panel is --base-opp (light in dark theme). Video is
+   desktop-only, so below 1200px the mark must invert with the panel. */
+.mxd-menu__logo .menu-logo {
+  mix-blend-mode: normal;
+}
+
+.menu-logo .caliber-logo--menu-ink {
+  display: none;
+}
+
+.menu-logo .caliber-logo--menu-white {
+  display: block;
+}
+
+html[color-scheme="dark"] .menu-logo .caliber-logo--menu-ink {
+  display: block;
+}
+
+html[color-scheme="dark"] .menu-logo .caliber-logo--menu-white {
+  display: none;
+}
+
+@media only screen and (min-width: 1200px) {
+  .menu-logo .caliber-logo--menu-ink,
+  html[color-scheme="dark"] .menu-logo .caliber-logo--menu-ink {
+    display: none;
+  }
+
+  .menu-logo .caliber-logo--menu-white,
+  html[color-scheme="dark"] .menu-logo .caliber-logo--menu-white {
+    display: block;
+  }
+}
+
+.caliber-calendly-card {
+  position: relative;
+  max-width: 42rem;
+  margin-top: 7.2rem;
+  padding: 3.2rem 3.2rem 2.4rem;
+  border: 1px solid rgba(10, 11, 13, 0.1);
+  background-color: var(--base-bright);
+  box-shadow: 0 1.6rem 4.8rem rgba(10, 11, 13, 0.04);
+  overflow: visible;
+}
+
+.caliber-calendly-card__duck {
+  position: absolute;
+  top: -5.6rem;
+  right: -1.2rem;
+  width: 11.2rem;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  transform: rotate(8deg);
+}
+
+.caliber-calendly-card::before,
+.caliber-calendly-card::after {
+  content: "";
+  position: absolute;
+  width: 2.4rem;
+  height: 2.4rem;
+  pointer-events: none;
+}
+
+.caliber-calendly-card::before {
+  top: 1.2rem;
+  left: 1.2rem;
+  border-top: 2px solid #ff3b00;
+  border-left: 2px solid #ff3b00;
+}
+
+.caliber-calendly-card::after {
+  right: 1.2rem;
+  bottom: 1.2rem;
+  border-right: 2px solid #ff3b00;
+  border-bottom: 2px solid #ff3b00;
+}
+
+.caliber-calendly-card__title {
+  margin: 0 0 1.2rem;
+  font: normal 400 2.4rem/1.2 var(--_font-accent);
+}
+
+.caliber-calendly-card__text {
+  margin: 0 0 2.4rem;
+  max-width: 24rem;
+}
+
+.caliber-calendly-card__powered {
+  margin: 2rem 0 0;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+
+.caliber-calendly-card__powered span {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-weight: 600;
+}
+
+[color-scheme="dark"] .caliber-calendly-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1.6rem 4.8rem rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 1199px) {
+  .caliber-calendly-card {
+    margin-top: 6.4rem;
+    margin-bottom: 4rem;
+  }
+
+  .caliber-calendly-card__duck {
+    top: -4.8rem;
+    right: 0.8rem;
+    width: 9.6rem;
+  }
+}
+
+.caliber-insight-media {
+  display: block;
+  line-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.caliber-insight-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  background: #111;
+}
+
+.mxd-article__thumb .caliber-insight-thumb {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.post-featured-fullscreen__thumb .caliber-insight-thumb {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.mxd-blog-item__media video.caliber-insight-thumb,
+.post-simple-alt__media video.caliber-insight-thumb {
+  -webkit-transform: scale(1.08);
+  -moz-transform: scale(1.08);
+  -ms-transform: scale(1.08);
+  transform: scale(1.08);
+  -webkit-transform-origin: top center;
+  -moz-transform-origin: top center;
+  -ms-transform-origin: top center;
+  transform-origin: top center;
+  will-change: transform;
+  -webkit-transition: -webkit-transform var(--_animspeed-medium);
+  transition: -webkit-transform var(--_animspeed-medium);
+  -moz-transition:
+    transform var(--_animspeed-medium),
+    -moz-transform var(--_animspeed-medium);
+  transition: transform var(--_animspeed-medium);
+  transition:
+    transform var(--_animspeed-medium),
+    -webkit-transform var(--_animspeed-medium),
+    -moz-transform var(--_animspeed-medium);
+}
+
+.post-simple-alt__media video.caliber-insight-thumb {
+  -webkit-transform: scale(1.04);
+  -moz-transform: scale(1.04);
+  -ms-transform: scale(1.04);
+  transform: scale(1.04);
+}
+
+.no-touch .mxd-blog-item:hover .mxd-blog-item__media video,
+.no-touch .post-simple-alt:hover .post-simple-alt__media video {
+  -webkit-transform: scale(1);
+  -moz-transform: scale(1);
+  -ms-transform: scale(1);
+  transform: scale(1);
+}
+
+.mxd-article__thumb video.caliber-insight-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mxd-article-comments .comments-respond__row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Home landing: stacked section paddings are too large on small screens */
+@media only screen and (max-width: 767px) {
+  .caliber-home .mxd-section.padding-top-number,
+  .caliber-home .mxd-section.padding-top-title {
+    padding-top: 6.4rem;
+  }
+
+  .caliber-home .mxd-section.padding-bottom-default,
+  .caliber-home .mxd-section.padding-bottom-preview,
+  .caliber-home .mxd-section.padding-bottom-tags-mobile {
+    padding-bottom: 6.4rem;
+  }
+
+  .caliber-home .mxd-section-title.pre-grid,
+  .caliber-home .mxd-section-title.pre-subtitle-s,
+  .caliber-home .mxd-section-title.pre-subtitle-s.controls-bottom-mobile {
+    margin-bottom: 3.6rem;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .caliber-home .mxd-section.padding-top-number,
+  .caliber-home .mxd-section.padding-top-title {
+    padding-top: 10rem;
+  }
+
+  .caliber-home .mxd-section.padding-bottom-default,
+  .caliber-home .mxd-section.padding-bottom-preview,
+  .caliber-home .mxd-section.padding-bottom-tags-mobile {
+    padding-bottom: 10rem;
+  }
+}
+
+/* About: Process sits next to Approach (marquee off) — keep a short, even gap */
+.mxd-section.caliber-process-to-approach {
+  padding-bottom: 4rem;
+}
+
+.mxd-section.caliber-approach-from-process {
+  padding-top: 4rem;
+}
+
+@media only screen and (min-width: 768px) {
+  .mxd-section.caliber-process-to-approach {
+    padding-bottom: 5rem;
+  }
+
+  .mxd-section.caliber-approach-from-process {
+    padding-top: 5rem;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .mxd-section.caliber-process-to-approach {
+    padding-bottom: 6rem;
+  }
+
+  .mxd-section.caliber-approach-from-process {
+    padding-top: 6rem;
+  }
+}
+
+/* Branded hover art is portrait (~380x490) — fit inside 36rem cursor frame without crop */
+.mxd-cursor__image img[src*="/img/branded/"] {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* About headline: branded cutouts must sit fully in the tile (TV antennas, unicorn mane) */
+.inner-headline__centered .headline-banner-01,
+.inner-headline__centered .headline-banner-02 {
+  overflow: visible;
+}
+
+.inner-headline__centered .headline-banner-01 img,
+.inner-headline__centered .headline-banner-02 img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media only screen and (min-width: 1200px) {
+  .inner-headline__centered .headline-banner-01.portrait,
+  .inner-headline__centered .headline-banner-02.portrait {
+    width: 18rem;
+    height: 24rem;
+  }
+}
+
+@media only screen and (min-width: 1600px) {
+  .inner-headline__centered .headline-banner-01.portrait,
+  .inner-headline__centered .headline-banner-02.portrait {
+    width: 20rem;
+    height: 27rem;
+  }
 }

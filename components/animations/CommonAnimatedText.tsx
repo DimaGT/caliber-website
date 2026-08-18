@@ -9,8 +9,10 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText.js";
-import Link, { type LinkProps } from "next/link";
+import { Link } from "@/i18n/navigation";
 import { usePathname } from "next/navigation";
+
+type LinkProps = ComponentPropsWithoutRef<typeof Link>;
 import SplitType from "split-type";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);

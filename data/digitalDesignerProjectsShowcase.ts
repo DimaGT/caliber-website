@@ -15,7 +15,7 @@ export const digitalDesignerProjectsShowcase: DigitalDesignerProjectShowcaseItem
     cardImageSrc: "/img/works/700x700_pr01.webp",
     cardImageAlt: "Editorial illustrations project preview",
     cursorText: "View Work",
-    href: "/project-details",
+    href: "/works",
     tags: ["Design", "Illustrations", "Packaging", "Marketing"],
   },
   {
@@ -24,7 +24,7 @@ export const digitalDesignerProjectsShowcase: DigitalDesignerProjectShowcaseItem
     cardImageSrc: "/img/works/700x700_pr02.webp",
     cardImageAlt: "Interactive concept project preview",
     cursorText: "Behance",
-    href: "/project-details",
+    href: "/works",
     tags: ["UI/UX", "Development", "Brand", "Web App"],
   },
   {
@@ -33,7 +33,7 @@ export const digitalDesignerProjectsShowcase: DigitalDesignerProjectShowcaseItem
     cardImageSrc: "/img/works/700x700_pr03.webp",
     cardImageAlt: "Creative studio template project preview",
     cursorText: "View Work",
-    href: "/project-details",
+    href: "/works",
     tags: ["Design", "Illustrations", "Packaging", "Marketing"],
   },
 ];

@@ -1,11 +1,18 @@
 import BlurSection from "@/components/animations/BlurSection";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
-import Link from "next/link";
 import { CommonScrollAnimated } from "@/components/animations/CommonScrollAnimated";
+import {
+  BezierCurveIcon,
+  CrosshairIcon,
+  CubeIcon,
+} from "@/components/icons/BrandIcons";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 export default function Process() {
+  const t = useTranslations("about");
   return (
     <>
-      <BlurSection id="process" className="mxd-section padding-top-manifest-m padding-bottom-tag-m-desktop">
+      <BlurSection id="process" className="mxd-section padding-top-manifest-m caliber-process-to-approach">
         <div className="mxd-container grid-l-container">
           {/* Block - Manifest Large Start */}
           <div className="mxd-block">
@@ -16,20 +23,17 @@ export default function Process() {
                     <div className="mxd-section-manifest__wrap wrap-text-m">
                       <div className="mxd-section-manifest__text manifest-text-m">
                         <Link
-                          data-cursor-text="View Works"
-                          href={`/works-default`}
+                          className="active-cursor-accent"
+                          data-cursor-text={t("process.viewWorksCursor")}
+                          href={`/works`}
                         >
                           <CommonAnimatedText
                             as="span"
-                            className="manifest manifest-m mxd-split-lines active-cursor-accent"
+                            className="manifest manifest-m mxd-split-lines"
                             animation="splitLines"
                           >
-                            We are a creative web agency specializing in
-                            innovative design and cutting-edge development.
-                            <span>
-                              We help businesses stand out and thrive in the
-                              modern landscape.
-                            </span>
+                            {t("process.manifest.line1")}{" "}
+                            <span>{t("process.manifest.line2")}</span>
                           </CommonAnimatedText>
                         </Link>
                       </div>
@@ -58,9 +62,9 @@ export default function Process() {
                       animation="inUp"
                     >
                       <div className="mxd-process-points__icon">
-                        <i className="ph ph-crosshair" />
+                        <CrosshairIcon />
                       </div>
-                      <p>Strategy</p>
+                      <p>{t("process.steps.1.title")}</p>
                     </CommonScrollAnimated>
                     <div className="mxd-process-points__descr">
                       <CommonAnimatedText
@@ -68,20 +72,9 @@ export default function Process() {
                         className="t-medium mxd-split-lines"
                         animation="splitLines"
                       >
-                        Discover how artificial intelligence is transforming
-                        artistic processes, pushing boundaries, and inspiring
-                        new possibilities in digital design.
+                        {t("process.steps.1.description")}
                       </CommonAnimatedText>
                     </div>
-                    <CommonScrollAnimated
-                      className="mxd-process-points__time anim-uni-in-up"
-                      as="div"
-                      animation="inUp"
-                    >
-                      <span className="tag tag-m meta-time">
-                        1-2 weeks timeline
-                      </span>
-                    </CommonScrollAnimated>
                   </div>
                   {/* process item */}
                   <div className="col-12 col-xl-4 mxd-process-points__item mxd-grid-item">
@@ -96,9 +89,9 @@ export default function Process() {
                       animation="inUp"
                     >
                       <div className="mxd-process-points__icon">
-                        <i className="ph ph-bezier-curve" />
+                        <BezierCurveIcon />
                       </div>
-                      <p>Design</p>
+                      <p>{t("process.steps.2.title")}</p>
                     </CommonScrollAnimated>
                     <div className="mxd-process-points__descr">
                       <CommonAnimatedText
@@ -106,20 +99,9 @@ export default function Process() {
                         className="t-medium mxd-split-lines"
                         animation="splitLines"
                       >
-                        Discover how artificial intelligence is transforming
-                        artistic processes, pushing boundaries, and inspiring
-                        new possibilities in digital design.
+                        {t("process.steps.2.description")}
                       </CommonAnimatedText>
                     </div>
-                    <CommonScrollAnimated
-                      className="mxd-process-points__time anim-uni-in-up"
-                      as="div"
-                      animation="inUp"
-                    >
-                      <span className="tag tag-m meta-time">
-                        ~2 weeks timeline
-                      </span>
-                    </CommonScrollAnimated>
                   </div>
                   {/* process item */}
                   <div className="col-12 col-xl-4 mxd-process-points__item mxd-grid-item">
@@ -134,9 +116,9 @@ export default function Process() {
                       animation="inUp"
                     >
                       <div className="mxd-process-points__icon">
-                        <i className="ph ph-codesandbox-logo" />
+                        <CubeIcon />
                       </div>
-                      <p>Development</p>
+                      <p>{t("process.steps.3.title")}</p>
                     </CommonScrollAnimated>
                     <div className="mxd-process-points__descr">
                       <CommonAnimatedText
@@ -144,20 +126,9 @@ export default function Process() {
                         className="t-medium mxd-split-lines"
                         animation="splitLines"
                       >
-                        Discover how artificial intelligence is transforming
-                        artistic processes, pushing boundaries, and inspiring
-                        new possibilities in digital design.
+                        {t("process.steps.3.description")}
                       </CommonAnimatedText>
                     </div>
-                    <CommonScrollAnimated
-                      className="mxd-process-points__time anim-uni-in-up"
-                      as="div"
-                      animation="inUp"
-                    >
-                      <span className="tag tag-m meta-time">
-                        3-4 weeks timeline
-                      </span>
-                    </CommonScrollAnimated>
                     <CommonScrollAnimated
                       className="mxd-process-points__divider bottom anim-uni-clip-in"
                       as="div"

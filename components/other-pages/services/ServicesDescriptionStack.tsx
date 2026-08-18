@@ -1,106 +1,44 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import TextScramble from "@/components/animations/TextScramble";
 import CommonServicesStack, {
   ServicesStackSlot,
 } from "@/components/animations/CommonServicesStack";
 
-const IMG_W = 1200;
-const IMG_H = 1300;
-const IMG_ALT = "Azurio Template Sample Image";
-
-type Card = {
-  subtitle: string;
-  title: string;
-  tagCols: [string[], string[]];
-  image: string;
-  descrClass: string;
-  descr: ReactNode;
-};
-
-const CARDS: Card[] = [
+const STACK_SERVICES = [
   {
-    subtitle: "01 / Services",
-    title: "Innovative design",
-    tagCols: [
-      ["UI/UX", "Web design", "Applications", "Print design"],
-      ["Packaging", "Motion", "3D models"],
-    ],
-    image: "/img/services/services-stack/s01.webp",
-    descrClass: "t-large t-bold services-card__descr",
-    descr: (
-      <>
-        We create visually compelling designs that enhance user experience.
-        <span>
-          From UI/UX design to stunning websites, mobile apps, and print
-          materials, we make sure your brand&apos;s visuals resonate with your
-          audience.
-        </span>
-      </>
-    ),
+    key: "web",
+    image: "/img/avatars/AVATAR_2.png",
+    width: 800,
+    height: 800,
   },
   {
-    subtitle: "02 / Services",
-    title: "Creative development",
-    tagCols: [
-      ["Frontend", "Interactions", "Backend", "E-Commerce"],
-      ["Mobile Apps", "Maintenance", "Support"],
-    ],
-    image: "/img/services/services-stack/s02.webp",
-    descrClass: "t-bold t-large services-card__descr",
-    descr: (
-      <>
-        We build high-performance websites and applications using modern
-        technologies.
-        <span>
-          Our solutions are designed to be scalable and functional for optimal
-          performance.
-        </span>
-      </>
-    ),
+    key: "mobile",
+    image: "/img/avatars/AVATAR.8.png",
+    width: 800,
+    height: 800,
   },
   {
-    subtitle: "03 / Services",
-    title: "Brand Identity",
-    tagCols: [
-      ["Brand strategy", "Logo design", "Guidelines"],
-      ["Visual identity", "Rebranding"],
-    ],
-    image: "/img/services/services-stack/s03.webp",
-    descrClass: "t-bold t-large services-card__descr",
-    descr: (
-      <>
-        From logo design to comprehensive brand strategies, we ensure your
-        business stands out with a{" "}
-        <span>
-          unique visual identity and consistent messaging across all
-          touchpoints.
-        </span>
-      </>
-    ),
+    key: "hardware",
+    image: "/img/avatars/AVATAR.6.png",
+    width: 800,
+    height: 800,
   },
   {
-    subtitle: "04 / Services",
-    title: "Marketing solutions",
-    tagCols: [
-      ["Strategy", "Social media", "SEO Optimization"],
-      ["Email", "Campaigns"],
-    ],
-    image: "/img/services/services-stack/s04.webp",
-    descrClass: "t-bold t-large services-card__descr",
-    descr: (
-      <>
-        We develop and execute tailored digital marketing strategies.
-        <span>
-          SEO and content marketing, social media management and paid campaigns
-          - we help you reach and engage your target audience effectively.
-        </span>
-      </>
-    ),
+    key: "ai",
+    image: "/img/avatars/AVATAR.png",
+    width: 800,
+    height: 800,
   },
-];
+  {
+    key: "partnership",
+    image: "/img/avatars/AVATAR_3.png",
+    width: 800,
+    height: 800,
+  },
+] as const;
 
 function Tag({ children }: { children: string }) {
   return (
@@ -110,8 +48,24 @@ function Tag({ children }: { children: string }) {
   );
 }
 
-function ServiceCard({ card, index }: { card: Card; index: number }) {
-  const [colA, colB] = card.tagCols;
+function ServiceCard({
+  serviceKey,
+  image,
+  width,
+  height,
+  index,
+}: {
+  serviceKey: (typeof STACK_SERVICES)[number]["key"];
+  image: string;
+  width: number;
+  height: number;
+  index: number;
+}) {
+  const t = useTranslations("services");
+  const prefix = `stack.cards.${serviceKey}` as const;
+  const tagsA = [1, 2, 3, 4].map((n) => t(`${prefix}.tagsA.${n}`));
+  const tagsB = [1, 2, 3].map((n) => t(`${prefix}.tagsB.${n}`));
+
   return (
     <ServicesStackSlot part="card" index={index}>
       <div className="mxd-stack-services__card">
@@ -120,41 +74,44 @@ function ServiceCard({ card, index }: { card: Card; index: number }) {
             <div className="services-card__content">
               <div className="services-card__info">
                 <div className="services-card__subtitle">
-                  <Tag>{card.subtitle}</Tag>
+                  <Tag>{t(`${prefix}.subtitle`)}</Tag>
                 </div>
                 <div className="services-card__title">
                   <ServicesStackSlot part="title" index={index}>
                     <div className="services-card__title-text">
-                      {card.title}
+                      {t(`${prefix}.title`)}
                     </div>
                   </ServicesStackSlot>
                 </div>
                 <ServicesStackSlot part="tags" index={index}>
                   <div className="services-card__tags">
                     <div className="tags-column">
-                      {colA.map((t) => (
-                        <Tag key={t}>{t}</Tag>
+                      {tagsA.map((label) => (
+                        <Tag key={label}>{label}</Tag>
                       ))}
                     </div>
                     <div className="tags-column">
-                      {colB.map((t) => (
-                        <Tag key={t}>{t}</Tag>
+                      {tagsB.map((label) => (
+                        <Tag key={label}>{label}</Tag>
                       ))}
                     </div>
                   </div>
                 </ServicesStackSlot>
               </div>
               <ServicesStackSlot part="descr" index={index}>
-                <div className={card.descrClass}>{card.descr}</div>
+                <div className="t-bold t-large services-card__descr">
+                  {t(`${prefix}.descr1`)}{" "}
+                  <span>{t(`${prefix}.descr2`)}</span>
+                </div>
               </ServicesStackSlot>
             </div>
             <ServicesStackSlot part="image" index={index}>
               <div className="services-card__image">
                 <Image
-                  src={card.image}
-                  width={IMG_W}
-                  height={IMG_H}
-                  alt={IMG_ALT}
+                  src={image}
+                  width={width}
+                  height={height}
+                  alt={t(`${prefix}.title`)}
                 />
                 <div className="services-card__cover" />
               </div>
@@ -172,8 +129,15 @@ export default function ServicesDescriptionStack() {
       <div className="mxd-container fullwidth-container">
         <div className="mxd-block">
           <CommonServicesStack className="mxd-stack-services">
-            {CARDS.map((card, index) => (
-              <ServiceCard key={card.subtitle} card={card} index={index} />
+            {STACK_SERVICES.map((service, index) => (
+              <ServiceCard
+                key={service.key}
+                serviceKey={service.key}
+                image={service.image}
+                width={service.width}
+                height={service.height}
+                index={index}
+              />
             ))}
           </CommonServicesStack>
         </div>

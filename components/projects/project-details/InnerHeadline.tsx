@@ -1,15 +1,17 @@
 "use client";
 import BlurSection from "@/components/animations/BlurSection";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
-import CommonLoadAnimation, {
-  CommonLoadFade,
-  CommonLoadItem,
-} from "@/components/animations/CommonLoadAnimation";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
+import CommonLoadAnimation, {
+    CommonLoadFade,
+    CommonLoadItem,
+} from "@/components/animations/CommonLoadAnimation";
 import TextScramble from "@/components/animations/TextScramble";
 import SmoothAnchorLink from "@/components/common/SmoothAnchorLink";
 export default function InnerHeadline() {
+  const t = useTranslations("project");
   return (
     <CommonLoadAnimation>
       <>
@@ -26,13 +28,13 @@ export default function InnerHeadline() {
                         <div className="inner-headline__breadcrumbs loading-fade">
                           <div className="breadcrumbs__nav">
                             <span>
-                              <Link href={`/works-default`}>
+                              <Link href={`/works`}>
                                 <TextScramble className="mxd-scramble">
-                                  Works
+                                  {t("headline.breadcrumbs.works")}
                                 </TextScramble>
                               </Link>
                             </span>
-                            <span className="current-item">Azurio </span>
+                            <span className="current-item">{t("headline.name")} </span>
                           </div>
                         </div>
                       </CommonLoadFade>
@@ -49,7 +51,7 @@ export default function InnerHeadline() {
                                   className="large loading-split"
                                   animation="splitLinesLoad"
                                 >
-                                  Azurio
+                                  {t("headline.name")}
                                 </CommonAnimatedText>
                               </div>
                               <div className="inner-headline__subtitle">
@@ -58,47 +60,47 @@ export default function InnerHeadline() {
                                   className="loading-split"
                                   animation="splitLinesLoad"
                                 >
-                                  Digital agency &amp; personal portfolio
-                                  <span>React Nextjs Template</span>
+                                  {t("headline.subtitle")}{" "}
+                                  <span>{t("headline.subtitleAccent")}</span>
                                 </CommonAnimatedText>
                               </div>
                               <div className="inner-headline__columns">
                                 <div className="tags-column">
                                   <CommonLoadItem index={0}>
                                     <TextScramble className="tag tag-m mxd-scramble loading-item">
-                                      Website
+                                      {t("headline.tags.1")}
                                     </TextScramble>
                                   </CommonLoadItem>
                                   <CommonLoadItem index={1}>
                                     <TextScramble className="tag tag-m mxd-scramble loading-item">
-                                      UI/UX Design
+                                      {t("headline.tags.2")}
                                     </TextScramble>
                                   </CommonLoadItem>
                                   <CommonLoadItem index={2}>
                                     <TextScramble className="tag tag-m mxd-scramble loading-item">
-                                      Development
+                                      {t("headline.tags.3")}
                                     </TextScramble>
                                   </CommonLoadItem>
                                   <CommonLoadItem index={3}>
                                     <TextScramble className="tag tag-m mxd-scramble loading-item">
-                                      Promotions
+                                      {t("headline.tags.4")}
                                     </TextScramble>
                                   </CommonLoadItem>
                                 </div>
                                 <div className="tags-column">
                                   <CommonLoadItem index={4}>
                                     <TextScramble className="tag tag-m mxd-scramble loading-item">
-                                      Branding
+                                      {t("headline.tags.5")}
                                     </TextScramble>
                                   </CommonLoadItem>
                                   <CommonLoadItem index={5}>
                                     <TextScramble className="tag tag-m mxd-scramble loading-item">
-                                      art Direction
+                                      {t("headline.tags.6")}
                                     </TextScramble>
                                   </CommonLoadItem>
                                   <CommonLoadItem index={6}>
                                     <TextScramble className="tag tag-m mxd-scramble loading-item">
-                                      Marketing
+                                      {t("headline.tags.7")}
                                     </TextScramble>
                                   </CommonLoadItem>
                                 </div>
@@ -112,7 +114,7 @@ export default function InnerHeadline() {
                                     targetId="overview"
                                   >
                                     <TextScramble className="btn-caption mxd-scramble">
-                                      Scroll to explore
+                                      {t("headline.scrollButton")}
                                     </TextScramble>
                                     <i>
                                       <svg

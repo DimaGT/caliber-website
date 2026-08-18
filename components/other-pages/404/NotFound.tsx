@@ -1,7 +1,8 @@
 "use client";
 
 import { initVelocityMarqueeRows } from "@/lib/template/stackCardsEffects";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import CommonLoadAnimation, {
@@ -11,6 +12,7 @@ import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import TextScramble from "@/components/animations/TextScramble";
 
 export default function NotFound() {
+  const t = useTranslations("notFound");
   const topRefs = useRef<HTMLDivElement[]>([]);
   const bottomRefs = useRef<HTMLDivElement[]>([]);
 
@@ -37,31 +39,31 @@ export default function NotFound() {
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                   </div>
@@ -74,31 +76,31 @@ export default function NotFound() {
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                   </div>
@@ -111,31 +113,31 @@ export default function NotFound() {
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                   </div>
@@ -148,31 +150,31 @@ export default function NotFound() {
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                     {/* single item */}
                     <div className="marquee__item item-regular text">
                       <p className="marquee__text text-with-gliph">
-                        Nothing here/
+                        {t("marquee")}
                       </p>
                     </div>
                   </div>
@@ -192,7 +194,7 @@ export default function NotFound() {
                     <CommonLoadFade index={0}>
                       <div className="mxd-error__image image-1 mxd-move-slow loading-fade">
                         <Image
-                          alt="Azurio Template Sample Image"
+                          alt={t("imageAlt")}
                           src="/img/illustrations/404_03.webp"
                           width={600}
                           height={251}
@@ -201,7 +203,7 @@ export default function NotFound() {
                     </CommonLoadFade>
                     <div className="mxd-error__image image-2">
                       <Image
-                        alt="Azurio Template Sample Image"
+                        alt={t("imageAlt")}
                         src="/img/illustrations/404_01.webp"
                         width={400}
                         height={480}
@@ -209,7 +211,7 @@ export default function NotFound() {
                     </div>
                     <div className="mxd-error__image image-3">
                       <Image
-                        alt="Azurio Template Sample Image"
+                        alt={t("imageAlt")}
                         src="/img/illustrations/404_02.webp"
                         width={485}
                         height={400}
@@ -218,7 +220,7 @@ export default function NotFound() {
                     <CommonLoadFade index={1}>
                       <div className="mxd-error__image image-4 mxd-move-slow loading-fade">
                         <Image
-                          alt="Azurio Template Sample Image"
+                          alt={t("imageAlt")}
                           src="/img/illustrations/404_04.webp"
                           width={485}
                           height={203}
@@ -232,7 +234,7 @@ export default function NotFound() {
                       className="loading-split"
                       animation="splitLinesLoad"
                     >
-                      This page doesn&apos;t exist. <span>Sorry.</span>
+                      {t("caption")} <span>{t("captionSpan")}</span>
                     </CommonAnimatedText>
                     <CommonLoadFade index={2}>
                       <Link
@@ -249,7 +251,7 @@ export default function NotFound() {
                           </svg>
                         </i>
                         <TextScramble className="btn-caption mxd-scramble">
-                          Go Home
+                          {t("goHome")}
                         </TextScramble>
                       </Link>
                     </CommonLoadFade>
@@ -261,18 +263,18 @@ export default function NotFound() {
                   <div className="mxd-error__dataline loading-fade">
                     <div className="mxd-error__dataitem">
                       <span className="tag tag-m">
-                        Copyright
+                        {t("dataline.copyright")}
                         <a href="#0" target="_blank">
                           <TextScramble className="mxd-scramble">
-                            Azurio
+                            {t("dataline.brand")}
                           </TextScramble>
                         </a>
-                        . All rights reserved
+                        {t("dataline.rights")}
                       </span>
                     </div>
                     <div className="mxd-error__dataitem">
                       <span className="tag tag-m">
-                        React Nextjs Template crafted with
+                        {t("dataline.craftedWith")}
                         <i>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -284,7 +286,7 @@ export default function NotFound() {
                             <path d="M2.6,6.4v2.6H0V3.9h2.6v2.6ZM15.4,3.9v5.1h2.6V3.9h-2.6ZM12.9,11.6h2.6v-2.6h-2.6v2.6ZM2.6,9v2.6h2.6v-2.6h-2.6ZM10.3,14.1h2.6v-2.6h-2.6v2.6ZM5.1,11.6v2.6h2.6v-2.6h-2.6ZM7.7,3.9V1.3H2.6v2.6h5.1ZM15.4,3.9V1.3h-5.1v2.6h5.1ZM10.3,6.4v-2.6h-2.6v2.6h2.6ZM7.7,16.7h2.6v-2.6h-2.6v2.6Z" />
                           </svg>
                         </i>
-                        by
+                        {t("dataline.by")}
                         <a
                           href="https://themeforest.net/user/ib-themes"
                           target="_blank"

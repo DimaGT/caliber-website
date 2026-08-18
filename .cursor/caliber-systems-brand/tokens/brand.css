@@ -1,0 +1,312 @@
+/* ============================================================
+   CALIBER SYSTEMS — Brand bundle
+   Import this one file to get the full brand system.
+   Order matters: colors → gradients → typography → spacing → primitives.
+   ============================================================ */
+
+@import url('./colors.css');
+@import url('./gradients.css');
+@import url('./typography.css');
+@import url('./spacing.css');
+
+/* ---------- Resets minimal ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* ---------- Brand primitives ---------- */
+
+/* The square accent — A · Square. Used as a bullet, a corner
+   marker on grid intersections, or as a leading mark. */
+.sq-accent {
+  display: inline-block;
+  width: 12px; height: 12px;
+  background: var(--ember);
+  vertical-align: middle;
+}
+.sq-accent--lg { width: 18px; height: 18px; }
+.sq-accent--sm { width: 8px; height: 8px; }
+
+/* Square-pair — C · Element. Two ember→dawn gradient squares
+   offset diagonally. Used as a "brandmark partner" — paired
+   with slogans, product-name labels, or as grid-intersection
+   markers in formal compositions.
+
+   Usage: <span class="sq-pair" aria-hidden="true"></span>
+   Or as a larger marker: <span class="sq-pair sq-pair--lg"></span>
+
+   The pair reads as the transition mark from the brand book:
+   one square = single accent / 1 row, two squares offset =
+   pairing / context-to-action / 2+ rows. */
+.sq-pair {
+  display: inline-block;
+  position: relative;
+  width: 24px; height: 24px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.sq-pair::before,
+.sq-pair::after {
+  content: "";
+  position: absolute;
+  width: 11px; height: 11px;
+  background: linear-gradient(135deg, #FF3700 0%, #F81F01 100%);
+  border: 0.5px solid;
+  border-image: linear-gradient(135deg, #FF3C00 0%, #FFA200 100%) 1;
+  /* Subtle ember glow */
+  box-shadow:
+    0 0 0 1px rgba(255, 60, 0, 0.18),
+    0 0 6px rgba(255, 162, 0, 0.22);
+  border-radius: 2px;
+}
+.sq-pair::before { top: 0;    left: 0; }
+.sq-pair::after  { bottom: 0; right: 0; }
+
+.sq-pair--lg { width: 36px; height: 36px; }
+.sq-pair--lg::before,
+.sq-pair--lg::after { width: 16px; height: 16px; border-radius: 3px; }
+
+.sq-pair--sm { width: 18px; height: 18px; }
+.sq-pair--sm::before,
+.sq-pair--sm::after { width: 8px; height: 8px; border-radius: 2px; }
+
+/* Stat-bar — the "5+ YEARS · 80+ PROJECTS · 100% JOB SCORE"
+   format from Behance covers. Big ember numerals with mono
+   labels underneath. Use as a horizontal strip with 3 stats. */
+.stat-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-6);
+  padding: var(--s-6) 0;
+}
+.stat-bar__item {
+  display: flex; flex-direction: column; gap: var(--s-3);
+}
+.stat-bar__num {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 64px;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ember);
+}
+.stat-bar__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.66;
+}
+
+/* Grid frame — visible grid lines with square-pair markers
+   at the intersections. Used as a formal background on paper
+   surfaces (banners, covers). Apply to a container with
+   position: relative. */
+.grid-frame {
+  position: relative;
+}
+.grid-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent 0%, transparent calc(50% - 0.5px), rgba(10,11,13,0.10) calc(50% - 0.5px), rgba(10,11,13,0.10) calc(50% + 0.5px), transparent calc(50% + 0.5px)) no-repeat,
+    linear-gradient(to bottom, transparent 0%, transparent calc(50% - 0.5px), rgba(10,11,13,0.10) calc(50% - 0.5px), rgba(10,11,13,0.10) calc(50% + 0.5px), transparent calc(50% + 0.5px)) no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.grid-frame > * { position: relative; z-index: 1; }
+
+/* The plate-with-rule — D · Rule. The signature surface from
+   the brand guidelines: a 6px ember rule on the left edge,
+   ember sweep fading to ink. Used for chapter headings,
+   hero section labels, and key result blocks. */
+.plate-rule {
+  position: relative;
+  background: var(--g-plate-rule);
+  padding: var(--s-7) var(--s-7) var(--s-7) var(--s-8);
+  color: var(--paper);
+}
+
+/* The arc surface — B · Arc. A full-bleed cover element:
+   deep ink with an ember arc rising from the bottom.
+   Apply to a section with min-height. */
+.arc-surface {
+  background-color: var(--ink);
+  background-image: var(--g-arc);
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  color: var(--paper);
+}
+
+/* Cut-45 — E. Diagonal block edge. Apply via clip-path. */
+.cut-45 {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), calc(100% - 48px) 100%, 0 100%);
+}
+
+/* ---------- Common composition helpers ---------- */
+
+.body-deep {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+}
+.body-paper {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+/* Bright ember surface — full ember field for cover blocks
+   with minimal copy. Use sparingly: cover bands on social
+   shots, final CTA blocks, AI/showcase compositions where
+   a paper UI mockup will sit on the surface.
+   Logo variant must be `_ink` or `_ember_dark` here. */
+.body-bright {
+  background: linear-gradient(135deg, #FF3B00 0%, #FF5A1F 100%);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.body-bright .mono-label,
+.body-bright .sec-label .txt { color: rgba(10, 11, 13, 0.86); }
+.body-bright .stat-bar__num { color: var(--ink); }
+.body-bright .stat-bar__label { color: rgba(10, 11, 13, 0.78); }
+
+/* "Numbers > adjectives" stat block. Use for trust numbers
+   like "50+ projects delivered". */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.stat .stat__num {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tracking-h1);
+}
+.stat .stat__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--mono-on-deep);
+}
+.body-paper .stat .stat__label { color: var(--mono-on-paper); }
+
+/* CTA button — solid ember on ink, or outlined ember on paper.
+   Always rectangular, never rounded — Caliber doesn't do soft. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-6);
+  background: var(--ember);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  border: 1px solid var(--ember);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.cta:hover { background: var(--flare); border-color: var(--flare); text-decoration: none; }
+.cta--ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--rule-on-deep);
+}
+.body-paper .cta--ghost { color: var(--ink); border-color: var(--rule-on-paper); }
+.cta--ghost:hover { border-color: var(--ember); color: var(--ember); background: transparent; }
+
+/* The em-dash list. Caliber writes with em-dashes, not bullets.
+   Use this for short scannable item lists. */
+.dash-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dash-list > li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: var(--s-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.dash-list > li::before {
+  content: "—";
+  position: absolute;
+  left: 0; top: 0;
+  color: var(--ember);
+  font-weight: 500;
+}
+
+/* Contrast list ✅ / ❌ — used for "Good fit / Not a fit",
+   "Use / Avoid", etc. */
+.contrast-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.contrast-list > li {
+  padding-left: 28px;
+  position: relative;
+  margin-bottom: var(--s-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.contrast-list > li.ok::before  { content: "✓"; color: var(--ember); }
+.contrast-list > li.no::before  { content: "✕"; color: var(--mono-on-deep); }
+.body-paper .contrast-list > li.no::before { color: var(--mono-on-paper); }
+.contrast-list > li::before {
+  position: absolute;
+  left: 0; top: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+/* Mono label — the "CALIBER · 04" / "I / VII" small caps texture.
+   Color defaults to `currentColor` so it inherits the surface's
+   foreground (which is paper on ink, ink on paper) and the right
+   muted tone is just `opacity` away. Use .mono-label--muted for
+   the muted variant. */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.72;
+}
+.mono-label--muted { opacity: 0.64; }
+.mono-label .dot { color: var(--ember); opacity: 1; }
+
+/* Section rule — 1px hairline divider with optional ember stub */
+.rule {
+  border: none;
+  border-top: 1px solid var(--rule-on-deep);
+  margin: var(--s-7) 0;
+}
+.body-paper .rule { border-top-color: var(--rule-on-paper); }
+.rule--ember {
+  border-top-color: var(--rule-ember);
+}
+
+/* ---------- Print rules ---------- */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-break { page-break-after: always; }
+  .no-print   { display: none !important; }
+}

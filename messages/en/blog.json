@@ -1,0 +1,332 @@
+{
+  "grid": {
+    "meta": {
+      "title": "Insights",
+      "description": "Notes from Caliber Systems on custom software, MVPs, AI in products, and how engineering teams actually ship.",
+      "keywords": "Caliber Systems blog, software insights, MVP, AI products, product engineering"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Insights"
+    },
+    "featured": {
+      "thumbAlt": "Featured post thumbnail",
+      "label": "Featured",
+      "cursor": "Read Post",
+      "title": "My journey into the future of art",
+      "excerpt": "Discover how artificial intelligence is transforming artistic processes, pushing boundaries, and inspiring new possibilities in digital design.",
+      "date": "January 27, 2026",
+      "readTime": "5min read",
+      "categories": {
+        "1": "Midjourney",
+        "2": "Motion",
+        "3": "Editorial"
+      },
+      "scroll": "Scroll to explore"
+    },
+    "posts": {
+      "cursor": "Read Post",
+      "previewAlt": "Blog preview image",
+      "items": {
+        "1": {
+          "date": "02 February, 2026",
+          "title": "Frontend innovations and user journeys",
+          "tags": {
+            "1": "UI/UX",
+            "2": "Development",
+            "3": "Insights"
+          }
+        },
+        "2": {
+          "date": "28 January, 2026",
+          "title": "Branding in creating digital experiences",
+          "tags": {
+            "1": "Concept",
+            "2": "Editorial",
+            "3": "Event"
+          }
+        },
+        "3": {
+          "date": "15 January, 2026",
+          "title": "Designing for the future of interactive digital spaces",
+          "tags": {
+            "1": "Midjourney",
+            "2": "News",
+            "3": "Editorial"
+          }
+        },
+        "4": {
+          "date": "03 January, 2026",
+          "title": "Frontend innovations and user journeys",
+          "tags": {
+            "1": "UI/UX",
+            "2": "Development",
+            "3": "Insights"
+          }
+        },
+        "5": {
+          "date": "21 December, 2025",
+          "title": "Branding in creating digital experiences",
+          "tags": {
+            "1": "Concept",
+            "2": "Editorial",
+            "3": "Event"
+          }
+        },
+        "6": {
+          "date": "15 December, 2025",
+          "title": "Designing for the future of interactive digital spaces",
+          "tags": {
+            "1": "Midjourney",
+            "2": "News",
+            "3": "Editorial"
+          }
+        }
+      }
+    },
+    "pagination": {
+      "prev": "Prev",
+      "next": "Next",
+      "prevAria": "Previous Page",
+      "nextAria": "Next Page"
+    }
+  },
+  "article": {
+    "meta": {
+      "title": "Article",
+      "description": "An article from the Caliber Systems team on building software products.",
+      "keywords": "Caliber Systems article, software, product engineering"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "insights": "Insights"
+    },
+    "title": "How to Choose a Custom Software Partner in 2026",
+    "date": "12 March 2026",
+    "readTime": "8min read",
+    "readTimeSuffix": "min read",
+    "thumbAlt": "Article thumbnail",
+    "tags": {
+      "1": "Midjourney",
+      "2": "AI",
+      "3": "Editorial"
+    },
+    "intro": {
+      "lead": "As a digital illustrator, I've always been fascinated by the intersection of art and technology.",
+      "leadSpan": "Recently, I decided to dive into the world of artificial intelligence (AI) to see how it could help me create commercial illustrations more efficiently and creatively.",
+      "p1": "The idea of working alongside AI felt both exciting and intimidating. Could a machine truly assist in producing work that matches the nuances of human creativity? With curiosity as my guide, I set out to explore the capabilities of these tools and see how they could enhance my artistic process."
+    },
+    "toc": {
+      "title": "/ Table of contents:",
+      "items": {
+        "1": "The Experiment Begins",
+        "2": "What I Learned",
+        "3": "How I Used AI in My Workflow",
+        "4": "The Challenges",
+        "5": "Why I'll Keep Using AI",
+        "6": "Final Thoughts"
+      }
+    },
+    "ch1": {
+      "title": "The Experiment Begins",
+      "p1": "The idea was simple: could AI tools like MidJourney, DALL·E, or Stable Diffusion become valuable collaborators in my creative process? I wanted to see if these cutting-edge technologies could help me produce high-quality illustrations that met the expectations of my clients. With a mix of excitement and skepticism, I decided to dive in and put these tools to the test."
+    },
+    "quote": {
+      "line1": "AI didn't replace my creativity.",
+      "line2": "It amplified it, unlocking possibilities I hadn't even imagined.",
+      "cite": "/ Alex Walker"
+    },
+    "afterQuote": "At first, using AI felt like learning a new language. Experimenting with prompts and settings was a mix of trial and error, but it quickly became clear that these tools can be useful. What surprised me most was how seamlessly AI could complement my existing workflow, turning vague ideas into great visuals in ways I hadn't expected.",
+    "ch2": {
+      "title": "What I Learned",
+      "intro": "Here are the top three things I discovered during this process:",
+      "list": {
+        "1": {
+          "title": "AI is fast and powerful",
+          "items": {
+            "1": "It generates complex visuals in minutes.",
+            "2": "Great for quick brainstorming."
+          }
+        },
+        "2": {
+          "title": "It's not always perfect",
+          "items": {
+            "1": "AI struggles with style consistency.",
+            "2": "It can take time to refine results to match a vision."
+          }
+        },
+        "3": {
+          "title": "It raises ethical questions",
+          "items": {
+            "1": "Who owns the artwork?",
+            "2": "Is AI-generated content truly “original”?"
+          }
+        }
+      }
+    },
+    "imageAlt": "Article image",
+    "imageTags": {
+      "image": "AI generated image",
+      "pattern": "AI generated pattern"
+    },
+    "ch3": {
+      "title": "How I Used AI in My Workflow",
+      "intro": "AI didn't take over my process—it became part of my toolbox. Here's how:",
+      "s1": {
+        "title": "Brainstorming",
+        "text": "AI generated ideas and mood boards, saving hours of initial concepting and accelerating the creative process. This allowed for more time to refine and perfect the final designs."
+      },
+      "s2": {
+        "title": "Textures",
+        "text": "AI created intricate backgrounds and patterns, significantly enhancing the visual appeal of illustrations and designs. It offered unique styles and elements that would have taken hours to craft manually."
+      },
+      "s3": {
+        "title": "Pitching",
+        "text": "AI helped visualize ideas quickly for clients, improving presentations and making concepts more tangible. The efficiency and clarity it provided led to faster client approvals and feedback."
+      }
+    },
+    "ch4": {
+      "title": "The Challenges",
+      "p1": {
+        "label": "Creative Control.",
+        "text": "I wanted to create a forest scene, but the AI kept adding random elements like futuristic buildings."
+      },
+      "p2": {
+        "label": "Style Consistency.",
+        "text": "AI excels at individual pieces, but creating a cohesive set for branding is tricky."
+      },
+      "p3": {
+        "label": "Time Spent Tweaking.",
+        "text": "Despite its speed, AI still required adjustments to meet client expectations."
+      }
+    },
+    "ch5": {
+      "title": "Why I'll Keep Using AI",
+      "intro": "AI tools like <mj>MidJourney</mj> and <sd>Stable Diffusion</sd> don't replace illustrators. Instead, they:",
+      "items": {
+        "1": "Provide inspiration when you hit creative blocks;",
+        "2": "Help with time-consuming tasks like creating textures;",
+        "3": "Push creative boundaries, inspiring new styles and techniques."
+      }
+    },
+    "ch6": {
+      "title": "Final Thoughts",
+      "intro": "AI in illustration isn't the end of creativity—it's the start of a new era. If you're an illustrator considering AI, here's my advice:",
+      "items": {
+        "1": {
+          "label": "Experiment:",
+          "text": "Try different tools and see what works for you;"
+        },
+        "2": {
+          "label": "Adapt:",
+          "text": "Use AI to complement your skills, not replace them;"
+        },
+        "3": {
+          "label": "Stay Original:",
+          "text": "Your unique touch is what makes your art special."
+        }
+      }
+    },
+    "author": {
+      "avatarAlt": "Dimitriy Caliber",
+      "name": "Dimitriy Caliber",
+      "role": "CEO & Founder, Caliber Systems",
+      "bio": "Dimitriy Caliber is CEO & Founder of Caliber Systems. He helps founders turn product ideas into software that ships — from discovery to launch and scale."
+    },
+    "nav": {
+      "prev": "Prev",
+      "next": "Next",
+      "prevAria": "Previous Article",
+      "nextAria": "Next Article",
+      "prevTitle": "Designing for the future of interactive digital spaces",
+      "nextTitle": "Mastering the art of minimalist web design with impact"
+    },
+    "comments": {
+      "title": "3 Comments",
+      "avatarAlt": "Comment avatar",
+      "reply": "Reply",
+      "items": {
+        "1": {
+          "date": "28 January, 2026",
+          "name": "Lea Tomato",
+          "text": "AI-generated art is impressive, but I feel like it takes away the human touch. Illustration is about personal expression, and no algorithm can truly replace that."
+        },
+        "2": {
+          "date": "28 January, 2026",
+          "name": "Patrick Pineapple",
+          "text": "I get your point, Lea, but I think AI is more of a tool than a replacement. It speeds up workflows and helps artists experiment with new ideas they might not have considered before."
+        },
+        "3": {
+          "date": "01 February, 2026",
+          "name": "Mary Cucumber",
+          "text": "As a designer, I've started using AI in my work, and it's actually helped me focus more on creativity. It handles the repetitive tasks, so I can put more time into refining concepts and storytelling."
+        }
+      }
+    },
+    "respond": {
+      "title": "Have a project in mind?",
+      "note": "Leave your name and a way to reach you. We will get back with a clear next step.",
+      "successMessage": "Thanks — we will get back to you shortly.",
+      "errorGeneric": "Something went wrong. Please try again in a moment.",
+      "errorNetwork": "Request failed. Check your connection and try again.",
+      "form": {
+        "name": "Your name here",
+        "contact": "Your E-mail or WhatsApp",
+        "message": "A few words about your project",
+        "submit": "Send",
+        "sending": "Sending…"
+      }
+    }
+  },
+  "more": {
+    "title": "More on topic",
+    "allArticles": "All Articles",
+    "cursor": "Read Post",
+    "previewAlt": "Blog preview image",
+    "items": {
+      "1": {
+        "date": "15 January, 2026",
+        "title": "Frontend innovations and user journeys",
+        "tags": {
+          "1": "UI/UX",
+          "2": "Development",
+          "3": "Insights"
+        }
+      },
+      "2": {
+        "date": "28 January, 2026",
+        "title": "Branding in creating digital experiences",
+        "tags": {
+          "1": "Concept",
+          "2": "Editorial",
+          "3": "Event"
+        }
+      },
+      "3": {
+        "date": "02 February, 2026",
+        "title": "Designing for the future of interactive digital spaces",
+        "tags": {
+          "1": "Midjourney",
+          "2": "News",
+          "3": "Editorial"
+        }
+      }
+    }
+  },
+  "cta": {
+    "button": "Write a line",
+    "cursor": "Contact Us",
+    "title": "Let's talk about your project",
+    "marquee": {
+      "1": "Photography",
+      "2": "3D Models",
+      "3": "Development",
+      "4": "Illustrations",
+      "5": "Fashion",
+      "6": "Digital Art",
+      "7": "Packaging",
+      "8": "Motion",
+      "9": "Video Production"
+    }
+  }
+}

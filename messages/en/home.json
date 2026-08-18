@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "Caliber Systems | Custom Software for Web, Mobile, IoT & AI",
+    "description": "Caliber Systems designs and ships production software for startups and operators: web platforms, mobile apps, hardware IoT, and AI — as a complete system, or the part you need.",
+    "keywords": "Caliber Systems, custom software, SaaS, web development, mobile apps, IoT, AI, product engineering"
+  },
+  "hero": {
+    "tags": {
+      "web": "Web platform",
+      "mobile": "Mobile app",
+      "hardware": "Hardware",
+      "saas": "SaaS",
+      "ai": "AI product",
+      "nextjs": "Dashboard",
+      "nestjs": "Marketplace",
+      "reactNative": "Internal tools",
+      "iot": "IoT",
+      "engineering": "MVP"
+    },
+    "title": {
+      "line1": "Idea to product.",
+      "line2": "Built with care."
+    },
+    "caption": {
+      "part1": "Caliber Systems is a digital engineering company.",
+      "part2": "We design and build web, mobile, hardware, SaaS, AI, and IoT products."
+    },
+    "cta": "See our work"
+  },
+  "split": {
+    "cursor": "Why Caliber",
+    "title": {
+      "line1": "We build",
+      "line2": "products"
+    },
+    "description": {
+      "part1": "Caliber Systems is an engineering team. We design and ship web platforms, mobile apps, connected hardware, and AI — a full stack when the product needs one, or a single layer when that's the job.",
+      "part2": "Either way, the work stays on one team. Clear architecture, production quality, and room to grow."
+    },
+    "tags": {
+      "webSystems": "Web Systems",
+      "mobileApps": "Mobile Apps",
+      "hardwareIot": "Hardware IoT",
+      "saasPlatforms": "SaaS Platforms",
+      "aiProducts": "AI Products",
+      "longTermPartner": "Long-term Partner"
+    }
+  },
+  "services": {
+    "cursor": "Our Services",
+    "title": {
+      "line1": "Web. Mobile.",
+      "line2": "Hardware."
+    },
+    "items": {
+      "web": {
+        "title": "Web systems",
+        "description": "SaaS and enterprise platforms with subscriptions, multi-tenancy, dashboards, and integrations — designed to grow with the product."
+      },
+      "mobile": {
+        "title": "Mobile products",
+        "description": "iOS and Android apps that share your backend, stay offline-ready, and keep operators and customers connected to the same system."
+      },
+      "hardware": {
+        "title": "Hardware & IoT",
+        "description": "Connect devices to the cloud: telemetry, remote control, MQTT/BLE bridges, and operator panels — from sensor to dashboard in one stack."
+      },
+      "ai": {
+        "title": "AI applications",
+        "description": "Agents, chat, document processing, and automation on OpenAI and Claude — built into the workflows people actually use."
+      },
+      "partnership": {
+        "title": "Product partnership",
+        "description": "We stay past launch when that's useful: architecture, performance, scaling, and delivery. A long-term partner, or a clearly scoped piece of work."
+      }
+    }
+  },
+  "projects": {
+    "cursor": "All Systems",
+    "title": {
+      "line1": "Products we",
+      "line2": "engineer"
+    },
+    "viewSystem": "View System",
+    "imageAlt": "Project Preview Image",
+    "viewAll": "View all systems",
+    "allSystemsCursor": "All Project",
+    "archive": "Projects archive"
+  },
+  "testimonials": {
+    "title": {
+      "line1": "Few words",
+      "line2": "from",
+      "highlight": "our clients"
+    },
+    "clutchAria": "Clutch Link",
+    "projectPage": "Project Page",
+    "play": "Play",
+    "playAria": "Play Sergio Santos review",
+    "closeVideo": "Close video",
+    "imageAlt": "Caliber Template Example Image",
+    "items": {
+      "1": {
+        "quote": {
+          "part1": "Caliber didn't just ship a dashboard.",
+          "part2": "Caliber Systems became the engineering partner behind Boardzy — from the first architecture calls to the details that make the product feel finished. Clear, reliable, and Caliber treated it as if it were their own."
+        },
+        "name": "Sergio Santos",
+        "role": "Founder of",
+        "company": "Boardzy — dashboard your life",
+        "imageAlt": "Sergio Santos, founder of Boardzy"
+      },
+      "2": {
+        "quote": {
+          "part1": "Caliber Systems is organized, clear in communication, and delivered despite many starts and stops on our side.",
+          "part2": "Patient with last-minute changes. I'd work with Caliber again."
+        },
+        "name": "Chantal Buard",
+        "role": "CEO of",
+        "company": "Impact Atlas",
+        "imageAlt": "Chantal Buard, CEO of Impact Atlas"
+      },
+      "3": {
+        "quote": {
+          "part1": "Caliber Systems built our account console from scratch — React, Next.js, Firebase Auth, Stripe, and SSO.",
+          "part2": "Clean code and complex integrations, without missing a beat."
+        },
+        "name": "Paul Zadie",
+        "role": "Founder of",
+        "company": "Tattoo Studio Pro",
+        "imageAlt": "Paul Zadie, founder of Tattoo Studio Pro"
+      },
+      "4": {
+        "quote": {
+          "part1": "Excellent work, clear communication, and Caliber finished ahead of schedule.",
+          "part2": "A responsive email template that works flawlessly on mobile and desktop."
+        },
+        "name": "Ivan Ukraintsev",
+        "role": "Founder of",
+        "company": "VANY Production",
+        "imageAlt": "Ivan Ukraintsev, founder of VANY Production"
+      },
+      "5": {
+        "quote": {
+          "part1": "Caliber Systems built ClipRip as a real product — search, payments, and highlights that hold up under traffic.",
+          "part2": "Fast, reliable, and Caliber got the details right."
+        },
+        "name": "Darren Asaro",
+        "role": "Founder of",
+        "company": "ClipRip",
+        "imageAlt": "Darren Asaro, founder of ClipRip"
+      }
+    }
+  },
+  "blog": {
+    "cursorMore": "More Posts",
+    "title": {
+      "line1": "Recent",
+      "highlight": "insights"
+    },
+    "overview": "News Overview",
+    "readPost": "Read Post",
+    "imageAlt": "Blog Preview Image",
+    "items": {
+      "1": {
+        "date": "02 February, 2026",
+        "title": "Frontend innovations and user journeys",
+        "tags": { "1": "UI/UX", "2": "Development", "3": "Insights" }
+      },
+      "2": {
+        "date": "28 January, 2026",
+        "title": "Branding in creating digital experiences",
+        "tags": { "1": "Concept", "2": "Editorial", "3": "Event" }
+      },
+      "3": {
+        "date": "15 January, 2026",
+        "title": "Designing for the future of interactive digital spaces",
+        "tags": { "1": "Midjourney", "2": "News", "3": "Editorial" }
+      }
+    }
+  },
+  "cta": {
+    "bookCall": "Book a call",
+    "cursor": "Let's talk",
+    "title": "Ready to scale your product?",
+    "chips": {
+      "saas": "SaaS",
+      "webPlatform": "Web platform",
+      "marketplace": "Marketplace",
+      "mobileApp": "Mobile app",
+      "fieldApp": "Field app",
+      "customerPortal": "Customer portal",
+      "adminPanel": "Admin panel",
+      "hardware": "Hardware",
+      "iotProduct": "IoT product",
+      "connectedDevice": "Connected device",
+      "telemetry": "Telemetry",
+      "dashboard": "Dashboard",
+      "analytics": "Analytics",
+      "internalTools": "Internal tools",
+      "crm": "CRM",
+      "aiProduct": "AI product",
+      "automation": "Automation",
+      "assistant": "Assistant",
+      "mvp": "MVP",
+      "platform": "Platform",
+      "enterprise": "Enterprise",
+      "whiteLabel": "White-label",
+      "controlPanel": "Control panel",
+      "integrations": "Integrations",
+      "booking": "Booking",
+      "operations": "Operations",
+      "partnership": "Product partnership"
+    }
+  }
+}

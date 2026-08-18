@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Contact",
+    "description": "Start a project with Caliber Systems. Share the product, timeline, and constraints — we come back with a clear technical plan, not a generic pitch.",
+    "keywords": "contact Caliber Systems, start a software project, product discovery, engineering consultation"
+  },
+  "headline": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Contact",
+    "title": "Let's talk",
+    "intro": "Have an amazing project to work on? Drop your name and a way to reach you — we'll review the brief, ask the right questions, and come back with a clear technical plan.",
+    "introSpan": "Get in touch. We'll take it from there.",
+    "emailCursor": "Let's chat",
+    "emailAria": "Send email to {email}"
+  },
+  "calendly": {
+    "title": "Need a call?",
+    "text": "Book a call with our Sales Team.",
+    "book": "Book",
+    "poweredBy": "Powered by"
+  },
+  "form": {
+    "placeholders": {
+      "name": "Your name here",
+      "contact": "Your E-mail or WhatsApp"
+    },
+    "submit": "Submit",
+    "sending": "Sending…",
+    "successTitle": "Done!",
+    "successMessage": "Thanks for your message. We'll get back as soon as possible.",
+    "errorGeneric": "Something went wrong. Please try again in a moment.",
+    "errorNetwork": "Request failed. Check your connection, ad-blockers, and try again."
+  },
+  "socials": {
+    "title": "Connect"
+  },
+  "sectionTitle": {
+    "title": "Let's build something",
+    "paragraph": "Tell us about your product, timeline, and goals.",
+    "paragraphSpan": "We'll come back with a clear technical plan.",
+    "contactLabel": "Contact",
+    "profilesLabel": "Profiles",
+    "address": "Ukraine, Kyiv"
+  },
+  "cta": {
+    "button": "Write a line",
+    "cursor": "Contact Us",
+    "title": "Let's talk about your project",
+    "marquee": {
+      "items": {
+        "1": "Photography",
+        "2": "3D Models",
+        "3": "Development",
+        "4": "Illustrations",
+        "5": "Fashion",
+        "6": "Digital Art",
+        "7": "Packaging",
+        "8": "Motion",
+        "9": "Video Production"
+      }
+    }
+  }
+}

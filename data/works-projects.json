@@ -1,0 +1,200 @@
+[
+  {
+    "id": "blue-nile",
+    "url": "https://www.bluenile.com/",
+    "title": {
+      "en": "Blue Nile Jewelry",
+      "uk": "Blue Nile Jewelry"
+    },
+    "titleLines": {
+      "en": ["Blue Nile", "Jewelry"],
+      "uk": ["Blue Nile", "Jewelry"]
+    },
+    "description": {
+      "en": "Premium jewelry store for diamonds, engagement rings, and luxury pieces.",
+      "uk": "Преміальний ювелірний магазин: діаманти, обручки та люксові прикраси."
+    },
+    "tags": {
+      "en": ["E-commerce", "Jewelry", "Luxury"],
+      "uk": ["E-commerce", "Ювелірка", "Luxury"]
+    },
+    "niche": {
+      "en": "E-commerce",
+      "uk": "E-commerce"
+    },
+    "year": 2025,
+    "month": 11,
+    "image": {
+      "src": "/img/works/bluenile_jewerly.png",
+      "width": 2000,
+      "height": 1500,
+      "gallery": []
+    },
+    "cursorImage": "/img/works/bluenile_jewerly.png"
+  },
+  {
+    "id": "quechua-lookbook",
+    "url": "https://quechua-lookbook.com/ss25/",
+    "title": {
+      "en": "Quechua Lookbook",
+      "uk": "Quechua Lookbook"
+    },
+    "titleLines": {
+      "en": ["Quechua", "Lookbook"],
+      "uk": ["Quechua", "Lookbook"]
+    },
+    "description": {
+      "en": "Editorial lookbook for a popular outdoor brand, season SS25.",
+      "uk": "Редакційний лукбук популярного outdoor-бренду, сезон SS25."
+    },
+    "tags": {
+      "en": ["Lookbook", "Fashion", "Brand"],
+      "uk": ["Lookbook", "Мода", "Бренд"]
+    },
+    "niche": {
+      "en": "Fashion",
+      "uk": "Мода"
+    },
+    "year": 2025,
+    "month": 4,
+    "image": {
+      "src": "/img/works/quechua_lookbook.png",
+      "width": 2000,
+      "height": 1500,
+      "gallery": []
+    },
+    "cursorImage": "/img/works/quechua_lookbook.png"
+  },
+  {
+    "id": "wuvo",
+    "url": "https://www.wuvo.ai/?is_beta=wuvo",
+    "title": {
+      "en": "Wuvo Health Coach",
+      "uk": "Wuvo Health Coach"
+    },
+    "titleLines": {
+      "en": ["Wuvo", "Health Coach"],
+      "uk": ["Wuvo", "Health Coach"]
+    },
+    "description": {
+      "en": "AI-powered health coach mobile app for training, nutrition, and recovery.",
+      "uk": "Мобільний AI-коуч здоров'я для тренувань, харчування та відновлення."
+    },
+    "tags": {
+      "en": ["AI", "Health", "Mobile"],
+      "uk": ["AI", "Здоров'я", "Mobile"]
+    },
+    "niche": {
+      "en": "Health",
+      "uk": "Здоров'я"
+    },
+    "year": 2026,
+    "month": 2,
+    "image": {
+      "src": "/img/works/wuvo.png",
+      "width": 2000,
+      "height": 1500,
+      "gallery": []
+    },
+    "cursorImage": "/img/works/wuvo.png"
+  },
+  {
+    "id": "oshane-howard",
+    "url": "https://www.oshanehoward.com/",
+    "title": {
+      "en": "Oshane Howard",
+      "uk": "Oshane Howard"
+    },
+    "titleLines": {
+      "en": ["Oshane", "Howard"],
+      "uk": ["Oshane", "Howard"]
+    },
+    "description": {
+      "en": "Cinematic web biography and personal brand site.",
+      "uk": "Кінематографічний вебсайт-біографія та персональний бренд."
+    },
+    "tags": {
+      "en": ["Biography", "Web", "Design"],
+      "uk": ["Біографія", "Веб", "Дизайн"]
+    },
+    "niche": {
+      "en": "Personal",
+      "uk": "Персональне"
+    },
+    "year": 2025,
+    "month": 9,
+    "image": {
+      "src": "/img/works/oshane.png",
+      "width": 2000,
+      "height": 1500,
+      "gallery": []
+    },
+    "cursorImage": "/img/works/oshane.png"
+  },
+  {
+    "id": "health-strategy-2030",
+    "url": "https://healthstrategy2030.com.ua/en",
+    "title": {
+      "en": "Health Strategy 2030",
+      "uk": "Health Strategy 2030"
+    },
+    "titleLines": {
+      "en": ["Health Strategy", "2030"],
+      "uk": ["Стратегія охорони", "здоров'я 2030"]
+    },
+    "description": {
+      "en": "Official site for Ukraine's Health System Development Strategy 2030.",
+      "uk": "Офіційний сайт Стратегії розвитку системи охорони здоров'я України до 2030 року."
+    },
+    "tags": {
+      "en": ["Government", "Health", "Strategy"],
+      "uk": ["Уряд", "Охорона здоров'я", "Стратегія"]
+    },
+    "niche": {
+      "en": "Government",
+      "uk": "Уряд"
+    },
+    "year": 2025,
+    "month": 1,
+    "image": {
+      "src": "/img/works/ukraine_health.png",
+      "width": 2000,
+      "height": 1500,
+      "gallery": []
+    },
+    "cursorImage": "/img/works/ukraine_health.png"
+  },
+  {
+    "id": "aipose",
+    "url": "https://aipose.ai/",
+    "title": {
+      "en": "AiPose Studio",
+      "uk": "AiPose Studio"
+    },
+    "titleLines": {
+      "en": ["AiPose", "Studio"],
+      "uk": ["AiPose", "Studio"]
+    },
+    "description": {
+      "en": "All-in-one AI platform for image and video creation.",
+      "uk": "Універсальна AI-платформа для створення зображень і відео."
+    },
+    "tags": {
+      "en": ["AI", "Image", "Video"],
+      "uk": ["AI", "Image", "Video"]
+    },
+    "niche": {
+      "en": "AI",
+      "uk": "AI"
+    },
+    "year": 2026,
+    "month": 1,
+    "image": {
+      "src": "/img/works/ai.png",
+      "width": 2000,
+      "height": 1500,
+      "gallery": []
+    },
+    "cursorImage": "/img/works/ai.png"
+  }
+]

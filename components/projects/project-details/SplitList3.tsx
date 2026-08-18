@@ -1,7 +1,9 @@
 import BlurSection from "@/components/animations/BlurSection";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import { CommonScrollAnimated } from "@/components/animations/CommonScrollAnimated";
+import { useTranslations } from "next-intl";
 export default function SplitList3() {
+  const t = useTranslations("project");
   return (
     <>
       <BlurSection className="mxd-section padding-top-subtitle padding-bottom-default">
@@ -19,7 +21,7 @@ export default function SplitList3() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Solution</span>
+                          <span>/ {t("solution.label")}</span>
                         </CommonScrollAnimated>
                       </div>
                       <div className="mxd-block-split__manifest">
@@ -28,13 +30,8 @@ export default function SplitList3() {
                           className="manifest manifest-s mxd-split-lines"
                           animation="splitLines"
                         >
-                          Azurio was built using modern web technologies with a
-                          focus on flexibility.
-                          <span>
-                            Clean React Nextjs structure, scalable CSS
-                            architecture and GSAP-powered animations create
-                            smooth interactions without sacrificing speed.
-                          </span>
+                          {t("solution.manifest")}{" "}
+                          <span>{t("solution.manifestAccent")}</span>
                         </CommonAnimatedText>
                       </div>
                     </div>
@@ -47,7 +44,7 @@ export default function SplitList3() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Tech stack</span>
+                          <span>/ {t("solution.stackLabel")}</span>
                         </CommonScrollAnimated>
                       </div>
                       {/* split data list */}
@@ -61,7 +58,7 @@ export default function SplitList3() {
                               as="p"
                               animation="inUp"
                             >
-                              HTML5 &amp; CSS3
+                              {t("solution.stack.1.name")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__descr">
@@ -70,10 +67,7 @@ export default function SplitList3() {
                               as="p"
                               animation="inUp"
                             >
-                              At the core of the project lies a semantic html
-                              structure paired with modern css techniques.
-                              Flexible layouts, responsive behavior and clean
-                              styles ensure consistency across devices.
+                              {t("solution.stack.1.description")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__divider divider-bottom" />
@@ -87,7 +81,7 @@ export default function SplitList3() {
                               as="p"
                               animation="inUp"
                             >
-                              Node.js &amp; NPM
+                              {t("solution.stack.2.name")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__descr">
@@ -96,10 +90,7 @@ export default function SplitList3() {
                               as="p"
                               animation="inUp"
                             >
-                              A simple build environment was used to manage
-                              dependencies and streamline development. Npm
-                              packages support tooling, workflow automation and
-                              easier project maintenance.
+                              {t("solution.stack.2.description")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__divider divider-bottom" />
@@ -113,7 +104,7 @@ export default function SplitList3() {
                               as="p"
                               animation="inUp"
                             >
-                              GSAP
+                              {t("solution.stack.3.name")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__descr">
@@ -122,10 +113,7 @@ export default function SplitList3() {
                               as="p"
                               animation="inUp"
                             >
-                              Animations are powered by gsap to create smooth,
-                              precise motion throughout the interface.
-                              Scroll-based effects and micro-interactions
-                              enhance usability.
+                              {t("solution.stack.3.description")}
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-data__divider divider-bottom" />

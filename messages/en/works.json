@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "Work",
+    "description": "Selected product work by Caliber Systems — web platforms, mobile apps, and connected hardware shipped for startups and operators.",
+    "keywords": "Caliber Systems portfolio, product case studies, web platforms, mobile apps, hardware"
+  },
+  "headline": {
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Works"
+    },
+    "title": "Where bold ideas",
+    "titleAccent": "take shape",
+    "tags": {
+      "1": "Websites",
+      "2": "UI/UX Design",
+      "3": "Development",
+      "4": "Promotions",
+      "5": "Art direction",
+      "6": "Marketing"
+    }
+  },
+  "showcase": {
+    "cursor": "View Work",
+    "previewAlt": "Project Preview Image",
+    "logoAlt": "Client's Logo"
+  },
+  "list": {
+    "titleLine1": "Projects",
+    "titleLine2": "archive",
+    "caption": "We helped 20+ brands, agencies and creatives to",
+    "captionAccent": "elevate their online presence.",
+    "cursor": "View Work"
+  },
+  "cta": {
+    "button": "Write a line",
+    "cursor": "Contact Us",
+    "title": "Let's talk about your project",
+    "marquee": {
+      "1": "Photography",
+      "2": "3D Models",
+      "3": "Development",
+      "4": "Illustrations",
+      "5": "Fashion",
+      "6": "Digital Art",
+      "7": "Packaging",
+      "8": "Motion",
+      "9": "Illustrations",
+      "10": "Video Production"
+    }
+  }
+}

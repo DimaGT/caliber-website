@@ -1,15 +1,15 @@
 "use client";
 
+import { useBlurContainerRef } from "@/components/animations/BlurScrollRoot";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  createContext,
-  useContext,
-  useLayoutEffect,
-  useRef,
-  type ComponentProps,
+    createContext,
+    useContext,
+    useLayoutEffect,
+    useRef,
+    type ComponentProps,
 } from "react";
-import { useBlurContainerRef } from "@/components/animations/BlurScrollRoot";
 
 type PinnedCtx = {
   triggerRef: React.RefObject<HTMLDivElement | null>;
@@ -30,8 +30,9 @@ function PinnedSectionRoot({
   children,
   className,
   blurSection = false,
+  pinOnScroll = true,
   ...rest
-}: ComponentProps<"div"> & { blurSection?: boolean }) {
+}: ComponentProps<"div"> & { blurSection?: boolean; pinOnScroll?: boolean }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
@@ -72,6 +73,8 @@ function PinnedSectionRoot({
   }, [blurContainerRef, shouldToggleBlur]);
 
   useLayoutEffect(() => {
+    if (!pinOnScroll) return;
+
     const section = sectionRef.current;
     const trigger = triggerRef.current;
     const inner = innerRef.current;
@@ -106,7 +109,7 @@ function PinnedSectionRoot({
     return () => {
       mm.revert();
     };
-  }, []);
+  }, [pinOnScroll]);
 
   const value: PinnedCtx = { triggerRef, innerRef };
 

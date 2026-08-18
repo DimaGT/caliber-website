@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import type React from "react";
 
+import { MAIN_MENU_COUNT } from "@/data/menu";
 import { useLenis } from "@/components/common/LenisContext";
 import {
   bindMxdMenuGsap,
@@ -12,12 +13,12 @@ import {
 } from "@/lib/template/mxdMenuGsap";
 
 const N_HEADER = 3;
-const N_MAIN_SPANS = 10;
-const N_CONTACT = 8;
-const N_FOOTER = 4;
-const N_DIVIDERS = 6;
-const N_ARROWS = 4;
-const N_ROWS = 5;
+const N_MAIN_SPANS = MAIN_MENU_COUNT * 2;
+const N_CONTACT = 9;
+const N_FOOTER = 3;
+const N_DIVIDERS = MAIN_MENU_COUNT + 1;
+const N_ARROWS = 0;
+const N_ROWS = MAIN_MENU_COUNT;
 
 function compact<T>(arr: (T | null | undefined)[]): T[] {
   return arr.filter((x): x is T => x != null);
@@ -26,13 +27,8 @@ function compact<T>(arr: (T | null | undefined)[]): T[] {
 function buildMenuRows(
   lis: (HTMLLIElement | null)[],
   toggles: (HTMLDivElement | null)[],
-  subs: (HTMLUListElement | null)[],
 ): MxdMenuGsapMenuRow[] | null {
-  if (
-    lis.length !== N_ROWS ||
-    toggles.length !== N_ROWS ||
-    subs.length !== N_ROWS
-  ) {
+  if (lis.length !== N_ROWS || toggles.length !== N_ROWS) {
     return null;
   }
   const rows: MxdMenuGsapMenuRow[] = [];
@@ -40,7 +36,7 @@ function buildMenuRows(
     const item = lis[i];
     const toggle = toggles[i];
     if (!item || !toggle) return null;
-    rows.push({ item, toggle, submenu: subs[i] });
+    rows.push({ item, toggle, submenu: null });
   }
   return rows;
 }
@@ -65,7 +61,6 @@ function collectElements(
     arrows,
     menuItemLis,
     menuToggles,
-    menuSubmenus,
   } = refs;
 
   if (
@@ -97,11 +92,7 @@ function collectElements(
     return null;
   }
 
-  const rows = buildMenuRows(
-    menuItemLis.current,
-    menuToggles.current,
-    menuSubmenus.current,
-  );
+  const rows = buildMenuRows(menuItemLis.current, menuToggles.current);
   if (!rows) return null;
 
   return {
@@ -137,7 +128,6 @@ export type UseMxdMenuGsapRefs = {
   arrows: React.MutableRefObject<(HTMLElement | null)[]>;
   menuItemLis: React.MutableRefObject<(HTMLLIElement | null)[]>;
   menuToggles: React.MutableRefObject<(HTMLDivElement | null)[]>;
-  menuSubmenus: React.MutableRefObject<(HTMLUListElement | null)[]>;
 };
 
 export function useMxdMenuGsapRefs(): UseMxdMenuGsapRefs {
@@ -172,9 +162,6 @@ export function useMxdMenuGsapRefs(): UseMxdMenuGsapRefs {
   const menuToggles = useRef<(HTMLDivElement | null)[]>(
     Array.from({ length: N_ROWS }, () => null),
   );
-  const menuSubmenus = useRef<(HTMLUListElement | null)[]>(
-    Array.from({ length: N_ROWS }, () => null),
-  );
 
   return useMemo(
     () => ({
@@ -191,7 +178,6 @@ export function useMxdMenuGsapRefs(): UseMxdMenuGsapRefs {
       arrows,
       menuItemLis,
       menuToggles,
-      menuSubmenus,
     }),
     [
       backdrop,
@@ -207,7 +193,6 @@ export function useMxdMenuGsapRefs(): UseMxdMenuGsapRefs {
       arrows,
       menuItemLis,
       menuToggles,
-      menuSubmenus,
     ],
   );
 }

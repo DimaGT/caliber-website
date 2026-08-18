@@ -1,12 +1,15 @@
 "use client";
 
 import BlurSection from "@/components/animations/BlurSection";
-import Link from "next/link";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import CommonLoadAnimation, { CommonLoadFade } from "@/components/animations/CommonLoadAnimation";
 import TextScramble from "@/components/animations/TextScramble";
+import CalendlyCard from "@/components/other-pages/contact/CalendlyCard";
 import ContactForm from "@/components/other-pages/contact/ContactForm";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 export default function InnerHeadline() {
+  const t = useTranslations("contact");
   return (
     <CommonLoadAnimation>
       <>
@@ -25,11 +28,13 @@ export default function InnerHeadline() {
                             <span>
                               <Link href={`/`}>
                                 <TextScramble className="mxd-scramble">
-                                  Home
+                                  {t("headline.breadcrumbHome")}
                                 </TextScramble>
                               </Link>
                             </span>
-                            <span className="current-item">Contact </span>
+                            <span className="current-item">
+                              {t("headline.breadcrumbCurrent")}{" "}
+                            </span>
                           </div>
                         </div>
                       </CommonLoadFade>
@@ -46,12 +51,12 @@ export default function InnerHeadline() {
                                   className="medium loading-split"
                                   animation="splitLinesLoad"
                                 >
-                                  Let&apos;s make it happen
+                                  {t("headline.title")}
                                 </CommonAnimatedText>
                               </div>
-                              {/* <div class="inner-headline__subtitle">
-                              <p>Everything <span>you need to know</span></p>
-                            </div> */}
+                              <CommonLoadFade index={1}>
+                                <CalendlyCard />
+                              </CommonLoadFade>
                             </div>
                             <div className="col-12 col-xl-6">
                               {/* split header caption */}
@@ -62,14 +67,8 @@ export default function InnerHeadline() {
                                     className="t-bold t-large loading-split"
                                     animation="splitLinesLoad"
                                   >
-                                    Have questions? We&apos;ve got the answers!
-                                    Here, you&apos;ll find clear and concise
-                                    information{" "}
-                                    <span>
-                                      about our services, process, and what to
-                                      expect when working with us. If you need
-                                      more details, feel free to reach out!
-                                    </span>
+                                    {t("headline.intro")}{" "} <br />
+                                    <span>{t("headline.introSpan")}</span>
                                   </CommonAnimatedText>
                                 </div>
                               </div>
@@ -84,28 +83,7 @@ export default function InnerHeadline() {
               </div>
             </div>
             {/* Block - Inner Headline v05 End */}
-            {/* Block - Fullwidth Text Start */}
-            <div className="mxd-block">
-              <div className="fullwidth-text headline-email-text bottom-text-small mxd-grid-item">
-                <div className="fullwidth-text__wrap">
-                  <a
-                    className="fullwidth-text__content small accent active-cursor"
-                    data-cursor-text="Let's chat"
-                    href="mailto:hello@azurio.com?subject=Message%20from%20your%20site"
-                    aria-label="Send email to hello@azurio.com"
-                  >
-                    <CommonAnimatedText
-                      as="span"
-                      className="anim-uni-chars"
-                      animation="animChars"
-                    >
-                      hello@azurio.com
-                    </CommonAnimatedText>
-                  </a>
-                </div>
-              </div>
-            </div>
-            {/* Block - Fullwidth Text End */}
+
           </div>
         </BlurSection>
       </>

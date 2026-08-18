@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Сторінку не знайдено",
+    "description": "Цієї сторінки не існує. Поверніться на Caliber Systems, щоб переглянути роботи, послуги та інсайти.",
+    "keywords": "404, сторінку не знайдено, Caliber Systems"
+  },
+  "marquee": "Тут нічого немає/",
+  "caption": "Цієї сторінки не існує.",
+  "captionSpan": "Вибачте.",
+  "goHome": "На головну",
+  "imageAlt": "Ілюстрація 404",
+  "dataline": {
+    "copyright": "Copyright",
+    "brand": "Caliber Systems",
+    "rights": ". Усі права захищено",
+    "craftedWith": "Створено",
+    "by": "від"
+  }
+}

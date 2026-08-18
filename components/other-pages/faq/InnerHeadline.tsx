@@ -1,7 +1,8 @@
 "use client";
 
 import BlurSection from "@/components/animations/BlurSection";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import CommonLoadAnimation, {
   CommonLoadFade,
 } from "@/components/animations/CommonLoadAnimation";
@@ -16,45 +17,14 @@ type FAQItem = {
   answer: string;
 };
 
-const FAQ_ITEMS: FAQItem[] = [
-  {
-    question: "What services do you offer?",
-    answer:
-      "We provide a comprehensive range of digital solutions, including website design and development, branding, digital marketing, e-commerce solutions, SEO, content creation, and ongoing support. Whether you need a new website, a brand refresh, or a digital marketing strategy, our team is equipped to help your business grow online.",
-  },
-  {
-    question: "How long does a project take?",
-    answer:
-      "Timelines vary based on project complexity. A simple website may take a few weeks, while a full-scale brand identity or custom development project could take a few months. We provide clear deadlines and keep you updated at every stage.",
-  },
-  {
-    question: "Do you work with businesses of all sizes?",
-    answer:
-      "Yes! We collaborate with startups, small businesses, and large enterprises across various industries. No matter your company's size or stage, we tailor our services to meet your specific needs and goals.",
-  },
-  {
-    question: "Can you redesign my existing website?",
-    answer:
-      "Absolutely. We specialize in website redesigns to improve user experience, modernize your brand, and optimize performance. We'll work with you to understand your vision and business objectives, then transform your current site into a powerful digital asset.",
-  },
-  {
-    question: "Can you help improve my website's search engine ranking?",
-    answer:
-      "Our SEO experts use proven strategies including keyword research, on-page optimization, link building, and content creation to boost your website's visibility and ranking on search engines like Google.",
-  },
-  {
-    question: "Do you provide ongoing support and maintenance?",
-    answer:
-      "Yes! We offer ongoing website maintenance, performance monitoring, and digital marketing support to ensure your online presence remains effective and up-to-date. Our support packages can be tailored to your needs.",
-  },
-  {
-    question: "How do we get started?",
-    answer:
-      "Getting started is easy! Simply contact us through our website or give us a call. We'll schedule a discovery call to discuss your goals, challenges, and project requirements. From there, we'll provide a proposal outlining our recommended approach, timeline, and next steps.",
-  },
-];
+const FAQ_ITEM_KEYS = ["1", "2", "3", "4", "5", "6", "7"] as const;
 
 export default function InnerHeadline() {
+  const t = useTranslations("faq");
+  const faqItems: FAQItem[] = FAQ_ITEM_KEYS.map((key) => ({
+    question: t(`items.${key}.question`),
+    answer: t(`items.${key}.answer`),
+  }));
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const contentRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -143,11 +113,13 @@ export default function InnerHeadline() {
                             <span>
                               <Link href={`/`}>
                                 <TextScramble className="mxd-scramble">
-                                  Home
+                                  {t("headline.breadcrumbHome")}
                                 </TextScramble>
                               </Link>
                             </span>
-                            <span className="current-item">FAQ </span>
+                            <span className="current-item">
+                              {t("headline.breadcrumbCurrent")}{" "}
+                            </span>
                           </div>
                         </div>
                       </CommonLoadFade>
@@ -164,7 +136,7 @@ export default function InnerHeadline() {
                                   className="medium loading-split"
                                   animation="splitLinesLoad"
                                 >
-                                  FAQ
+                                  {t("headline.title")}
                                 </CommonAnimatedText>
                               </div>
                               <div className="inner-headline__subtitle">
@@ -173,7 +145,8 @@ export default function InnerHeadline() {
                                   className="loading-split"
                                   animation="splitLinesLoad"
                                 >
-                                  Everything <span>you need to know</span>
+                                  {t("headline.subtitle")}{" "}
+                                  <span>{t("headline.subtitleSpan")}</span>
                                 </CommonAnimatedText>
                               </div>
                             </div>
@@ -185,21 +158,15 @@ export default function InnerHeadline() {
                                   className="t-bold t-large loading-split"
                                   animation="splitLinesLoad"
                                 >
-                                  Have questions? We&apos;ve got the answers!
-                                  Here, you&apos;ll find clear and concise
-                                  information{" "}
-                                  <span>
-                                    about our services, process, and what to
-                                    expect when working with us. If you need
-                                    more details, feel free to reach out!
-                                  </span>
+                                  {t("headline.intro")}{" "}
+                                  <span>{t("headline.introSpan")}</span>
                                 </CommonAnimatedText>
                               </div>
                               {/* split header grid block */}
                               {/* Block - Accordion Start */}
                               <CommonLoadFade index={1}>
                                 <div className="mxd-accordion loading-fade">
-                                  {FAQ_ITEMS.map((item, idx) => {
+                                  {faqItems.map((item, idx) => {
                                     const isOpen = openIndex === idx;
                                     return (
                                       <div

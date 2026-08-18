@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "title": "About us",
+    "description": "Caliber Systems is a software engineering studio. We build web, mobile, and hardware products as one connected system — or as the standalone part you need.",
+    "keywords": "about Caliber Systems, software engineering studio, product team, web, mobile, hardware"
+  },
+  "headline": {
+    "studio": "Caliber",
+    "title": {
+      "lead": "We build",
+      "link1": "web systems",
+      "and": "and",
+      "link2": "connected hardware"
+    },
+    "bannerAlt": "Caliber Systems",
+    "scrollToExplore": "Scroll to explore",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "About"
+    }
+  },
+  "process": {
+    "manifest": {
+      "line1": "We are a software engineering company.",
+      "line2": "Web, mobile, and hardware — together, or each on its own."
+    },
+    "viewWorksCursor": "View Works",
+    "steps": {
+      "1": {
+        "title": "Web",
+        "description": "SaaS platforms, enterprise dashboards, APIs, and AI in the browser — Next.js, React, NestJS — built to grow with the product."
+      },
+      "2": {
+        "title": "Mobile",
+        "description": "iOS and Android clients that share the same backend: offline-first, payments, biometrics, and one UX with the web product."
+      },
+      "3": {
+        "title": "Hardware",
+        "description": "IoT and embedded systems wired to the cloud — telemetry, remote control, MQTT and BLE — from the device to the dashboard."
+      }
+    }
+  },
+  "awards": {
+    "title": {
+      "line1": "Awards &",
+      "line2": "publications"
+    },
+    "caseStudies": "Case Studies",
+    "imageAlt": "Caliber Systems",
+    "cursor": {
+      "readPost": "Read Post",
+      "seePage": "See Page",
+      "knowMore": "Know More"
+    },
+    "items": {
+      "1": {
+        "title": "Some article on Medium",
+        "tags": {
+          "1": "UI/UX design",
+          "2": "Development"
+        }
+      },
+      "2": {
+        "title": "Awwwards nomination",
+        "tags": {
+          "1": "UI/UX",
+          "2": "Frontend"
+        }
+      },
+      "3": {
+        "title": "Behance curated work",
+        "tags": {
+          "1": "Illustrations",
+          "2": "Graphic design"
+        }
+      },
+      "4": {
+        "title": "Article on Medium",
+        "tags": {
+          "1": "UI/UX",
+          "2": "Frontend"
+        }
+      },
+      "5": {
+        "title": "Awwwards nomination",
+        "tags": {
+          "1": "UI/UX design",
+          "2": "Development"
+        }
+      },
+      "6": {
+        "title": "CSS Design Awards",
+        "tags": {
+          "1": "Illustrations",
+          "2": "Web Design",
+          "3": "Development"
+        }
+      }
+    }
+  },
+  "team": {
+    "title": {
+      "line1": "Engineering",
+      "line2": "leads"
+    },
+    "ourTeam": "Our Team",
+    "caption": {
+      "lead": "Engineers dedicated to shipping",
+      "highlight": "production systems that last."
+    },
+    "photoAlt": "Caliber Systems team member",
+    "members": {
+      "1": {
+        "name": "Helen Pineapple",
+        "role": "Co-founder & head of design"
+      },
+      "2": {
+        "name": "Alex Tomato",
+        "role": "SEO, Brand manager"
+      },
+      "3": {
+        "name": "Jenny Berry",
+        "role": "Frontend Developer"
+      }
+    }
+  },
+  "blog": {
+    "title": "Featured news",
+    "newsOverview": "News Overview",
+    "readPostCursor": "Read Post",
+    "imageAlt": "Blog Preview Image",
+    "posts": {
+      "1": {
+        "date": "03 January, 2026",
+        "title": "Frontend innovations and user journeys"
+      },
+      "2": {
+        "date": "15 January, 2026",
+        "title": "Branding in creating digital experiences"
+      },
+      "3": {
+        "date": "28 January, 2026",
+        "title": "Elevating digital workshops with engaging design"
+      },
+      "4": {
+        "date": "02 February, 2026",
+        "title": "Designing for the future of interactive digital spaces"
+      }
+    }
+  },
+  "approach": {
+    "subtitle": "/ Approach",
+    "manifest": {
+      "line1": "We start with engineering. Production software with real business logic — SaaS, AI, mobile, and IoT — in the shape that fits the product.",
+      "line2": "One team from the interface to the device when the work spans that far. A focused build when it doesn't."
+    },
+    "statsSubtitle": "/ Some stats",
+    "stats": {
+      "1": "Startups and enterprises we partner with",
+      "2": "Clients who return for the next system",
+      "3": "Years shipping production software",
+      "4": "Systems delivered across web, mobile, and hardware"
+    }
+  },
+  "cta": {
+    "writeALine": "Write a line",
+    "title": "Let's talk about your project",
+    "contactCursor": "Contact Us",
+    "tags": {
+      "1": "SaaS",
+      "2": "AI",
+      "3": "Web",
+      "4": "Mobile",
+      "5": "Hardware",
+      "6": "IoT",
+      "7": "NestJS",
+      "8": "Next.js",
+      "9": "React Native"
+    }
+  },
+  "marquee": {
+    "imageAlt": "Caliber Systems"
+  }
+}

@@ -3,12 +3,14 @@
 import BlurSection from "@/components/animations/BlurSection";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import { initCtaMarqueeToLeft } from "@/lib/template/ctaMarqueeEffects";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { CommonScrollAnimated } from "@/components/animations/CommonScrollAnimated";
 import TextScramble from "@/components/animations/TextScramble";
 export default function CTAWithMarquee() {
+  const t = useTranslations("project");
   const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
     return initCtaMarqueeToLeft(marqueeTrackRef.current);
@@ -33,14 +35,14 @@ export default function CTAWithMarquee() {
                       href={`/contact`}
                     >
                       <TextScramble className="btn-caption mxd-scramble">
-                        Write a line
+                        {t("cta.button")}
                       </TextScramble>
                     </Link>
                   </CommonScrollAnimated>
                   <div className="mxd-promo__caption">
                     <Link
                       className="active-cursor-accent"
-                      data-cursor-text="Contact Us"
+                      data-cursor-text={t("cta.cursor")}
                       href={`/contact`}
                     >
                       <CommonAnimatedText
@@ -48,7 +50,7 @@ export default function CTAWithMarquee() {
                         className="opposite mxd-split-lines"
                         animation="splitLines"
                       >
-                        Let&apos;s talk about your project
+                        {t("cta.title")}
                       </CommonAnimatedText>
                     </Link>
                   </div>
@@ -65,7 +67,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Photography
+                            {t("cta.marquee.1")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -81,7 +83,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            3D Models
+                            {t("cta.marquee.2")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -97,7 +99,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Development
+                            {t("cta.marquee.3")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -113,7 +115,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Illustrations
+                            {t("cta.marquee.4")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -129,7 +131,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Fashion
+                            {t("cta.marquee.5")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -145,7 +147,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Digital Art
+                            {t("cta.marquee.6")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -161,7 +163,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Packaging
+                            {t("cta.marquee.7")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -177,7 +179,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Motion
+                            {t("cta.marquee.8")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -193,7 +195,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Illustrations
+                            {t("cta.marquee.9")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -209,7 +211,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Video Production
+                            {t("cta.marquee.10")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -225,7 +227,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Photography
+                            {t("cta.marquee.1")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -241,7 +243,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            3D Models
+                            {t("cta.marquee.2")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -257,7 +259,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Development
+                            {t("cta.marquee.3")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -273,7 +275,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Illustrations
+                            {t("cta.marquee.4")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">
@@ -289,7 +291,7 @@ export default function CTAWithMarquee() {
                       <div className="marquee__item item-imageblock">
                         <div className="marquee__tags">
                           <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Fashion
+                            {t("cta.marquee.5")}
                           </TextScramble>
                         </div>
                         <div className="marquee__image">

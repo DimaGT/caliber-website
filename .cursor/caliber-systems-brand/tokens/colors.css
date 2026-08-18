@@ -1,0 +1,38 @@
+/* ============================================================
+   CALIBER SYSTEMS — Color tokens
+   The 5-color palette. No deviations.
+   Balance rule: 2 Signal · 1 Deep · 2 Surface in any composition.
+   ============================================================ */
+
+:root {
+  /* Deep — ink, the void from which fire emerges */
+  --ink:    #0A0B0D;
+
+  /* Signal — the controlled fire */
+  --flare:  #FF0000;   /* peak signal, accent edge */
+  --ember:  #FF3B00;   /* primary signal */
+
+  /* Warm — the dawn before full ember */
+  --dawn:   #FFA12E;
+
+  /* Surface — paper for contrast canvas */
+  --paper:  #F4F6F8;
+
+  /* Semantic aliases — never invent new ones, use these */
+  --bg-deep:        var(--ink);
+  --bg-paper:       var(--paper);
+  --fg-on-deep:     var(--paper);
+  --fg-on-paper:    var(--ink);
+  --accent:         var(--ember);
+  --accent-peak:    var(--flare);
+  --accent-warm:    var(--dawn);
+
+  /* Subtle dividers — never invent grays, use this scale */
+  --rule-on-deep:   rgba(244, 246, 248, 0.12);
+  --rule-on-paper:  rgba(10, 11, 13, 0.12);
+  --rule-ember:     rgba(255, 59, 0, 0.32);
+
+  /* Mono caption color (kept slightly muted vs body text) */
+  --mono-on-deep:   rgba(244, 246, 248, 0.72);
+  --mono-on-paper:  rgba(10, 11, 13, 0.64);
+}

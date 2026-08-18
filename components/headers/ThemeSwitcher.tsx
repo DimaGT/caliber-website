@@ -1,14 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { safeLocalSet } from "@/lib/template/safeStorage";
+import { useCallback, useLayoutEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { safeLocalGet, safeLocalSet } from "@/lib/template/safeStorage";
+import { isTheme, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 import TextScramble from "../animations/TextScramble";
-
-const STORAGE_KEY = "template.theme";
-type Theme = "light" | "dark";
 
 function applyTheme(theme: Theme) {
   document.documentElement.setAttribute("color-scheme", theme);
+}
+
+function readStoredTheme(): Theme | null {
+  const cookie = document.cookie.match(
+    /(?:^|; )template\.theme=(dark|light)/,
+  )?.[1];
+  if (isTheme(cookie)) return cookie;
+  const local = safeLocalGet(THEME_STORAGE_KEY);
+  return isTheme(local) ? local : null;
 }
 
 type ThemeSwitcherProps = {
@@ -20,17 +28,30 @@ export default function ThemeSwitcher({
   initialTheme,
   isPermanent = false,
 }: ThemeSwitcherProps) {
+  const t = useTranslations("common.themeSwitcher");
   const [theme, setTheme] = useState<Theme>(initialTheme);
 
-  useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
+  useLayoutEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const sync = () => {
+      const stored = readStoredTheme();
+      const next = stored ?? (media.matches ? "dark" : "light");
+      setTheme(next);
+      applyTheme(next);
+    };
+
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   const toggle = useCallback(() => {
-    setTheme((t) => {
-      const next = t === "dark" ? "light" : "dark";
-      safeLocalSet(STORAGE_KEY, next);
-      document.cookie = `${STORAGE_KEY}=${next}; path=/; max-age=31536000; samesite=lax`;
+    setTheme((current) => {
+      const next = current === "dark" ? "light" : "dark";
+      safeLocalSet(THEME_STORAGE_KEY, next);
+      document.cookie = `${THEME_STORAGE_KEY}=${next}; path=/; max-age=31536000; samesite=lax`;
+      applyTheme(next);
       return next;
     });
   }, []);
@@ -43,13 +64,14 @@ export default function ThemeSwitcher({
       className={`btn mxd-color-switcher ${isPermanent ? "permanent" : ""}`}
       type="button"
       role="switch"
-      aria-label="light/dark mode"
+      aria-label={t("ariaLabel")}
       aria-checked={isDark}
+      suppressHydrationWarning
       onClick={toggle}
     >
       {isDark ? (
         <>
-          <TextScramble className="switcher-text">Day</TextScramble>
+          <TextScramble className="switcher-text">{t("day")}</TextScramble>
           <span className="switcher-icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -64,7 +86,7 @@ export default function ThemeSwitcher({
         </>
       ) : (
         <>
-          <TextScramble className="switcher-text">Night</TextScramble>
+          <TextScramble className="switcher-text">{t("night")}</TextScramble>
           <span className="switcher-icon night">
             <svg
               xmlns="http://www.w3.org/2000/svg"

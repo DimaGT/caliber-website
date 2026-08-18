@@ -1,38 +1,55 @@
-import Link from "next/link";
-import Image from "next/image";
+"use client";
+
+import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import CommonLoadAnimation, {
   CommonLoadFade,
   CommonLoadItem,
 } from "@/components/animations/CommonLoadAnimation";
-import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import TextScramble from "@/components/animations/TextScramble";
 import SmoothAnchorLink from "@/components/common/SmoothAnchorLink";
+import {
+  formatInsightDate,
+  getAllInsights,
+  insightHref,
+  pickLocalized,
+} from "@/data/insights";
+import InsightMedia from "@/components/blogs/InsightMedia";
+import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+
 export default function InnerHeadlineArticle() {
+  const t = useTranslations("blog");
+  const locale = useLocale();
+  const featured = getAllInsights()[0];
+  const href = insightHref(featured.slug);
+  const title = pickLocalized(featured.title, locale);
+  const excerpt = pickLocalized(featured.excerpt, locale);
+  const tags = pickLocalized(featured.tags, locale);
+
   return (
     <CommonLoadAnimation>
       <>
         <div className="mxd-section">
           <div className="mxd-container fullwidth-container">
-            {/* Block - Featured Article Fullscreen Start */}
             <div className="mxd-block loading-wrap">
               <article className="mxd-post post-featured-fullscreen">
-                {/* breadcrumbs block */}
                 <div className="mxd-container grid-l-container">
                   <div className="container-fluid p-0">
                     <div className="row g-0">
                       <div className="col-12 mxd-grid-item">
-                        {/* breadcrumbs */}
                         <CommonLoadFade index={0}>
                           <div className="inner-headline__breadcrumbs loading-fade">
                             <div className="breadcrumbs__nav permanent">
                               <span>
-                                <Link href={`/`}>
+                                <Link href="/">
                                   <TextScramble className="mxd-scramble">
-                                    Home
+                                    {t("grid.breadcrumbs.home")}
                                   </TextScramble>
                                 </Link>
                               </span>
-                              <span className="current-item">Insights </span>
+                              <span className="current-item">
+                                {t("grid.breadcrumbs.current")}{" "}
+                              </span>
                             </div>
                           </div>
                         </CommonLoadFade>
@@ -40,103 +57,76 @@ export default function InnerHeadlineArticle() {
                     </div>
                   </div>
                 </div>
-                {/* post */}
                 <div className="post-featured-fullscreen__thumb">
-                  <Image
-                    alt="Featured Post Thumb"
-                    src="/img/blog/1920x1200_pf-01.webp"
-                    width={1920}
-                    height={1200}
-                  />
+                  <InsightMedia post={featured} alt={title} />
                   <div className="post-featured-fullscreen__cover" />
                 </div>
                 <div className="post-featured-fullscreen__container">
                   <div className="mxd-container grid-l-container">
                     <div className="container-fluid p-0">
                       <div className="row g-0">
-                        {/* link */}
                         <div className="col-12 mxd-grid-item">
                           <CommonLoadFade index={1}>
                             <div className="post-featured-fullscreen__link loading-fade">
                               <Link
                                 className="btn btn-line btn-line-permanent"
-                                href={`/blog-article`}
+                                href={href}
                               >
                                 <TextScramble className="btn-caption mxd-scramble">
-                                  Featured
+                                  {t("grid.featured.label")}
                                 </TextScramble>
                               </Link>
                             </div>
                           </CommonLoadFade>
                         </div>
-                        {/* info */}
                         <div className="col-12 col-xl-8 mxd-grid-item">
                           <Link
                             className="post-featured-fullscreen__info active-cursor-permanent"
-                            data-cursor-text="Read Post"
-                            href={`/blog-article`}
+                            data-cursor-text={t("grid.featured.cursor")}
+                            href={href}
                           >
                             <CommonAnimatedText
                               as="h2"
                               className="post-featured-fullscreen__title permanent loading-split"
                               animation="splitLinesLoad"
                             >
-                              My journey into the future of art
+                              {title}
                             </CommonAnimatedText>
                             <CommonLoadItem index={0}>
                               <div className="post-featured-fullscreen__excerpt loading-item">
-                                <p className="t-large t-permanent">
-                                  Discover how artificial intelligence is
-                                  transforming artistic processes, pushing
-                                  boundaries, and inspiring new possibilities in
-                                  digital design.
-                                </p>
+                                <p className="t-large t-permanent">{excerpt}</p>
                               </div>
                             </CommonLoadItem>
                           </Link>
                         </div>
-                        {/* aside */}
                         <div className="col-12 col-xl-4 mxd-grid-item">
                           <div className="post-featured-fullscreen__aside">
-                            {/* meta */}
                             <div className="post-featured-fullscreen__meta">
                               <div className="post-featured-fullscreen__data">
                                 <CommonLoadItem index={1}>
                                   <span className="tag tag-s-mobile tag-permanent loading-item">
-                                    January 27, 2026
+                                    {formatInsightDate(featured.date, locale)}
                                   </span>
                                 </CommonLoadItem>
                                 <CommonLoadItem index={2}>
                                   <span className="tag tag-s-mobile tag-permanent loading-item">
-                                    5min read
+                                    {featured.readMinutes}{" "}
+                                    {t("article.readTimeSuffix")}
                                   </span>
                                 </CommonLoadItem>
                               </div>
                               <div className="post-featured-fullscreen__categories">
-                                <CommonLoadItem index={3}>
-                                  <a className="loading-item" href="#0">
-                                    <TextScramble className="tag tag-s-mobile tag-permanent mxd-scramble">
-                                      Midjourney
-                                    </TextScramble>
-                                  </a>
-                                </CommonLoadItem>
-                                <CommonLoadItem index={4}>
-                                  <a className="loading-item" href="#0">
-                                    <TextScramble className="tag tag-s-mobile tag-permanent mxd-scramble">
-                                      Motion
-                                    </TextScramble>
-                                  </a>
-                                </CommonLoadItem>
-                                <CommonLoadItem index={5}>
-                                  <a className="loading-item" href="#0">
-                                    <TextScramble className="tag tag-s-mobile tag-permanent mxd-scramble">
-                                      Editorial
-                                    </TextScramble>
-                                  </a>
-                                </CommonLoadItem>
+                                {tags.map((tag, index) => (
+                                  <CommonLoadItem key={tag} index={3 + index}>
+                                    <span className="loading-item">
+                                      <TextScramble className="tag tag-s-mobile tag-permanent mxd-scramble">
+                                        {tag}
+                                      </TextScramble>
+                                    </span>
+                                  </CommonLoadItem>
+                                ))}
                               </div>
                             </div>
-                            {/* button */}
                             <CommonLoadFade index={2}>
                               <div className="post-featured-fullscreen__btngroup align-end-desktop tags-medium-title loading-fade">
                                 <SmoothAnchorLink
@@ -144,7 +134,7 @@ export default function InnerHeadlineArticle() {
                                   targetId="posts"
                                 >
                                   <TextScramble className="btn-caption mxd-scramble">
-                                    Scroll to explore
+                                    {t("grid.featured.scroll")}
                                   </TextScramble>
                                   <i>
                                     <svg
@@ -166,7 +156,6 @@ export default function InnerHeadlineArticle() {
                 </div>
               </article>
             </div>
-            {/* Block - Featured Article Fullscreen End */}
           </div>
         </div>
       </>

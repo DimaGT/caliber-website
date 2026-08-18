@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "title": "FAQ",
+    "description": "How Caliber Systems works: discovery, delivery, web, mobile, hardware, and AI. Straight answers before you start a project.",
+    "keywords": "Caliber Systems FAQ, how we work, software discovery, project delivery, AI products"
+  },
+  "headline": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "FAQ",
+    "title": "FAQ",
+    "subtitle": "Straight answers",
+    "subtitleSpan": "from the engineering team",
+    "intro": "Questions about what we build and how we work?",
+    "introSpan": "How we work on web, mobile, hardware, and AI — as a full stack, or as the part you need."
+  },
+  "items": {
+    "1": {
+      "question": "What does Caliber Systems actually build?",
+      "answer": "Production software. SaaS platforms, enterprise dashboards, APIs, iOS and Android apps, IoT hardware connected to the cloud, and AI inside those products. We can take a product end to end — web, mobile, and hardware on one architecture — or ship any of those layers on its own."
+    },
+    "2": {
+      "question": "Do you only take on large end-to-end systems?",
+      "answer": "No. A complete stack is one way we work. A SaaS platform, a mobile app, a dashboard, or a hardware layer on its own is equally in scope. We match the shape of the product, not a fixed package."
+    },
+    "3": {
+      "question": "Who do you work with?",
+      "answer": "Startups, SaaS companies, SMBs, and enterprise teams that need custom software. We also partner with companies that have physical products or field operations (hardware plus software), and with digital agencies as a white-label engineering team."
+    },
+    "4": {
+      "question": "Can you take over an existing product?",
+      "answer": "Yes. We audit architecture, performance, and stack, then continue building — or rebuild the parts that can't scale. Typical work includes migrating to Next.js / NestJS, splitting a monolith, connecting a mobile client, or wiring devices into the same backend."
+    },
+    "5": {
+      "question": "Do you ship mobile and hardware as well as web?",
+      "answer": "Yes. Hardware can collect data or control a device. Web can be the control panel, analytics, and admin. Mobile can be access in the field. They can share one backend — or we can build just the piece you need now, with a path to connect the rest later."
+    },
+    "6": {
+      "question": "Do you stay after launch?",
+      "answer": "Yes. We like long-term product partnership: architecture, performance, scaling, and continuous shipping. We also take defined pieces of work. Quality over volume, a modern stack (Next.js, NestJS, React Native, PostgreSQL, AWS), and support that lasts."
+    },
+    "7": {
+      "question": "How do we start?",
+      "answer": "Book a call or write through the contact form. We'll discuss the product, constraints, and goals, then come back with a clear technical plan — approach, scope, and next steps. No vague proposals; you'll know what we would actually build."
+    }
+  }
+}

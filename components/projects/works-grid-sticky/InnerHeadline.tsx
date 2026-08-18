@@ -1,6 +1,7 @@
 "use client";
 import BlurSection from "@/components/animations/BlurSection";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import CommonLoadAnimation, {
   CommonLoadFade,
   CommonLoadItem,
@@ -8,6 +9,7 @@ import CommonLoadAnimation, {
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import TextScramble from "@/components/animations/TextScramble";
 export default function InnerHeadline() {
+  const t = useTranslations("works");
   return (
     <CommonLoadAnimation>
       <>
@@ -26,11 +28,13 @@ export default function InnerHeadline() {
                             <span>
                               <Link href={`/`}>
                                 <TextScramble className="mxd-scramble">
-                                  Home
+                                  {t("headline.breadcrumbs.home")}
                                 </TextScramble>
                               </Link>
                             </span>
-                            <span className="current-item">Works </span>
+                            <span className="current-item">
+                              {t("headline.breadcrumbs.current")}{" "}
+                            </span>
                           </div>
                         </div>
                       </CommonLoadFade>
@@ -47,7 +51,8 @@ export default function InnerHeadline() {
                                   className="medium loading-split"
                                   animation="splitLinesLoad"
                                 >
-                                  Where bold ideas <span>take shape</span>
+                                  {t("headline.title")}{" "}
+                                  <span>{t("headline.titleAccent")}</span>
                                 </CommonAnimatedText>
                               </div>
                               {/* <div class="inner-headline__subtitle">
@@ -58,32 +63,32 @@ export default function InnerHeadline() {
                               <div className="inner-headline__tags align-end-desktop tags-medium-title">
                                 <CommonLoadItem index={0}>
                                   <TextScramble className="tag tag-m meta-tag mxd-scramble loading-item">
-                                    Websites
+                                    {t("headline.tags.1")}
                                   </TextScramble>
                                 </CommonLoadItem>
                                 <CommonLoadItem index={1}>
                                   <TextScramble className="tag tag-m meta-tag mxd-scramble loading-item">
-                                    UI/UX Design
+                                    {t("headline.tags.2")}
                                   </TextScramble>
                                 </CommonLoadItem>
                                 <CommonLoadItem index={2}>
                                   <TextScramble className="tag tag-m meta-tag mxd-scramble loading-item">
-                                    Development
+                                    {t("headline.tags.3")}
                                   </TextScramble>
                                 </CommonLoadItem>
                                 <CommonLoadItem index={3}>
                                   <TextScramble className="tag tag-m meta-tag mxd-scramble loading-item">
-                                    Promotions
+                                    {t("headline.tags.4")}
                                   </TextScramble>
                                 </CommonLoadItem>
                                 <CommonLoadItem index={4}>
                                   <TextScramble className="tag tag-m meta-tag mxd-scramble loading-item">
-                                    Art direction
+                                    {t("headline.tags.5")}
                                   </TextScramble>
                                 </CommonLoadItem>
                                 <CommonLoadItem index={5}>
                                   <TextScramble className="tag tag-m meta-tag mxd-scramble loading-item">
-                                    Marketing
+                                    {t("headline.tags.6")}
                                   </TextScramble>
                                 </CommonLoadItem>
                               </div>

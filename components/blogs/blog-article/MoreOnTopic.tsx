@@ -1,15 +1,17 @@
 "use client";
 
 import PinnedSection from "@/components/animations/PinnedSection";
-import Link from "next/link";
-import Image from "next/image";
-import {
-  CommonScrollAnimated,
-  CommonCardBatchAnimated,
-} from "@/components/animations/CommonScrollAnimated";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { CommonScrollAnimated } from "@/components/animations/CommonScrollAnimated";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import TextScramble from "@/components/animations/TextScramble";
-export default function MoreOnTopic() {
+import InsightGridCard from "@/components/blogs/InsightGridCard";
+import { getRelatedInsights } from "@/data/insights";
+
+export default function MoreOnTopic({ slug }: { slug: string }) {
+  const t = useTranslations("blog");
+  const posts = getRelatedInsights(slug);
   return (
     <>
       <PinnedSection
@@ -30,7 +32,7 @@ export default function MoreOnTopic() {
                           className="reveal-type"
                           animation="revealType"
                         >
-                          More on topic
+                          {t("more.title")}
                         </CommonAnimatedText>
                       </div>
                     </div>
@@ -43,10 +45,10 @@ export default function MoreOnTopic() {
                         >
                           <Link
                             className="btn btn-line btn-line-default"
-                            href={`/blog-standard`}
+                            href={`/insights`}
                           >
                             <TextScramble className="btn-caption mxd-scramble">
-                              All Articles
+                              {t("more.allArticles")}
                             </TextScramble>
                           </Link>
                         </CommonScrollAnimated>
@@ -62,127 +64,9 @@ export default function MoreOnTopic() {
               <div className="mxd-blog-grid">
                 <div className="container-fluid p-0">
                   <div className="row g-0 mxd-blog-grid__gallery">
-                    <CommonCardBatchAnimated
-                      className="col-12 col-lg-4 mxd-blog-item animate-card-3"
-                      as="div"
-                      columns={3}
-                    >
-                      <div className="mxd-blog-item__date">
-                        <span className="meta-date">15 January, 2026</span>
-                      </div>
-                      <Link
-                        className="mxd-blog-item__media active-cursor-permanent"
-                        data-cursor-text="Read Post"
-                        href={`/blog-article`}
-                      >
-                        <Image
-                          className=""
-                          alt="Blog Preview Image"
-                          src="/img/blog/preview/grid-x3/pr-01.webp"
-                          width={1170}
-                          height={800}
-                        />
-                      </Link>
-                      <div className="mxd-blog-item__caption">
-                        <div className="mxd-blog-item__title">
-                          <Link className="blog-name-m" href={`/blog-article`}>
-                            Frontend innovations and user journeys
-                          </Link>
-                        </div>
-                        <div className="mxd-blog-item__tags">
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            UI/UX
-                          </TextScramble>
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Development
-                          </TextScramble>
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Insights
-                          </TextScramble>
-                        </div>
-                      </div>
-                    </CommonCardBatchAnimated>
-                    <CommonCardBatchAnimated
-                      className="col-12 col-lg-4 mxd-blog-item animate-card-3"
-                      as="div"
-                      columns={3}
-                    >
-                      <div className="mxd-blog-item__date">
-                        <span className="meta-date">28 January, 2026</span>
-                      </div>
-                      <Link
-                        className="mxd-blog-item__media active-cursor-permanent"
-                        data-cursor-text="Read Post"
-                        href={`/blog-article`}
-                      >
-                        <Image
-                          className=""
-                          alt="Blog Preview Image"
-                          src="/img/blog/preview/grid-x3/pr-02.webp"
-                          width={1200}
-                          height={1200}
-                        />
-                      </Link>
-                      <div className="mxd-blog-item__caption">
-                        <div className="mxd-blog-item__title">
-                          <Link className="blog-name-m" href={`/blog-article`}>
-                            Branding in creating digital experiences
-                          </Link>
-                        </div>
-                        <div className="mxd-blog-item__tags">
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Concept
-                          </TextScramble>
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Editorial
-                          </TextScramble>
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Event
-                          </TextScramble>
-                        </div>
-                      </div>
-                    </CommonCardBatchAnimated>
-                    <CommonCardBatchAnimated
-                      className="col-12 col-lg-4 mxd-blog-item animate-card-3"
-                      as="div"
-                      columns={3}
-                    >
-                      <div className="mxd-blog-item__date">
-                        <span className="meta-date">02 February, 2026</span>
-                      </div>
-                      <Link
-                        className="mxd-blog-item__media active-cursor-permanent"
-                        data-cursor-text="Read Post"
-                        href={`/blog-article`}
-                      >
-                        <Image
-                          className=""
-                          alt="Blog Preview Image"
-                          src="/img/blog/preview/grid-x3/pr-03.webp"
-                          width={1423}
-                          height={800}
-                        />
-                      </Link>
-                      <div className="mxd-blog-item__caption">
-                        <div className="mxd-blog-item__title">
-                          <Link className="blog-name-m" href={`/blog-article`}>
-                            Designing for the future of interactive digital
-                            spaces
-                          </Link>
-                        </div>
-                        <div className="mxd-blog-item__tags">
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Midjourney
-                          </TextScramble>
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            News
-                          </TextScramble>
-                          <TextScramble className="tag tag-s tag-medium mxd-scramble">
-                            Editorial
-                          </TextScramble>
-                        </div>
-                      </div>
-                    </CommonCardBatchAnimated>
+                    {posts.map((post) => (
+                      <InsightGridCard key={post.slug} post={post} />
+                    ))}
                   </div>
                 </div>
               </div>

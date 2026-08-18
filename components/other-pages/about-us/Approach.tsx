@@ -2,10 +2,12 @@ import BlurSection from "@/components/animations/BlurSection";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import MxdStatsLineItem from "@/components/animations/MxdStatsLineItem";
 import { CommonScrollAnimated } from "@/components/animations/CommonScrollAnimated";
+import { useTranslations } from "next-intl";
 export default function Approach() {
+  const t = useTranslations("about");
   return (
     <>
-      <BlurSection className="mxd-section padding-top-subtitle padding-bottom-tag-m-subtitle">
+      <BlurSection className="mxd-section caliber-approach-from-process padding-bottom-tag-m-subtitle">
         <div className="mxd-container grid-s-container">
           {/* Block - Split List v01 Start */}
           <div className="mxd-block">
@@ -20,7 +22,7 @@ export default function Approach() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Approach</span>
+                          <span>{t("approach.subtitle")}</span>
                         </CommonScrollAnimated>
                       </div>
                       <div className="mxd-block-split__manifest">
@@ -29,14 +31,8 @@ export default function Approach() {
                           className="manifest manifest-s mxd-split-lines"
                           animation="splitLines"
                         >
-                          From pixel-perfect designs to flawless code, every
-                          aspect of our projects is crafted with care to ensure
-                          the highest standards of quality.
-                          <span>
-                            We stay ahead of design trends, offering modern and
-                            visually impactful solutions that set your brand
-                            apart.
-                          </span>
+                          {t("approach.manifest.line1")}{" "}
+                          <span>{t("approach.manifest.line2")}</span>
                         </CommonAnimatedText>
                       </div>
                     </div>
@@ -49,7 +45,7 @@ export default function Approach() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Some stats</span>
+                          <span>{t("approach.statsSubtitle")}</span>
                         </CommonScrollAnimated>
                       </div>
                       {/* Statistics Lines Start */}
@@ -60,7 +56,7 @@ export default function Approach() {
                             <p id="stats-counter-1">50+</p>
                           </div>
                           <div className="mxd-stats-lines__caption">
-                            <p>Happy clients who trust our work</p>
+                            <p>{t("approach.stats.1")}</p>
                           </div>
                         </MxdStatsLineItem>
                         {/* statistics single item */}
@@ -69,7 +65,7 @@ export default function Approach() {
                             <p id="stats-counter-2">94%</p>
                           </div>
                           <div className="mxd-stats-lines__caption">
-                            <p>Clients come back for a new projects</p>
+                            <p>{t("approach.stats.2")}</p>
                           </div>
                         </MxdStatsLineItem>
                         {/* statistics single item */}
@@ -78,7 +74,7 @@ export default function Approach() {
                             <p id="stats-counter-3">7+</p>
                           </div>
                           <div className="mxd-stats-lines__caption">
-                            <p>Years of professional experience</p>
+                            <p>{t("approach.stats.3")}</p>
                           </div>
                         </MxdStatsLineItem>
                         {/* statistics single item */}
@@ -87,7 +83,7 @@ export default function Approach() {
                             <p id="stats-counter-4">80+</p>
                           </div>
                           <div className="mxd-stats-lines__caption">
-                            <p>Successfully completed projects</p>
+                            <p>{t("approach.stats.4")}</p>
                           </div>
                         </MxdStatsLineItem>
                       </div>

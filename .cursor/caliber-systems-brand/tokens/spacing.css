@@ -1,0 +1,87 @@
+/* ============================================================
+   CALIBER SYSTEMS — Spacing, grid, layout
+   8pt baseline. 12-column grid. Generous whitespace is
+   non-negotiable — the brand is confident in pause.
+   ============================================================ */
+
+:root {
+  /* 8pt baseline scale — use these, not arbitrary px values */
+  --s-1:    4px;
+  --s-2:    8px;
+  --s-3:   12px;
+  --s-4:   16px;
+  --s-5:   24px;
+  --s-6:   32px;
+  --s-7:   48px;
+  --s-8:   64px;
+  --s-9:   96px;
+  --s-10: 128px;
+  --s-11: 192px;
+  --s-12: 256px;
+
+  /* Grid */
+  --grid-cols:        12;
+  --grid-gutter:      24px;
+  --grid-gutter-mob:  16px;
+
+  /* Content max-widths */
+  --content-max:      1280px;  /* web */
+  --slide-max:        2400px;  /* presentation */
+  --doc-max:          780px;   /* one-column long-form like a proposal body */
+
+  /* Page margins (for print artifacts) */
+  --page-margin:      48px;
+  --page-margin-mob:  24px;
+}
+
+/* Grid container utility — apply on any block needing the brand
+   12-col grid. Children become grid items. */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  gap: var(--grid-gutter);
+}
+
+@media (max-width: 640px) {
+  .grid-12 { gap: var(--grid-gutter-mob); }
+}
+
+/* The "margin metadata" frame — used at the page edges on
+   multi-page artifacts. Applied as position: absolute on a
+   .page-frame ancestor that is position: relative.
+
+   Layout:
+     [chapter / page-id top-left]                [I / VII top-right]
+     ...
+     [CALIBER · NN bottom-left]                  [NN / NN bottom-right]
+*/
+.page-frame {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.page-frame > .meta-tl,
+.page-frame > .meta-tr,
+.page-frame > .meta-bl,
+.page-frame > .meta-br {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--mono-on-deep);
+  pointer-events: none;
+  user-select: none;
+}
+.page-frame.on-paper > .meta-tl,
+.page-frame.on-paper > .meta-tr,
+.page-frame.on-paper > .meta-bl,
+.page-frame.on-paper > .meta-br {
+  color: var(--mono-on-paper);
+}
+
+.page-frame > .meta-tl { top: var(--s-6); left:  var(--s-7); }
+.page-frame > .meta-tr { top: var(--s-6); right: var(--s-7); }
+.page-frame > .meta-bl { bottom: var(--s-6); left:  var(--s-7); }
+.page-frame > .meta-br { bottom: var(--s-6); right: var(--s-7); }

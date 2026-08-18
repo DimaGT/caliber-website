@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Services",
+    "description": "Software services from Caliber Systems: SaaS and web platforms, iOS and Android apps, hardware IoT, and AI. Full-system delivery, or any layer of the stack.",
+    "keywords": "software development services, SaaS, web platforms, iOS, Android, IoT, AI development"
+  },
+  "headline": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Services",
+    "anchorLink": "Services",
+    "scrollToExplore": "Scroll to explore",
+    "title": "A full system,",
+    "titleAccent": "or any part of it"
+  },
+  "stack": {
+    "cards": {
+      "web": {
+        "subtitle": "01 / Services",
+        "title": "Web systems",
+        "tagsA": {
+          "1": "SaaS",
+          "2": "Next.js",
+          "3": "NestJS",
+          "4": "Dashboards"
+        },
+        "tagsB": {
+          "1": "APIs",
+          "2": "Stripe",
+          "3": "Multi-tenancy"
+        },
+        "descr1": "We design and ship production web systems for startups and enterprise — SaaS platforms with auth, billing, and analytics, plus CRM, ERP, admin panels, and BI.",
+        "descr2": "Built in Next.js, React, TypeScript, and NestJS, with Stripe, Paddle, PostgreSQL, AWS, and custom APIs. A standalone product, or the web layer of a larger stack — with architecture that can grow."
+      },
+      "mobile": {
+        "subtitle": "02 / Services",
+        "title": "Mobile products",
+        "tagsA": {
+          "1": "iOS",
+          "2": "Android",
+          "3": "React Native",
+          "4": "Offline-first"
+        },
+        "tagsB": {
+          "1": "Push",
+          "2": "Payments",
+          "3": "Biometrics"
+        },
+        "descr1": "A mobile app can be the whole product, or it can sit on the same backend as your web and hardware. We ship native and cross-platform clients that share APIs, business logic, and UX.",
+        "descr2": "Offline-first flows, push notifications, deep linking, in-app payments, and secure storage, with optional AI features like chat, vision, and voice. Built for operators in the field and customers on the phone."
+      },
+      "hardware": {
+        "subtitle": "03 / Services",
+        "title": "Hardware & IoT",
+        "tagsA": {
+          "1": "IoT",
+          "2": "MQTT",
+          "3": "BLE",
+          "4": "Firmware"
+        },
+        "tagsB": {
+          "1": "Telemetry",
+          "2": "Edge",
+          "3": "Cloud"
+        },
+        "descr1": "Hardware is where software meets the physical world: sensors, controllers, and field devices wired to the cloud.",
+        "descr2": "We build telemetry, remote control, embedded logic, MQTT / BLE / Wi-Fi bridges, and operator dashboards. Edge plus cloud — local processing with central analytics. End-to-end from device to web and mobile, or just the firmware and cloud if that's the scope."
+      },
+      "ai": {
+        "subtitle": "04 / Services",
+        "title": "AI applications",
+        "tagsA": {
+          "1": "OpenAI",
+          "2": "Claude",
+          "3": "Agents",
+          "4": "Chat"
+        },
+        "tagsB": {
+          "1": "Automation",
+          "2": "Documents",
+          "3": "Workflows"
+        },
+        "descr1": "We embed AI into real product workflows — agents, chat, document processing, and automation on OpenAI and Claude.",
+        "descr2": "Browser and mobile assistants that read documents, recommend actions, and sit inside SaaS, dashboards, and field apps — where people already work."
+      },
+      "partnership": {
+        "subtitle": "05 / Services",
+        "title": "Product partnership",
+        "tagsA": {
+          "1": "Architecture",
+          "2": "Scaling",
+          "3": "DevOps",
+          "4": "Delivery"
+        },
+        "tagsB": {
+          "1": "Support",
+          "2": "Performance",
+          "3": "Roadmap"
+        },
+        "descr1": "We stay after launch when that's useful. Architecture, performance, scaling, and continuous delivery — a long-term engineering partner, or a clearly scoped piece of work.",
+        "descr2": "Quality over volume, a modern stack, and products that keep shipping across web, mobile, and hardware. One team when you need the full picture, a focused build when you don't."
+      }
+    }
+  }
+}

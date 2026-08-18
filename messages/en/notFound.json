@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Page not found",
+    "description": "This page does not exist. Head back to Caliber Systems to see our work, services, and insights.",
+    "keywords": "404, page not found, Caliber Systems"
+  },
+  "marquee": "Nothing here/",
+  "caption": "This page doesn't exist.",
+  "captionSpan": "Sorry.",
+  "goHome": "Go Home",
+  "imageAlt": "404 illustration",
+  "dataline": {
+    "copyright": "Copyright",
+    "brand": "Caliber Systems",
+    "rights": ". All rights reserved",
+    "craftedWith": "Built by",
+    "by": "by"
+  }
+}

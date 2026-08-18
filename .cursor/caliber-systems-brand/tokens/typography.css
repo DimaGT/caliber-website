@@ -1,0 +1,100 @@
+/* ============================================================
+   CALIBER SYSTEMS — Typography tokens
+   IBM Plex Sans (400/500) + IBM Plex Mono (400). Nothing else.
+   φ-tuned 6-step scale. Pick a step — never between.
+   ============================================================ */
+
+/* Font loading. Templates should @import this OR include the
+   Google Fonts <link> tag in <head>. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap');
+
+:root {
+  /* Font stacks */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Default surface: web desktop (1440-2560).
+     Override these variables in @media or in a containing
+     class for other surfaces — see overrides below. */
+  --fs-display: 144px;  /* cover hero            · weight 500 */
+  --fs-h1:      89px;   /* chapter title         · weight 500 */
+  --fs-h2:      55px;   /* hero subheading       · weight 500 */
+  --fs-h3:      34px;   /* section heading       · weight 400 */
+  --fs-body:    18px;   /* body                  · weight 400 / lh 1.55 */
+  --fs-caption: 11px;   /* mono caption          · weight 400 */
+
+  /* Weights */
+  --fw-display: 500;
+  --fw-body:    400;
+
+  /* Line heights */
+  --lh-display: 1.02;
+  --lh-h1:      1.05;
+  --lh-h2:      1.10;
+  --lh-h3:      1.25;
+  --lh-body:    1.55;
+  --lh-caption: 1.50;
+
+  /* Letter-spacing — mono captions read better tracked out */
+  --tracking-mono:    0.06em;
+  --tracking-display: -0.02em;
+  --tracking-h1:      -0.015em;
+}
+
+/* ---------- Surface overrides ---------- */
+
+/* Mobile (375-430) — apply via media query OR by adding
+   .surface-mobile on the root container. */
+@media (max-width: 640px) {
+  :root {
+    --fs-display: 56px;
+    --fs-h1:      40px;
+    --fs-h2:      28px;
+    --fs-h3:      22px;
+    --fs-body:    16px;
+    --fs-caption: 11px;
+  }
+}
+
+/* Presentation (slide-style, 2560×1440 export).
+   Apply by wrapping the slide in <div class="surface-presentation">. */
+.surface-presentation {
+  --fs-display: 200px;
+  --fs-h1:      120px;
+  --fs-h2:      72px;
+  --fs-h3:      44px;
+  --fs-body:    24px;
+  --fs-caption: 14px;
+}
+
+/* Social posts (1080×1080 / 1080×1350 / 1080×1920).
+   Apply by wrapping in <div class="surface-social">. */
+.surface-social {
+  --fs-display: 96px;
+  --fs-h1:      64px;
+  --fs-h2:      44px;
+  --fs-h3:      28px;
+  --fs-body:    18px;
+  --fs-caption: 12px;
+}
+
+/* Print / PDF (A4) — apply by wrapping in <div class="surface-print">. */
+.surface-print {
+  --fs-display: 64px;
+  --fs-h1:      40px;
+  --fs-h2:      28px;
+  --fs-h3:      18px;
+  --fs-body:    11px;
+  --fs-caption: 8.5px;
+}
+
+/* ---------- Utility classes ---------- */
+/* Use these instead of styling raw elements — they preserve
+   the φ-scale and tracking rules. */
+
+.t-display { font-family: var(--font-sans); font-size: var(--fs-display); font-weight: var(--fw-display); line-height: var(--lh-display); letter-spacing: var(--tracking-display); }
+.t-h1      { font-family: var(--font-sans); font-size: var(--fs-h1);      font-weight: var(--fw-display); line-height: var(--lh-h1);      letter-spacing: var(--tracking-h1); }
+.t-h2      { font-family: var(--font-sans); font-size: var(--fs-h2);      font-weight: var(--fw-display); line-height: var(--lh-h2); }
+.t-h3      { font-family: var(--font-sans); font-size: var(--fs-h3);      font-weight: var(--fw-body);    line-height: var(--lh-h3); }
+.t-body    { font-family: var(--font-sans); font-size: var(--fs-body);    font-weight: var(--fw-body);    line-height: var(--lh-body); }
+.t-mono    { font-family: var(--font-mono); font-size: var(--fs-caption); font-weight: var(--fw-body);    line-height: var(--lh-caption); letter-spacing: var(--tracking-mono); text-transform: uppercase; }

@@ -2,7 +2,9 @@ import UkiyoParallax from "@/components/animations/UkiyoParallax";
 import BlurSection from "@/components/animations/BlurSection";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 export default function NextProjectLink() {
+  const t = useTranslations("project");
   return (
     <>
       <BlurSection className="mxd-section padding-top-title">
@@ -12,7 +14,7 @@ export default function NextProjectLink() {
             <div className="mxd-next-prj">
               <a
                 className="mxd-next-prj__data active-cursor-accent"
-                data-cursor-text="Solei"
+                data-cursor-text={t("nextProject.cursor")}
                 href="#0"
               >
                 <div className="mxd-next-prj__info">
@@ -22,7 +24,7 @@ export default function NextProjectLink() {
                       className="mxd-split-lines"
                       animation="splitLines"
                     >
-                      Next project
+                      {t("nextProject.caption")}
                     </CommonAnimatedText>
                   </div>
                   <div className="mxd-next-prj__name">
@@ -31,7 +33,8 @@ export default function NextProjectLink() {
                       className="mxd-split-lines"
                       animation="splitLines"
                     >
-                      Solei - interactive concept <span>powered by AI</span>
+                      {t("nextProject.name")}{" "}
+                      <span>{t("nextProject.nameAccent")}</span>
                     </CommonAnimatedText>
                   </div>
                 </div>
@@ -59,7 +62,7 @@ export default function NextProjectLink() {
               </a>
               <a
                 className="mxd-next-prj__media active-cursor-permanent"
-                data-cursor-text="Solei"
+                data-cursor-text={t("nextProject.cursor")}
                 href="#0"
               >
                 <div className="mxd-next-prj__image">
@@ -70,7 +73,7 @@ export default function NextProjectLink() {
                     externalRAF={false}
                   >
                     <Image
-                      alt="Azurio Template Sample Image"
+                      alt={t("nextProject.imageAlt")}
                       src="/img/works/project-details/next01.webp"
                       width={1920}
                       height={1200}

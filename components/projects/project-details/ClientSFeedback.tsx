@@ -3,7 +3,9 @@ import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import Image from "next/image";
 import { CommonScrollAnimated } from "@/components/animations/CommonScrollAnimated";
 import TextScramble from "@/components/animations/TextScramble";
+import { useTranslations } from "next-intl";
 export default function ClientSFeedback() {
+  const t = useTranslations("project");
   return (
     <>
       <BlurSection className="mxd-section padding-top-subtitle">
@@ -21,7 +23,7 @@ export default function ClientSFeedback() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Client&apos;s Feedback</span>
+                          <span>/ {t("feedback.label")}</span>
                         </CommonScrollAnimated>
                       </div>
                       <div className="mxd-testimonials-project__manifest fullwidth">
@@ -30,16 +32,8 @@ export default function ClientSFeedback() {
                           className="manifest manifest-s mxd-split-lines"
                           animation="splitLines"
                         >
-                          Working with Rayo team was an absolute pleasure! They
-                          took the time to understand our business needs and
-                          translated them into a beautifully designed,
-                          user-friendly website.
-                          <span>
-                            The team&apos;s attention to detail, creativity, and
-                            technical expertise exceeded our expectations.
-                            We&apos;ve received so much positive feedback from
-                            our customers already.
-                          </span>
+                          {t("feedback.quote")}{" "}
+                          <span>{t("feedback.quoteAccent")}</span>
                         </CommonAnimatedText>
                         <CommonScrollAnimated
                           className="mxd-testimonials-project__author anim-uni-in-up"
@@ -48,7 +42,7 @@ export default function ClientSFeedback() {
                         >
                           <div className="mxd-testimonials-project__photo round">
                             <Image
-                              alt="Azurio Template Example Image"
+                              alt={t("feedback.photoAlt")}
                               src="/img/avatars/300x300_ava-01.webp"
                               width={300}
                               height={300}
@@ -56,13 +50,13 @@ export default function ClientSFeedback() {
                           </div>
                           <div className="mxd-testimonials-project__data">
                             <p className="mxd-testimonials-project__name">
-                              John Lemon
+                              {t("feedback.author")}
                             </p>
                             <p className="mxd-testimonials-project__position">
-                              SEO in
+                              {t("feedback.position")}{" "}
                               <a href="#">
                                 <TextScramble className="mxd-scramble">
-                                  IB Themes
+                                  {t("feedback.company")}
                                 </TextScramble>
                               </a>
                             </p>

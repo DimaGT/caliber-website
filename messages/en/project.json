@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "Project",
+    "description": "A closer look at a Caliber Systems product engagement — scope, approach, stack, and delivery.",
+    "keywords": "Caliber Systems project, case study, software delivery"
+  },
+  "headline": {
+    "breadcrumbs": {
+      "works": "Works"
+    },
+    "name": "Azurio",
+    "subtitle": "Digital agency & personal portfolio",
+    "subtitleAccent": "React Nextjs Template",
+    "tags": {
+      "1": "Website",
+      "2": "UI/UX Design",
+      "3": "Development",
+      "4": "Promotions",
+      "5": "Branding",
+      "6": "art Direction",
+      "7": "Marketing"
+    },
+    "scrollButton": "Scroll to explore"
+  },
+  "overview": {
+    "label": "Overview",
+    "manifest": "Stand out and express your uniqueness with Azurio - a vibrant and minimal React Nextjs Template for creatives, studios and freelancers.",
+    "manifestAccent": "Impress your website visitors with a clean, stylish layout and stunning visuals.",
+    "button": "See it live",
+    "detailsLabel": "Project Details",
+    "info": {
+      "name": {
+        "label": "Name:",
+        "value": "Azurio - digital agency & personal portfolio React Nextjs Template"
+      },
+      "client": {
+        "label": "Client:",
+        "value": "IB Themes"
+      },
+      "industries": {
+        "label": "Industries:",
+        "value": "React Nextjs Template"
+      },
+      "date": {
+        "label": "Date:",
+        "value": "October 2025 - January 2026"
+      },
+      "page": {
+        "label": "Project page:"
+      }
+    }
+  },
+  "challenge": {
+    "label": "Challenge",
+    "manifest": "The challenge was to create a template that feels bold and contemporary without overwhelming content or performance.",
+    "manifestAccent": "It needed to serve a wide range of creatives while remaining flexible and easy to customize for different project types and personal styles.",
+    "servicesLabel": "Provided Services",
+    "services": {
+      "1": {
+        "name": "Art direction",
+        "description": "Visual decisions were guided by a strong creative framework built around clarity and balance. Layout, typography, and motion work together to create a consistent and engaging experience."
+      },
+      "2": {
+        "name": "Branding",
+        "description": "The project relies on a minimal yet expressive identity that highlights Azurio's character. Carefully selected colors, type, and graphic accents reinforce recognition and visual cohesion."
+      },
+      "3": {
+        "name": "Web development",
+        "description": "Implementation focused on modern front-end standards and performance. Clear structure, smooth interactions and clean code provide flexibility and long-term maintainability."
+      }
+    }
+  },
+  "solution": {
+    "label": "Solution",
+    "manifest": "Azurio was built using modern web technologies with a focus on flexibility.",
+    "manifestAccent": "Clean React Nextjs structure, scalable CSS architecture and GSAP-powered animations create smooth interactions without sacrificing speed.",
+    "stackLabel": "Tech stack",
+    "stack": {
+      "1": {
+        "name": "HTML5 & CSS3",
+        "description": "At the core of the project lies a semantic html structure paired with modern css techniques. Flexible layouts, responsive behavior and clean styles ensure consistency across devices."
+      },
+      "2": {
+        "name": "Node.js & NPM",
+        "description": "A simple build environment was used to manage dependencies and streamline development. Npm packages support tooling, workflow automation and easier project maintenance."
+      },
+      "3": {
+        "name": "GSAP",
+        "description": "Animations are powered by gsap to create smooth, precise motion throughout the interface. Scroll-based effects and micro-interactions enhance usability."
+      }
+    }
+  },
+  "images": {
+    "alt": "Azurio Template Sample Image"
+  },
+  "feedback": {
+    "label": "Client's Feedback",
+    "quote": "Working with Rayo team was an absolute pleasure! They took the time to understand our business needs and translated them into a beautifully designed, user-friendly website.",
+    "quoteAccent": "The team's attention to detail, creativity, and technical expertise exceeded our expectations. We've received so much positive feedback from our customers already.",
+    "photoAlt": "Client's photo",
+    "author": "John Lemon",
+    "position": "SEO in",
+    "company": "IB Themes"
+  },
+  "nextProject": {
+    "cursor": "Solei",
+    "caption": "Next project",
+    "name": "Solei - interactive concept",
+    "nameAccent": "powered by AI",
+    "imageAlt": "Next project preview image"
+  },
+  "cta": {
+    "button": "Write a line",
+    "cursor": "Contact Us",
+    "title": "Let's talk about your project",
+    "marquee": {
+      "1": "Photography",
+      "2": "3D Models",
+      "3": "Development",
+      "4": "Illustrations",
+      "5": "Fashion",
+      "6": "Digital Art",
+      "7": "Packaging",
+      "8": "Motion",
+      "9": "Illustrations",
+      "10": "Video Production"
+    }
+  }
+}

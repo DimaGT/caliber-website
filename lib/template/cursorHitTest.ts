@@ -49,12 +49,14 @@ export function resolveCursorHitFromTarget(
 
     if (!text) {
       const content = el.dataset.cursorText ?? "";
-      if (el.classList.contains("active-cursor-permanent")) {
-        text = { variant: "permanent", content };
-      } else if (el.classList.contains("active-cursor-accent")) {
-        text = { variant: "accent", content };
-      } else if (el.classList.contains("active-cursor")) {
-        text = { variant: "default", content };
+      if (content) {
+        if (el.classList.contains("active-cursor-permanent")) {
+          text = { variant: "permanent", content };
+        } else if (el.classList.contains("active-cursor-accent")) {
+          text = { variant: "accent", content };
+        } else if (el.classList.contains("active-cursor")) {
+          text = { variant: "default", content };
+        }
       }
     }
 

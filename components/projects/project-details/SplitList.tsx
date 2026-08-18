@@ -2,7 +2,9 @@ import BlurSection from "@/components/animations/BlurSection";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import { CommonScrollAnimated } from "@/components/animations/CommonScrollAnimated";
 import TextScramble from "@/components/animations/TextScramble";
+import { useTranslations } from "next-intl";
 export default function SplitList() {
+  const t = useTranslations("project");
   return (
     <>
       <BlurSection id="overview" className="mxd-section padding-top-subtitle padding-bottom-default">
@@ -20,7 +22,7 @@ export default function SplitList() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Overview</span>
+                          <span>/ {t("overview.label")}</span>
                         </CommonScrollAnimated>
                       </div>
                       <div className="mxd-block-split__manifest">
@@ -29,13 +31,8 @@ export default function SplitList() {
                           className="manifest manifest-s mxd-split-lines"
                           animation="splitLines"
                         >
-                          Stand out and express your uniqueness with Azurio - a
-                          vibrant and minimal React Nextjs Template for
-                          creatives, studios and freelancers.
-                          <span>
-                            Impress your website visitors with a clean, stylish
-                            layout and stunning visuals.
-                          </span>
+                          {t("overview.manifest")}{" "}
+                          <span>{t("overview.manifestAccent")}</span>
                         </CommonAnimatedText>
                         <CommonScrollAnimated
                           className="btn btn-default-icon btn-default-accent slide-right anim-uni-in-up"
@@ -44,9 +41,8 @@ export default function SplitList() {
                           animation="inUp"
                         >
                           <TextScramble className="btn-caption mxd-scramble">
-                            See it live
+                            {t("overview.button")}
                           </TextScramble>
-                          {/* <i class="btn-icon ph-bold ph-arrow-right"></i> */}
                           <i className="btn-icon">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -69,7 +65,7 @@ export default function SplitList() {
                           as="p"
                           animation="inUp"
                         >
-                          <span>/ Project Details</span>
+                          <span>/ {t("overview.detailsLabel")}</span>
                         </CommonScrollAnimated>
                       </div>
                       {/* split info list */}
@@ -83,11 +79,8 @@ export default function SplitList() {
                               as="p"
                               animation="inUp"
                             >
-                              Name:
-                              <span>
-                                Azurio - digital agency &amp; personal portfolio
-                                React Nextjs Template
-                              </span>
+                              {t("overview.info.name.label")}{" "}
+                              <span>{t("overview.info.name.value")}</span>
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-info__divider divider-bottom" />
@@ -101,8 +94,8 @@ export default function SplitList() {
                               as="p"
                               animation="inUp"
                             >
-                              Client:
-                              <span>IB Themes</span>
+                              {t("overview.info.client.label")}{" "}
+                              <span>{t("overview.info.client.value")}</span>
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-info__divider divider-bottom" />
@@ -116,8 +109,8 @@ export default function SplitList() {
                               as="p"
                               animation="inUp"
                             >
-                              Industries:
-                              <span>React Nextjs Template</span>
+                              {t("overview.info.industries.label")}{" "}
+                              <span>{t("overview.info.industries.value")}</span>
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-info__divider divider-bottom" />
@@ -131,8 +124,8 @@ export default function SplitList() {
                               as="p"
                               animation="inUp"
                             >
-                              Date:
-                              <span>October 2025 - January 2026</span>
+                              {t("overview.info.date.label")}{" "}
+                              <span>{t("overview.info.date.value")}</span>
                             </CommonScrollAnimated>
                           </div>
                           <div className="split-info__divider divider-bottom" />
@@ -146,7 +139,7 @@ export default function SplitList() {
                               as="p"
                               animation="inUp"
                             >
-                              Project page:
+                              {t("overview.info.page.label")}{" "}
                               <span>
                                 <a href="#0">ibthemes.dev</a>
                               </span>

@@ -1,7 +1,9 @@
 import UkiyoParallax from "@/components/animations/UkiyoParallax";
 import BlurSection from "@/components/animations/BlurSection";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 export default function ImagesGrid() {
+  const t = useTranslations("project");
   return (
     <>
       <BlurSection className="mxd-section">
@@ -20,7 +22,7 @@ export default function ImagesGrid() {
                         externalRAF={false}
                       >
                         <Image
-                          alt="Azurio Template Sample Image"
+                          alt={t("images.alt")}
                           src="/img/works/project-details/details01.webp"
                           width={1920}
                           height={1200}
@@ -34,7 +36,7 @@ export default function ImagesGrid() {
                     <div className="mxd-images-grid__inner">
                       <Image
                         className="transparent"
-                        alt="Azurio Template Sample Image"
+                        alt={t("images.alt")}
                         src="/img/works/project-details/details02.webp"
                         width={800}
                         height={710}
@@ -50,7 +52,7 @@ export default function ImagesGrid() {
                         externalRAF={false}
                       >
                         <Image
-                          alt="Azurio Template Sample Image"
+                          alt={t("images.alt")}
                           src="/img/works/project-details/details03.webp"
                           width={1280}
                           height={960}

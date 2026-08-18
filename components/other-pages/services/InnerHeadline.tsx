@@ -2,7 +2,8 @@
 
 import AutoplayLoopVideo from "@/components/media/AutoplayLoopVideo";
 import PinnedSection from "@/components/animations/PinnedSection";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import CommonLoadAnimation, {
   CommonLoadFade,
 } from "@/components/animations/CommonLoadAnimation";
@@ -11,6 +12,7 @@ import TextScramble from "@/components/animations/TextScramble";
 import SmoothAnchorLink from "@/components/common/SmoothAnchorLink";
 
 export default function InnerHeadline() {
+  const t = useTranslations("services");
   return (
     <CommonLoadAnimation>
       <>
@@ -44,7 +46,6 @@ export default function InnerHeadline() {
                         ]}
                       />
                     </div>
-                    {/* <Image   alt="Azurio Template Sample Image"    src="/img/backgrounds/1920x1280_bg01.webp" width="1920" height="1280" /> */}
                     <div className="inner-headline__cover" />
                   </div>
                   <div className="mxd-container grid-l-container">
@@ -58,11 +59,13 @@ export default function InnerHeadline() {
                                 <span>
                                   <Link href={`/`}>
                                     <TextScramble className="mxd-scramble">
-                                      Home
+                                      {t("headline.breadcrumbHome")}
                                     </TextScramble>
                                   </Link>
                                 </span>
-                                <span className="current-item">Services </span>
+                                <span className="current-item">
+                                  {t("headline.breadcrumbCurrent")}{" "}
+                                </span>
                               </div>
                             </div>
                           </CommonLoadFade>
@@ -88,7 +91,7 @@ export default function InnerHeadline() {
                                           targetId="services"
                                         >
                                           <TextScramble className="btn-caption mxd-scramble">
-                                            Services
+                                            {t("headline.anchorLink")}
                                           </TextScramble>
                                         </SmoothAnchorLink>
                                       </div>
@@ -99,8 +102,8 @@ export default function InnerHeadline() {
                                         className="medium permanent loading-split"
                                         animation="splitLinesLoad"
                                       >
-                                        New standards in{" "}
-                                        <span>digital excellence</span>
+                                        {t("headline.title")}{" "}
+                                        <span>{t("headline.titleAccent")}</span>
                                       </CommonAnimatedText>
                                     </div>
                                   </div>
@@ -112,7 +115,7 @@ export default function InnerHeadline() {
                                           targetId="services"
                                         >
                                           <TextScramble className="btn-caption mxd-scramble">
-                                            Scroll to explore
+                                            {t("headline.scrollToExplore")}
                                           </TextScramble>
                                           <i>
                                             <svg
