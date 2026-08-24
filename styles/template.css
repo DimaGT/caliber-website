@@ -484,6 +484,7 @@ html {
   position: relative;
   overflow: hidden;
   background-color: transparent;
+  touch-action: pan-y;
 }
 
 .mxd-gravity-section.caliber-gravity .mxd-promo__wrap {
@@ -500,6 +501,18 @@ html {
 
 .mxd-gravity-section.caliber-gravity .mxd-promo__objects .object {
   pointer-events: auto;
+}
+
+@media only screen and (max-width: 1024px) {
+  .mxd-gravity-section.caliber-gravity .mxd-promo__objects .object {
+    pointer-events: none;
+  }
+
+  .mxd-gravity-section.caliber-gravity
+    .mxd-promo__objects
+    .object.gravity-touch-active {
+    pointer-events: auto;
+  }
 }
 
 .mxd-gravity-section.caliber-gravity .mxd-promo__content {

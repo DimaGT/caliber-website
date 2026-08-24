@@ -65,11 +65,7 @@ export default function TemplateRuntimeProvider({
     let tickerFn: ((time: number) => void) | null = null;
 
     if (useNormalizedScroll) {
-      ScrollTrigger.normalizeScroll({
-        allowNestedScroll: true,
-        // Let native touch work inside Matter.js gravity blocks (drag vs scroll).
-        ignore: ".mxd-gravity-section, .caliber-gravity",
-      });
+      ScrollTrigger.normalizeScroll({ allowNestedScroll: true });
     } else {
       instance = new Lenis();
       lenisRef.current = instance;

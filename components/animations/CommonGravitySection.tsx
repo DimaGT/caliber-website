@@ -43,10 +43,8 @@ function clamp(val: number, min: number, max: number) {
   return Math.max(min, Math.min(max, val));
 }
 
-const TOUCH_DECIDE_PX = 8;
+const TOUCH_DECIDE_PX = 5;
 const TOUCH_HOLD_MS = 160;
-
-type TouchIntent = "undecided" | "scroll" | "drag";
 
 type MatterMouse = Matter.Mouse & {
   mousedown: (event: Event) => void;
@@ -62,101 +60,144 @@ function disableMatterTouchListeners(mouse: MatterMouse) {
   el.removeEventListener("touchcancel", mouse.mouseup);
 }
 
-function setupTouchScrollGate(
-  root: HTMLElement,
+function findObjectAtPoint(
+  x: number,
+  y: number,
+  objects: HTMLElement[],
+): HTMLElement | null {
+  for (let i = objects.length - 1; i >= 0; i -= 1) {
+    const obj = objects[i];
+    const rect = obj.getBoundingClientRect();
+    if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+      return obj;
+    }
+  }
+  return null;
+}
+
+function setupMobileGravityInteraction(
+  sectionEl: HTMLElement,
+  objectElements: HTMLElement[],
   mouse: MatterMouse,
   mouseConstraint: Matter.MouseConstraint,
 ) {
-  let touchIntent: TouchIntent = "undecided";
-  let touchStart = { x: 0, y: 0, time: 0 };
+  let holdTimer: number | null = null;
+  let activeObject: HTMLElement | null = null;
   let matterActive = false;
+  let touchStart = { x: 0, y: 0, time: 0 };
+  let pendingObject: HTMLElement | null = null;
+  let lastTouchEvent: TouchEvent | null = null;
 
-  const resetTouch = () => {
-    touchIntent = "undecided";
-    matterActive = false;
-    root.style.touchAction = "pan-y";
+  const clearHold = () => {
+    if (holdTimer) {
+      window.clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+    pendingObject = null;
   };
 
-  const releaseDrag = () => {
+  const deactivateObject = () => {
+    if (activeObject) {
+      activeObject.classList.remove("gravity-touch-active");
+      activeObject = null;
+    }
+    matterActive = false;
     mouseConstraint.constraint.bodyB = null;
   };
 
-  const beginMatterTouch = (event: TouchEvent) => {
-    if (matterActive) return;
+  const beginMatterTouch = (event: TouchEvent, obj: HTMLElement) => {
+    activeObject = obj;
+    obj.classList.add("gravity-touch-active");
     matterActive = true;
-    root.style.touchAction = "none";
     mouse.mousedown(event);
     mouse.mousemove(event);
   };
 
-  const onTouchStart = (event: TouchEvent) => {
-    if (event.touches.length !== 1) return;
-    const target = event.target as HTMLElement | null;
-    if (!target?.closest(".object")) return;
+  const isUiTarget = (target: EventTarget | null) =>
+    (target as HTMLElement | null)?.closest(
+      "a, button, input, textarea, label",
+    );
 
-    touchIntent = "undecided";
-    matterActive = false;
-    touchStart = {
-      x: event.touches[0].clientX,
-      y: event.touches[0].clientY,
-      time: Date.now(),
-    };
+  const onTouchStart = (event: TouchEvent) => {
+    if (event.touches.length !== 1 || isUiTarget(event.target)) return;
+
+    const x = event.touches[0].clientX;
+    const y = event.touches[0].clientY;
+    const obj = findObjectAtPoint(x, y, objectElements);
+
+    deactivateObject();
+    clearHold();
+    touchStart = { x, y, time: Date.now() };
+    pendingObject = obj;
+    lastTouchEvent = event;
+
+    if (!obj) return;
+
+    holdTimer = window.setTimeout(() => {
+      holdTimer = null;
+      if (!lastTouchEvent || !pendingObject) return;
+      beginMatterTouch(lastTouchEvent, pendingObject);
+    }, TOUCH_HOLD_MS);
   };
 
   const onTouchMove = (event: TouchEvent) => {
     if (event.touches.length !== 1) return;
-    if (touchIntent === "scroll") return;
+    lastTouchEvent = event;
 
-    const dx = event.touches[0].clientX - touchStart.x;
-    const dy = event.touches[0].clientY - touchStart.y;
+    const x = event.touches[0].clientX;
+    const y = event.touches[0].clientY;
+    const dx = x - touchStart.x;
+    const dy = y - touchStart.y;
     const absDx = Math.abs(dx);
     const absDy = Math.abs(dy);
-    const elapsed = Date.now() - touchStart.time;
 
-    if (matterActive || touchIntent === "drag") {
-      touchIntent = "drag";
+    const isVerticalScroll = absDy > absDx * 0.55 && absDy >= TOUCH_DECIDE_PX;
+
+    if (!matterActive && holdTimer && isVerticalScroll) {
+      clearHold();
+      return;
+    }
+
+    if (matterActive) {
       mouse.mousemove(event);
       return;
     }
 
-    if (absDx < TOUCH_DECIDE_PX && absDy < TOUCH_DECIDE_PX) {
-      if (elapsed >= TOUCH_HOLD_MS) {
-        touchIntent = "drag";
-        beginMatterTouch(event);
-      }
+    if (absDx < TOUCH_DECIDE_PX && absDy < TOUCH_DECIDE_PX) return;
+
+    if (isVerticalScroll) {
+      clearHold();
+      deactivateObject();
       return;
     }
 
-    // Prefer page scroll for vertical swipes — Matter never sees these touches.
-    if (absDy > absDx * 0.65 && absDy >= TOUCH_DECIDE_PX) {
-      touchIntent = "scroll";
-      releaseDrag();
-      return;
+    if (pendingObject && absDx >= TOUCH_DECIDE_PX && absDx > absDy) {
+      clearHold();
+      beginMatterTouch(event, pendingObject);
     }
-
-    touchIntent = "drag";
-    beginMatterTouch(event);
   };
 
   const onTouchEnd = (event: TouchEvent) => {
+    clearHold();
     if (matterActive) {
       mouse.mouseup(event);
     }
-    resetTouch();
+    deactivateObject();
+    lastTouchEvent = null;
   };
 
-  root.style.touchAction = "pan-y";
-  root.addEventListener("touchstart", onTouchStart, { passive: true });
-  root.addEventListener("touchmove", onTouchMove, { passive: false });
-  root.addEventListener("touchend", onTouchEnd, { passive: true });
-  root.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  sectionEl.addEventListener("touchstart", onTouchStart, { passive: true });
+  sectionEl.addEventListener("touchmove", onTouchMove, { passive: false });
+  sectionEl.addEventListener("touchend", onTouchEnd, { passive: true });
+  sectionEl.addEventListener("touchcancel", onTouchEnd, { passive: true });
 
   return () => {
-    root.removeEventListener("touchstart", onTouchStart);
-    root.removeEventListener("touchmove", onTouchMove);
-    root.removeEventListener("touchend", onTouchEnd);
-    root.removeEventListener("touchcancel", onTouchEnd);
-    resetTouch();
+    sectionEl.removeEventListener("touchstart", onTouchStart);
+    sectionEl.removeEventListener("touchmove", onTouchMove);
+    sectionEl.removeEventListener("touchend", onTouchEnd);
+    sectionEl.removeEventListener("touchcancel", onTouchEnd);
+    clearHold();
+    deactivateObject();
   };
 }
 
@@ -393,10 +434,20 @@ export default function CommonGravitySection({
         }
       };
       mouseRoot.addEventListener("mousedown", stopMatterOnUi);
-      mouseRoot.addEventListener("touchstart", stopMatterOnUi, { passive: true });
+      if (!mobile) {
+        mouseRoot.addEventListener("touchstart", stopMatterOnUi, { passive: true });
+      }
 
+      const gravitySection =
+        (section.querySelector(".mxd-gravity-section") as HTMLElement | null) ??
+        section;
       const removeTouchGate = mobile
-        ? setupTouchScrollGate(mouseRoot, mouse, mouseConstraint)
+        ? setupMobileGravityInteraction(
+            gravitySection,
+            worldBodies.map(({ element }) => element),
+            mouse,
+            mouseConstraint,
+          )
         : null;
 
       let dragging: Matter.Body | null = null;
@@ -508,7 +559,9 @@ export default function CommonGravitySection({
         if (removeTouchGate) removeTouchGate();
         mouseRoot.style.touchAction = "";
         mouseRoot.removeEventListener("mousedown", stopMatterOnUi);
-        mouseRoot.removeEventListener("touchstart", stopMatterOnUi);
+        if (!mobile) {
+          mouseRoot.removeEventListener("touchstart", stopMatterOnUi);
+        }
         mouseRoot.removeEventListener("mouseleave", releaseMouse);
         mouseRoot.removeEventListener("mouseup", releaseMouse);
         if (updateRaf) window.cancelAnimationFrame(updateRaf);
