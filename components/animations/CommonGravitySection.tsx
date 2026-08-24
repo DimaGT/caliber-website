@@ -87,6 +87,33 @@ function setupMobileGravityInteraction(
   let touchStart = { x: 0, y: 0, time: 0 };
   let pendingObject: HTMLElement | null = null;
   let lastTouchEvent: TouchEvent | null = null;
+  let documentTouchMoveHandler: ((event: TouchEvent) => void) | null = null;
+
+  const lockScroll = () => {
+    sectionEl.style.touchAction = "none";
+
+    documentTouchMoveHandler = (event: TouchEvent) => {
+      if (!matterActive || event.touches.length !== 1) return;
+      event.preventDefault();
+      event.stopPropagation();
+      lastTouchEvent = event;
+      mouse.mousemove(event);
+    };
+
+    document.addEventListener("touchmove", documentTouchMoveHandler, {
+      passive: false,
+      capture: true,
+    });
+  };
+
+  const unlockScroll = () => {
+    sectionEl.style.touchAction = "pan-y";
+    if (!documentTouchMoveHandler) return;
+    document.removeEventListener("touchmove", documentTouchMoveHandler, {
+      capture: true,
+    });
+    documentTouchMoveHandler = null;
+  };
 
   const clearHold = () => {
     if (holdTimer) {
@@ -103,12 +130,15 @@ function setupMobileGravityInteraction(
     }
     matterActive = false;
     mouseConstraint.constraint.bodyB = null;
+    unlockScroll();
   };
 
   const beginMatterTouch = (event: TouchEvent, obj: HTMLElement) => {
     activeObject = obj;
     obj.classList.add("gravity-touch-active");
     matterActive = true;
+    lockScroll();
+    event.preventDefault();
     mouse.mousedown(event);
     mouse.mousemove(event);
   };
@@ -158,10 +188,7 @@ function setupMobileGravityInteraction(
       return;
     }
 
-    if (matterActive) {
-      mouse.mousemove(event);
-      return;
-    }
+    if (matterActive) return;
 
     if (absDx < TOUCH_DECIDE_PX && absDy < TOUCH_DECIDE_PX) return;
 
@@ -198,6 +225,7 @@ function setupMobileGravityInteraction(
     sectionEl.removeEventListener("touchcancel", onTouchEnd);
     clearHold();
     deactivateObject();
+    unlockScroll();
   };
 }
 
