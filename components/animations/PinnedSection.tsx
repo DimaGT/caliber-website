@@ -1,6 +1,7 @@
 "use client";
 
 import { useBlurContainerRef } from "@/components/animations/BlurScrollRoot";
+import { createBlurScrollTrigger } from "@/lib/blurScrollTrigger";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -46,30 +47,9 @@ function PinnedSectionRoot({
     const blurContainer = blurContainerRef.current;
     if (!section || !blurContainer) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top bottom",
-        end: "bottom bottom",
-        onEnter: () => {
-          gsap.set(blurContainer, { display: "block" });
-        },
-        onLeave: () => {
-          gsap.set(blurContainer, { display: "none" });
-        },
-        onEnterBack: () => {
-          gsap.set(blurContainer, { display: "block" });
-        },
-        onLeaveBack: () => {
-          gsap.set(blurContainer, { display: "none" });
-        },
-      },
-    });
+    const { cleanup } = createBlurScrollTrigger(section, blurContainer);
 
-    return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
-    };
+    return cleanup;
   }, [blurContainerRef, shouldToggleBlur]);
 
   useLayoutEffect(() => {

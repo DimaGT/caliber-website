@@ -1,9 +1,8 @@
 "use client";
 
-import { gsap } from "gsap";
-
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { useBlurContainerRef } from "@/components/animations/BlurScrollRoot";
+import { createBlurScrollTrigger } from "@/lib/blurScrollTrigger";
 
 type BlurSectionProps = {
   as?: "div" | "footer" | "section";
@@ -27,30 +26,9 @@ export default function BlurSection({
     const container = containerRef.current;
     if (!section || !container) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top bottom",
-        end: "bottom bottom",
-        onEnter: () => {
-          gsap.set(container, { display: "block" });
-        },
-        onLeave: () => {
-          gsap.set(container, { display: "none" });
-        },
-        onEnterBack: () => {
-          gsap.set(container, { display: "block" });
-        },
-        onLeaveBack: () => {
-          gsap.set(container, { display: "none" });
-        },
-      },
-    });
+    const { cleanup } = createBlurScrollTrigger(section, container);
 
-    return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
-    };
+    return cleanup;
   }, [containerRef]);
 
   const cn = className ? `blur-section ${className}` : "blur-section";
