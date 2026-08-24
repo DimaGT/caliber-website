@@ -270,99 +270,136 @@ export default function CommonServicesStack({
         gsap.set(lines, { y: "100%" });
       });
 
-      cards.forEach((card, index) => {
-        const isLast = index === cards.length - 1;
-        const pinSt = ScrollTrigger.create({
-          trigger: card,
-          start: "top top",
-          end: isLast ? "+=100vh" : "top top",
-          endTrigger: isLast ? undefined : lastCard,
-          pin: true,
-          pinSpacing: isLast,
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 1025px)", () => {
+        cards.forEach((card, index) => {
+          const isLast = index === cards.length - 1;
+          const pinSt = ScrollTrigger.create({
+            trigger: card,
+            start: "top top",
+            end: isLast ? "+=100vh" : "top top",
+            endTrigger: isLast ? undefined : lastCard,
+            pin: true,
+            pinSpacing: isLast,
+          });
+          cleanups.push(() => pinSt.kill());
         });
-        cleanups.push(() => pinSt.kill());
+
+        cards.forEach((_, index) => {
+          if (index >= cards.length - 1) return;
+          const slot = indices[index];
+          const wrapper = wrapperRefs.current[slot];
+          if (!wrapper) return;
+          const st = ScrollTrigger.create({
+            trigger: cards[index + 1],
+            start: "top bottom",
+            end: "top top",
+            scrub: true,
+            onUpdate: (self) => {
+              gsap.set(wrapper, {
+                scale: 1 - self.progress * 0.15,
+                opacity: 1 - self.progress,
+              });
+            },
+          });
+          cleanups.push(() => st.kill());
+        });
+
+        cards.forEach((card, index) => {
+          const slot = indices[index];
+          const imageHost = imageRefs.current[slot];
+          const img = imageHost?.querySelector("img");
+          if (!img) return;
+          gsap.set(img, { scale: 1.4 });
+          const st = ScrollTrigger.create({
+            trigger: card,
+            start: "top bottom",
+            end: "top top",
+            scrub: true,
+            onUpdate: (self) => {
+              gsap.set(img, { scale: 1.4 - self.progress * 0.4 });
+            },
+          });
+          cleanups.push(() => st.kill());
+        });
+
+        cards.forEach((card, index) => {
+          const slot = indices[index];
+          const description = tagsRefs.current[slot];
+          const titleSplit = titleSplits[index];
+          const descrSplit = descrSplits[index];
+          if (!description || !titleSplit || !descrSplit) return;
+
+          const lines = titleSplit.lines;
+          const linesDescr = descrSplit.lines;
+          if (!lines.length) return;
+
+          const inTitle = ScrollTrigger.create({
+            trigger: card,
+            start: "top 40%",
+            onEnter: () => animateContentIn(lines),
+            onEnterBack: () => {
+              if (index === 0) {
+                gsap.set(lines, { y: "0%" });
+              } else {
+                animateContentIn(lines);
+              }
+            },
+            onLeaveBack: () => {
+              if (index === 0) {
+                gsap.set(lines, { y: "0%" });
+                return;
+              }
+              animateContentOut(lines);
+            },
+          });
+          const inDescr = ScrollTrigger.create({
+            trigger: card,
+            start: "top top",
+            onEnter: () => animateContentInSecond(linesDescr, description),
+            onLeaveBack: () => animateContentOutSecond(linesDescr, description),
+          });
+          cleanups.push(() => {
+            inTitle.kill();
+            inDescr.kill();
+          });
+        });
       });
 
-      cards.forEach((_, index) => {
-        if (index >= cards.length - 1) return;
-        const slot = indices[index];
-        const wrapper = wrapperRefs.current[slot];
-        if (!wrapper) return;
-        const st = ScrollTrigger.create({
-          trigger: cards[index + 1],
-          start: "top bottom",
-          end: "top top",
-          scrub: true,
-          onUpdate: (self) => {
-            gsap.set(wrapper, {
-              scale: 1 - self.progress * 0.15,
-              opacity: 1 - self.progress,
-            });
-          },
+      mm.add("(max-width: 1024px)", () => {
+        cards.forEach((card, index) => {
+          const slot = indices[index];
+          const imageHost = imageRefs.current[slot];
+          const img = imageHost?.querySelector("img");
+          if (img) gsap.set(img, { scale: 1 });
         });
-        cleanups.push(() => st.kill());
-      });
 
-      cards.forEach((card, index) => {
-        const slot = indices[index];
-        const imageHost = imageRefs.current[slot];
-        const img = imageHost?.querySelector("img");
-        if (!img) return;
-        gsap.set(img, { scale: 1.4 });
-        const st = ScrollTrigger.create({
-          trigger: card,
-          start: "top bottom",
-          end: "top top",
-          scrub: true,
-          onUpdate: (self) => {
-            gsap.set(img, { scale: 1.4 - self.progress * 0.4 });
-          },
-        });
-        cleanups.push(() => st.kill());
-      });
+        cards.forEach((card, index) => {
+          const slot = indices[index];
+          const description = tagsRefs.current[slot];
+          const titleSplit = titleSplits[index];
+          const descrSplit = descrSplits[index];
+          if (!description || !titleSplit || !descrSplit) return;
 
-      cards.forEach((card, index) => {
-        const slot = indices[index];
-        const description = tagsRefs.current[slot];
-        const titleSplit = titleSplits[index];
-        const descrSplit = descrSplits[index];
-        if (!description || !titleSplit || !descrSplit) return;
+          const lines = titleSplit.lines;
+          const linesDescr = descrSplit.lines;
+          if (!lines.length) return;
 
-        const lines = titleSplit.lines;
-        const linesDescr = descrSplit.lines;
-        if (!lines.length) return;
-
-        const inTitle = ScrollTrigger.create({
-          trigger: card,
-          start: "top 40%",
-          onEnter: () => animateContentIn(lines),
-          onEnterBack: () => {
-            if (index === 0) {
-              gsap.set(lines, { y: "0%" });
-            } else {
+          const revealSt = ScrollTrigger.create({
+            trigger: card,
+            start: "top 88%",
+            once: true,
+            onEnter: () => {
               animateContentIn(lines);
-            }
-          },
-          onLeaveBack: () => {
-            // Keep first card title fixed/visible on reload and top-of-page state.
-            if (index === 0) {
-              gsap.set(lines, { y: "0%" });
-              return;
-            }
-            animateContentOut(lines);
-          },
-        });
-        const inDescr = ScrollTrigger.create({
-          trigger: card,
-          start: "top top",
-          onEnter: () => animateContentInSecond(linesDescr, description),
-          onLeaveBack: () => animateContentOutSecond(linesDescr, description),
-        });
-        cleanups.push(() => {
-          inTitle.kill();
-          inDescr.kill();
+              animateContentInSecond(linesDescr, description);
+            },
+          });
+          cleanups.push(() => revealSt.kill());
         });
       });
+
+      cleanups.push(() => mm.revert());
 
       const onStRefresh = () => {
         if (cancelled) return;

@@ -489,6 +489,7 @@ html {
 .mxd-gravity-section.caliber-gravity .mxd-promo__wrap {
   position: relative;
   z-index: 1;
+  touch-action: pan-y;
 }
 
 .mxd-gravity-section.caliber-gravity .mxd-promo__objects {

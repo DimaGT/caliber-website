@@ -14,6 +14,7 @@ import { usePathname } from "next/navigation";
 
 type LinkProps = ComponentPropsWithoutRef<typeof Link>;
 import SplitType from "split-type";
+import { isMobileTouch } from "@/lib/device";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -53,6 +54,29 @@ export default function CommonAnimatedText<T extends ElementType = "p">({
     const init = () => {
       if (cancelled) return;
       if (animation === "revealType") {
+        if (isMobileTouch()) {
+          const tween = gsap.fromTo(
+            el,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              ease: "sine.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 90%",
+                toggleActions: "play none none reverse",
+              },
+            },
+          );
+          cleanup = () => {
+            tween.scrollTrigger?.kill();
+            tween.kill();
+          };
+          return;
+        }
+
         const st = new SplitType(el, {
           types: "words,chars",
           wordClass: "reveal-word",

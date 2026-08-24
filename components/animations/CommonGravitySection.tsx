@@ -15,6 +15,7 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Matter from "matter-js";
+import { isMobileTouch } from "@/lib/device";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,6 +41,103 @@ function mergeRefs<T>(...refs: Array<Ref<T> | undefined>) {
 
 function clamp(val: number, min: number, max: number) {
   return Math.max(min, Math.min(max, val));
+}
+
+const TOUCH_DECIDE_PX = 10;
+const TOUCH_HOLD_MS = 140;
+
+type TouchIntent = "undecided" | "scroll" | "drag";
+
+function setupTouchScrollGate(
+  root: HTMLElement,
+  mouseConstraint: Matter.MouseConstraint,
+  onDragIntent: () => void,
+) {
+  let touchIntent: TouchIntent = "undecided";
+  let touchStart = { x: 0, y: 0, time: 0 };
+
+  const resetTouchIntent = () => {
+    touchIntent = "undecided";
+    root.style.touchAction = "";
+  };
+
+  const releaseDrag = () => {
+    mouseConstraint.constraint.bodyB = null;
+  };
+
+  const onTouchStart = (event: TouchEvent) => {
+    if (event.touches.length !== 1) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("a, button, input, textarea, label")) return;
+
+    touchIntent = "undecided";
+    touchStart = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+      time: Date.now(),
+    };
+  };
+
+  const onTouchMove = (event: TouchEvent) => {
+    if (event.touches.length !== 1) return;
+    if (touchIntent === "scroll") return;
+
+    const dx = event.touches[0].clientX - touchStart.x;
+    const dy = event.touches[0].clientY - touchStart.y;
+    const absDx = Math.abs(dx);
+    const absDy = Math.abs(dy);
+    const elapsed = Date.now() - touchStart.time;
+    const onObject = (event.target as HTMLElement | null)?.closest(".object");
+
+    if (touchIntent === "drag") {
+      event.preventDefault();
+      return;
+    }
+
+    if (absDx < TOUCH_DECIDE_PX && absDy < TOUCH_DECIDE_PX) {
+      if (elapsed >= TOUCH_HOLD_MS && onObject) {
+        touchIntent = "drag";
+        root.style.touchAction = "none";
+        onDragIntent();
+        event.preventDefault();
+      }
+      return;
+    }
+
+    if (absDy > absDx && absDy >= TOUCH_DECIDE_PX) {
+      touchIntent = "scroll";
+      releaseDrag();
+      return;
+    }
+
+    if (onObject || absDx >= absDy) {
+      touchIntent = "drag";
+      root.style.touchAction = "none";
+      onDragIntent();
+      event.preventDefault();
+      return;
+    }
+
+    touchIntent = "scroll";
+    releaseDrag();
+  };
+
+  const onTouchEnd = () => {
+    resetTouchIntent();
+  };
+
+  root.addEventListener("touchstart", onTouchStart, { passive: true });
+  root.addEventListener("touchmove", onTouchMove, { passive: false });
+  root.addEventListener("touchend", onTouchEnd, { passive: true });
+  root.addEventListener("touchcancel", onTouchEnd, { passive: true });
+
+  return () => {
+    root.removeEventListener("touchstart", onTouchStart);
+    root.removeEventListener("touchmove", onTouchMove);
+    root.removeEventListener("touchend", onTouchEnd);
+    root.removeEventListener("touchcancel", onTouchEnd);
+    resetTouchIntent();
+  };
 }
 
 type CommonGravitySectionProps = {
@@ -129,9 +227,16 @@ export default function CommonGravitySection({
       const engine = Matter.Engine.create();
       engine.gravity.x = config.gravity.x;
       engine.gravity.y = config.gravity.y;
-      engine.constraintIterations = 10;
-      engine.positionIterations = 20;
-      engine.velocityIterations = 16;
+      const mobile = isMobileTouch();
+      if (mobile) {
+        engine.constraintIterations = 6;
+        engine.positionIterations = 12;
+        engine.velocityIterations = 8;
+      } else {
+        engine.constraintIterations = 10;
+        engine.positionIterations = 20;
+        engine.velocityIterations = 16;
+      }
       engine.timing.timeScale = 1;
 
       const containerRect = container.getBoundingClientRect();
@@ -275,6 +380,13 @@ export default function CommonGravitySection({
       };
       mouseRoot.addEventListener("mousedown", stopMatterOnUi);
       mouseRoot.addEventListener("touchstart", stopMatterOnUi, { passive: true });
+      mouseRoot.style.touchAction = mobile ? "pan-y" : "";
+
+      const removeTouchGate = mobile
+        ? setupTouchScrollGate(mouseRoot, mouseConstraint, () => {
+            /* Matter picks up the active touch once scroll is suppressed. */
+          })
+        : null;
 
       let dragging: Matter.Body | null = null;
       let originalInertia: number | null = null;
@@ -336,7 +448,9 @@ export default function CommonGravitySection({
       Matter.Runner.run(runner, engine);
 
       let updateRaf = 0;
+      let physicsActive = true;
       const updatePositions = () => {
+        if (!physicsActive) return;
         worldBodies.forEach(({ body, element, width, height }) => {
           const x = clamp(body.position.x - width / 2, 0, containerRect.width - width);
           const y = clamp(
@@ -352,8 +466,36 @@ export default function CommonGravitySection({
       };
       updatePositions();
 
+      const pausePhysics = () => {
+        if (!physicsActive) return;
+        physicsActive = false;
+        if (updateRaf) window.cancelAnimationFrame(updateRaf);
+        updateRaf = 0;
+        Matter.Runner.stop(runner);
+      };
+
+      const resumePhysics = () => {
+        if (physicsActive) return;
+        physicsActive = true;
+        Matter.Runner.run(runner, engine);
+        updatePositions();
+      };
+
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) resumePhysics();
+          else pausePhysics();
+        },
+        { rootMargin: "80px" },
+      );
+      visibilityObserver.observe(section);
+
       cleanupRef.current = () => {
         window.clearTimeout(topWallTimer);
+        visibilityObserver.disconnect();
+        pausePhysics();
+        if (removeTouchGate) removeTouchGate();
+        mouseRoot.style.touchAction = "";
         mouseRoot.removeEventListener("mousedown", stopMatterOnUi);
         mouseRoot.removeEventListener("touchstart", stopMatterOnUi);
         mouseRoot.removeEventListener("mouseleave", releaseMouse);

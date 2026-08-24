@@ -10,6 +10,7 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "@/i18n/navigation";
+import { isMobileTouch } from "@/lib/device";
 
 type LinkProps = ComponentPropsWithoutRef<typeof Link>;
 
@@ -27,6 +28,45 @@ export type CommonScrollAnimation =
   | "slideDownLine"
   | "slideUpLine"
   | "clipImage";
+
+const SCRUB_ANIMATIONS = new Set<CommonScrollAnimation>([
+  "slideObject",
+  "slideDownObject",
+  "slideRightToLeft",
+  "slideLeftToRight",
+  "slideUpLine",
+  "clipImage",
+]);
+
+function createMobileScrollTween(
+  el: HTMLElement,
+  animation: CommonScrollAnimation,
+): gsap.core.Tween {
+  const fromVars: gsap.TweenVars = { opacity: 0, ease: "sine.out" };
+  const toVars: gsap.TweenVars = {
+    opacity: 1,
+    duration: 0.55,
+    ease: "sine.out",
+    scrollTrigger: {
+      trigger: el,
+      start: "top 92%",
+      toggleActions: "play none none reverse",
+    },
+  };
+
+  if (animation === "slideRightToLeft") {
+    fromVars.xPercent = 6;
+    toVars.xPercent = 0;
+  } else if (animation === "slideLeftToRight") {
+    fromVars.xPercent = -6;
+    toVars.xPercent = 0;
+  } else {
+    fromVars.y = 28;
+    toVars.y = 0;
+  }
+
+  return gsap.fromTo(el, fromVars, toVars);
+}
 
 type CommonScrollAnimatedProps<T extends ElementType = "div"> = {
   as?: T;
@@ -51,6 +91,14 @@ export function CommonScrollAnimated<T extends ElementType = "div">({
         ? (el.firstElementChild as HTMLElement | null)
         : el;
     if (!targetForLine) return;
+
+    if (isMobileTouch() && SCRUB_ANIMATIONS.has(animation)) {
+      const tween = createMobileScrollTween(el, animation);
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      };
+    }
 
     if (animation === "clipImage") {
       const imgChild =

@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
+import { isMobileTouch } from "@/lib/device";
 import { useViewportHeight } from "@/hooks/useViewportHeight";
 import { LenisContext } from "@/components/common/LenisContext";
 import BlurScrollRoot from "@/components/animations/BlurScrollRoot";
@@ -26,13 +27,6 @@ CustomEase.create("common", ".23, .65, .74, 1.09");
 CustomEase.create("custom", ".23, .65, .74, 1.09");
 
 let pageTransitionRevealCompleted = false;
-
-function isMobileTouch(): boolean {
-  return (
-    "ontouchstart" in window &&
-    window.matchMedia("(max-width: 1024px)").matches
-  );
-}
 
 export default function TemplateRuntimeProvider({
   children,
@@ -71,7 +65,11 @@ export default function TemplateRuntimeProvider({
     let tickerFn: ((time: number) => void) | null = null;
 
     if (useNormalizedScroll) {
-      ScrollTrigger.normalizeScroll({ allowNestedScroll: true });
+      ScrollTrigger.normalizeScroll({
+        allowNestedScroll: true,
+        // Let native touch work inside Matter.js gravity blocks (drag vs scroll).
+        ignore: ".mxd-gravity-section, .caliber-gravity",
+      });
     } else {
       instance = new Lenis();
       lenisRef.current = instance;
