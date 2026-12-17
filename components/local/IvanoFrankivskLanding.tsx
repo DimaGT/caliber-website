@@ -1,6 +1,6 @@
 "use client";
 
-import BlurSection from "@/components/animations/BlurSection";
+import ColorBends from "@/components/ColorBends/ColorBends";
 import CommonAnimatedText from "@/components/animations/CommonAnimatedText";
 import CommonLoadAnimation, {
   CommonLoadFade,
@@ -17,8 +17,8 @@ import CaliberSectionTitle from "@/components/branding/CaliberSectionTitle";
 import ProjectGridCard from "@/components/projects/ProjectGridCard";
 import { getAllWorks, getFeaturedWorks } from "@/data/works-projects";
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
 
 const SERVICE_ITEMS = [
   {
@@ -38,145 +38,136 @@ const SERVICE_ITEMS = [
   },
 ] as const;
 
-const HERO_TAG_KEYS = ["web", "mobile", "hardware", "saas", "systems"] as const;
+const HERO_TAGS_LEFT = ["web", "mobile", "hardware"] as const;
+const HERO_TAGS_RIGHT = ["saas", "systems"] as const;
 
 export default function IvanoFrankivskLanding() {
   const t = useTranslations("localIvano");
   const projects = getFeaturedWorks();
   const archiveCount = String(getAllWorks().length).padStart(2, "0");
+  const heroRef = useRef<HTMLDivElement>(null);
 
   return (
     <CommonLoadAnimation>
       <>
-        {/* Hero — same inner-page pattern as service detail */}
-        <BlurSection className="mxd-section padding-bottom-default">
-          <div className="mxd-container grid-l-container">
-            <div className="mxd-block loading-wrap">
-              <div className="inner-headline">
-                <div className="container-fluid p-0">
-                  <div className="row g-0">
-                    <div className="col-12 mxd-grid-item">
-                      <CommonLoadFade index={0}>
-                        <div className="inner-headline__breadcrumbs loading-fade">
-                          <div className="breadcrumbs__nav">
-                            <span>
-                              <Link href="/">
-                                <TextScramble className="mxd-scramble">
-                                  {t("hero.breadcrumbHome")}
-                                </TextScramble>
-                              </Link>
-                            </span>
-                            <span className="current-item">
-                              {t("hero.breadcrumbCurrent")}
-                            </span>
-                          </div>
-                        </div>
-                      </CommonLoadFade>
+        {/* Hero — same full-bleed pattern as home, compact type for longer H1 */}
+        <PinnedSection className="mxd-section mxd-hero-section no-padding mxd-hero-fullheight loading-wrap caliber-hero caliber-hero--local">
+          <PinnedSection.Inner>
+            <div className="mxd-hero-06" ref={heroRef}>
+              <div className="mxd-hero-06__media">
+                <ColorBends
+                  interactionRef={heroRef}
+                  colors={["#FF6B00", "#FF3B00", "#FF0000"]}
+                  rotation={90}
+                  speed={0.1}
+                  scale={1}
+                  frequency={1}
+                  warpStrength={1}
+                  mouseInfluence={1}
+                  noise={0.1}
+                  parallax={0.5}
+                  iterations={1}
+                  intensity={1.5}
+                  bandWidth={6}
+                  transparent
+                  autoRotate={0.25}
+                />
+              </div>
+              <div className="mxd-hero-06__wrap">
+                <div className="mxd-hero-06__top">
+                  <div className="mxd-hero-06__tags">
+                    <div className="tags-column">
+                      <ul>
+                        {HERO_TAGS_LEFT.map((key, index) => (
+                          <CommonLoadItem key={key} index={index}>
+                            <li className="loading-item">
+                              <TextScramble className="tag tag-s-mobile tag-permanent-medium mxd-scramble">
+                                {t(`hero.tags.${key}`)}
+                              </TextScramble>
+                            </li>
+                          </CommonLoadItem>
+                        ))}
+                      </ul>
                     </div>
-
-                    <div className="col-12">
-                      <div className="inner-headline__content has-medium-title">
-                        <div className="container-fluid p-0">
-                          <div className="row g-0">
-                            <div className="col-12 col-xl-8 mxd-grid-item">
-                              <div className="inner-headline__title pre-subtitle-medium">
-                                <CommonAnimatedText
-                                  as="h1"
-                                  className="medium loading-split"
-                                  animation="splitLinesLoad"
-                                >
-                                  {t("hero.titleLine1")}
-                                  <br />
-                                  {t("hero.titleLine2")}
-                                </CommonAnimatedText>
-                              </div>
-                              <div className="inner-headline__subtitle">
-                                <CommonAnimatedText
-                                  as="p"
-                                  className="loading-split"
-                                  animation="splitLinesLoad"
-                                >
-                                  {t("hero.lead")}
-                                </CommonAnimatedText>
-                                <CommonAnimatedText
-                                  as="p"
-                                  className="loading-split"
-                                  animation="splitLinesLoad"
-                                >
-                                  {t("hero.leadGeo")}
-                                </CommonAnimatedText>
-                              </div>
-                              <CommonLoadFade index={1}>
-                                <div className="caliber-service-detail__actions loading-fade">
-                                  <Link
-                                    className="btn btn-default-icon btn-default-accent slide-right"
-                                    href="/contact"
-                                  >
-                                    <TextScramble className="btn-caption mxd-scramble">
-                                      {t("hero.ctaPrimary")}
-                                    </TextScramble>
-                                    <i className="btn-icon">
-                                      <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        version="1.1"
-                                        viewBox="0 0 18 18"
-                                        aria-hidden
-                                      >
-                                        <path d="M10.8,0v3.6h-3.6V0h3.6ZM14.4,10.8h3.6v-3.6h-3.6v-3.6h-3.6v3.6H0v3.6h10.8v3.6h3.6v-3.6ZM10.8,14.4h-3.6v3.6h3.6v-3.6Z" />
-                                      </svg>
-                                    </i>
-                                  </Link>
-                                  <Link
-                                    className="btn btn-line btn-line-default"
-                                    href="/works"
-                                  >
-                                    <TextScramble className="btn-caption mxd-scramble">
-                                      {t("hero.ctaSecondary")}
-                                    </TextScramble>
-                                  </Link>
-                                </div>
-                              </CommonLoadFade>
-                              <CommonLoadFade index={2}>
-                                <div className="caliber-service-detail__tags loading-fade">
-                                  {HERO_TAG_KEYS.map((key) => (
-                                    <TextScramble
-                                      key={key}
-                                      className="tag tag-m meta-tag mxd-scramble"
-                                    >
-                                      {t(`hero.tags.${key}`)}
-                                    </TextScramble>
-                                  ))}
-                                </div>
-                              </CommonLoadFade>
-                            </div>
-                            <div className="col-12 col-xl-4 mxd-grid-item">
-                              <CommonLoadItem index={0}>
-                                <div className="caliber-service-detail__media loading-item">
-                                  <Image
-                                    src="/img/avatars/AVATAR_2.png"
-                                    width={800}
-                                    height={800}
-                                    alt={t("hero.imageAlt")}
-                                    priority
-                                  />
-                                </div>
-                              </CommonLoadItem>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                    <div className="tags-column">
+                      <ul>
+                        {HERO_TAGS_RIGHT.map((key, index) => (
+                          <CommonLoadItem key={key} index={index + 3}>
+                            <li className="loading-item">
+                              <TextScramble className="tag tag-s-mobile tag-permanent-medium mxd-scramble">
+                                {t(`hero.tags.${key}`)}
+                              </TextScramble>
+                            </li>
+                          </CommonLoadItem>
+                        ))}
+                      </ul>
                     </div>
                   </div>
+                  <div className="mxd-hero-06__headline">
+                    <CommonAnimatedText
+                      as="h1"
+                      className="medium permanent loading-split"
+                      animation="splitLinesLoad"
+                    >
+                      {t("hero.titleLine1")}
+                      <br />
+                      {t("hero.titleLine2")}
+                    </CommonAnimatedText>
+                  </div>
+                </div>
+                <div className="mxd-hero-06__bottom">
+                  <div className="mxd-hero-06__caption">
+                    <CommonAnimatedText
+                      as="p"
+                      className="t-bold t-permanent loading-split"
+                      animation="splitLinesLoad"
+                    >
+                      {t("hero.lead")}{" "}
+                      <span>{t("hero.leadGeo")}</span>
+                    </CommonAnimatedText>
+                  </div>
+                  <CommonLoadFade index={0}>
+                    <div className="mxd-hero-06__controls loading-fade caliber-hero-controls">
+                      <CaliberBrandMark variant="double-rectangle" size={36} />
+                      <Link
+                        className="btn btn-line-icon btn-line-permanent slide-right"
+                        href="/contact"
+                      >
+                        <TextScramble className="btn-caption mxd-scramble">
+                          {t("hero.ctaPrimary")}
+                        </TextScramble>
+                        <i>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            version="1.1"
+                            viewBox="0 0 18 18"
+                            aria-hidden
+                          >
+                            <path d="M10.8,0v3.6h-3.6V0h3.6ZM14.4,10.8h3.6v-3.6h-3.6v-3.6h-3.6v3.6H0v3.6h10.8v3.6h3.6v-3.6ZM10.8,14.4h-3.6v3.6h3.6v-3.6Z" />
+                          </svg>
+                        </i>
+                      </Link>
+                      <Link
+                        className="btn btn-line btn-line-permanent"
+                        href="/works"
+                      >
+                        <TextScramble className="btn-caption mxd-scramble">
+                          {t("hero.ctaSecondary")}
+                        </TextScramble>
+                      </Link>
+                    </div>
+                  </CommonLoadFade>
                 </div>
               </div>
             </div>
-          </div>
-        </BlurSection>
+          </PinnedSection.Inner>
+          <PinnedSection.Trigger />
+        </PinnedSection>
 
         {/* Directions — home services list pattern */}
         <PinnedSection
           blurSection
-          className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface"
+          className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface mxd-pinned-scroll-surface--1"
         >
           <PinnedSection.Inner>
             <div className="mxd-container grid-l-container">
@@ -248,7 +239,7 @@ export default function IvanoFrankivskLanding() {
         <PinnedSection
           blurSection
           pinOnScroll={false}
-          className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface"
+          className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface mxd-pinned-scroll-surface--2"
         >
           <PinnedSection.Inner>
             <div className="mxd-container grid-l-container">
@@ -355,7 +346,7 @@ export default function IvanoFrankivskLanding() {
         {/* Process */}
         <PinnedSection
           blurSection
-          className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface"
+          className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface mxd-pinned-scroll-surface--3"
         >
           <PinnedSection.Inner>
             <div className="mxd-container grid-l-container">
@@ -396,7 +387,14 @@ export default function IvanoFrankivskLanding() {
                               className="t-bold t-large mxd-split-lines"
                               animation="splitLines"
                             >
-                              {t("process.text")}
+                              {t("process.text1")}
+                            </CommonAnimatedText>
+                            <CommonAnimatedText
+                              as="p"
+                              className="t-bold t-large mxd-split-lines"
+                              animation="splitLines"
+                            >
+                              {t("process.text2")}
                             </CommonAnimatedText>
                           </div>
                           <div className="mxd-split-descr__tags">
@@ -427,7 +425,7 @@ export default function IvanoFrankivskLanding() {
         {/* Geography */}
         <PinnedSection
           blurSection
-          className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface"
+          className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface mxd-pinned-scroll-surface--4"
         >
           <PinnedSection.Inner>
             <div className="mxd-container grid-l-container">

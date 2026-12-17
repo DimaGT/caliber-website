@@ -456,6 +456,41 @@ html {
   }
 }
 
+/* Local SEO hero: longer H1/caption — scale type down vs home */
+.caliber-hero--local .mxd-hero-06__caption {
+  max-width: min(64rem, 92%);
+}
+
+@media only screen and (max-width: 1199px) {
+  .caliber-hero--local .mxd-hero-06__headline h1 {
+    font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+    line-height: 1.12;
+  }
+
+  .caliber-hero--local .mxd-hero-06__caption p {
+    font-size: clamp(1.5rem, 3.6vw, 1.9rem);
+    line-height: 1.45;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .caliber-hero--local .mxd-hero-06__headline h1,
+  .caliber-hero--local .mxd-hero-06__headline h1.medium {
+    font-size: clamp(4.4rem, 4.2vw, 6.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .caliber-hero--local .mxd-hero-06__caption {
+    max-width: min(68rem, 62%);
+  }
+
+  .caliber-hero--local .mxd-hero-06__caption p {
+    font-size: clamp(1.7rem, 1.35vw, 2.2rem);
+    line-height: 1.4;
+  }
+}
+
 /* Opaque surfaces for stacked pinned scroll sections (text must not bleed through) */
 .mxd-pinned-scroll-surface,
 .mxd-hero-scroll-surface {
@@ -478,6 +513,10 @@ html {
 
 .mxd-pinned-scroll-surface--4 {
   z-index: 5;
+}
+
+.mxd-pinned-scroll-surface--5 {
+  z-index: 6;
 }
 
 .mxd-promo.mxd-gravity-section.caliber-gravity {
@@ -1729,4 +1768,12 @@ html[color-scheme="dark"] .menu-logo .caliber-logo--menu-white {
 
 .caliber-service-detail__actions + .caliber-service-detail__tags {
   margin-top: 2rem;
+}
+
+/* UK home teaser: grid-l-container is flush on mobile — add side gutter */
+@media only screen and (max-width: 767px) {
+  .caliber-ukraine-teaser-section .mxd-container.grid-l-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }

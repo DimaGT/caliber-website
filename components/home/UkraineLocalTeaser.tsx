@@ -18,7 +18,7 @@ export default function UkraineLocalTeaser() {
   return (
     <PinnedSection
       blurSection
-      className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface"
+      className="mxd-section padding-top-number padding-bottom-default mxd-pinned-scroll-surface caliber-ukraine-teaser-section"
     >
       <PinnedSection.Inner>
         <div className="mxd-container grid-l-container">
@@ -34,7 +34,7 @@ export default function UkraineLocalTeaser() {
               </>
             }
           />
-          <div className="mxd-block">
+          <div className="mxd-block caliber-ukraine-teaser">
             <div className="container-fluid p-0">
               <div className="row g-0">
                 <div className="col-12 col-xl-8 mxd-grid-item">
