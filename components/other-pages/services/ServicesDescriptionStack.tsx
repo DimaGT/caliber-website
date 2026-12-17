@@ -6,39 +6,17 @@ import TextScramble from "@/components/animations/TextScramble";
 import CommonServicesStack, {
   ServicesStackSlot,
 } from "@/components/animations/CommonServicesStack";
+import { getAllServicePages, serviceHref } from "@/data/service-pages";
+import { Link } from "@/i18n/navigation";
+import type { ServiceCardKey, ServicePageSlug } from "@/types/service-page";
 
-const STACK_SERVICES = [
-  {
-    key: "web",
-    image: "/img/avatars/AVATAR_2.png",
-    width: 800,
-    height: 800,
-  },
-  {
-    key: "mobile",
-    image: "/img/avatars/AVATAR.8.png",
-    width: 800,
-    height: 800,
-  },
-  {
-    key: "hardware",
-    image: "/img/avatars/AVATAR.6.png",
-    width: 800,
-    height: 800,
-  },
-  {
-    key: "ai",
-    image: "/img/avatars/AVATAR.png",
-    width: 800,
-    height: 800,
-  },
-  {
-    key: "partnership",
-    image: "/img/avatars/AVATAR_3.png",
-    width: 800,
-    height: 800,
-  },
-] as const;
+const STACK_SERVICES = getAllServicePages().map((page) => ({
+  key: page.cardKey,
+  slug: page.slug,
+  image: page.image,
+  width: page.imageWidth,
+  height: page.imageHeight,
+}));
 
 function Tag({ children }: { children: string }) {
   return (
@@ -50,12 +28,14 @@ function Tag({ children }: { children: string }) {
 
 function ServiceCard({
   serviceKey,
+  slug,
   image,
   width,
   height,
   index,
 }: {
-  serviceKey: (typeof STACK_SERVICES)[number]["key"];
+  serviceKey: ServiceCardKey;
+  slug: ServicePageSlug;
   image: string;
   width: number;
   height: number;
@@ -67,6 +47,7 @@ function ServiceCard({
     t(`${prefix}.tagsA.${n}`),
   );
   const tagsB = (["1", "2", "3"] as const).map((n) => t(`${prefix}.tagsB.${n}`));
+  const href = serviceHref(slug);
 
   return (
     <ServicesStackSlot part="card" index={index}>
@@ -100,12 +81,21 @@ function ServiceCard({
                   </div>
                 </ServicesStackSlot>
               </div>
-              <ServicesStackSlot part="descr" index={index}>
-                <div className="t-bold t-large services-card__descr">
-                  {t(`${prefix}.descr1`)}{" "}
-                  <span>{t(`${prefix}.descr2`)}</span>
+              <div className="services-card__bottom">
+                <ServicesStackSlot part="descr" index={index}>
+                  <div className="t-bold t-large services-card__descr">
+                    {t(`${prefix}.descr1`)}{" "}
+                    <span>{t(`${prefix}.descr2`)}</span>
+                  </div>
+                </ServicesStackSlot>
+                <div className="services-card__cta">
+                  <Link className="btn btn-line btn-line-default" href={href}>
+                    <TextScramble className="btn-caption mxd-scramble">
+                      {t("stack.learnMore")}
+                    </TextScramble>
+                  </Link>
                 </div>
-              </ServicesStackSlot>
+              </div>
             </div>
             <ServicesStackSlot part="image" index={index}>
               <div className="services-card__image">
@@ -135,6 +125,7 @@ export default function ServicesDescriptionStack() {
               <ServiceCard
                 key={service.key}
                 serviceKey={service.key}
+                slug={service.slug}
                 image={service.image}
                 width={service.width}
                 height={service.height}

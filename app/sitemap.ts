@@ -1,4 +1,5 @@
 import { getAllInsights, insightHref } from "@/data/insights";
+import { getAllServicePages, serviceHref } from "@/data/service-pages";
 import { SITE_URL, localeLanguageAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 import type { MetadataRoute } from "next";
@@ -49,6 +50,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
+  const serviceEntries = getAllServicePages().flatMap((page) => {
+    const path = serviceHref(page.slug);
+    return routing.locales.map((locale) => ({
+      url: urlFor(path, locale),
+      lastModified: lastInsight,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+      alternates: languageAlternates(path),
+    }));
+  });
+
   const articleEntries = insights.flatMap((post) => {
     const path = insightHref(post.slug);
     return routing.locales.map((locale) => ({
@@ -60,5 +72,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  return [...staticEntries, ...articleEntries];
+  return [...staticEntries, ...serviceEntries, ...articleEntries];
 }

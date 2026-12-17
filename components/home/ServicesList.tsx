@@ -2,10 +2,16 @@
 
 import PinnedSection from "@/components/animations/PinnedSection";
 import CaliberSectionTitle from "@/components/branding/CaliberSectionTitle";
+import { serviceHrefForCard } from "@/data/service-pages";
 import { Link } from "@/i18n/navigation";
+import type { ServiceCardKey } from "@/types/service-page";
 import { useTranslations } from "next-intl";
 
-const services = [
+const services: {
+  number: string;
+  key: ServiceCardKey;
+  image: string;
+}[] = [
   {
     number: "[01]",
     key: "web",
@@ -31,7 +37,7 @@ const services = [
     key: "partnership",
     image: "/img/branded/unicorn.png",
   },
-] as const;
+];
 
 export default function ServicesList() {
   const t = useTranslations("home");
@@ -65,7 +71,7 @@ export default function ServicesList() {
                     key={service.number}
                     className="mxd-services-list__item active-cursor-image-tr"
                     data-cursor-image={service.image}
-                    href={`/services`}
+                    href={serviceHrefForCard(service.key)}
                   >
                     <div className="mxd-services-list__divider top" />
                     <div className="container-fluid px-0 mxd-services-list__inner">

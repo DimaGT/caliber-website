@@ -13,6 +13,7 @@
     "titleAccent": "or any part of it"
   },
   "stack": {
+    "learnMore": "Learn more",
     "cards": {
       "web": {
         "subtitle": "01 / Services",
@@ -98,6 +99,132 @@
         },
         "descr1": "We stay after launch when that's useful. Architecture, performance, scaling, and continuous delivery — a long-term engineering partner, or a clearly scoped piece of work.",
         "descr2": "Quality over volume, a modern stack, and products that keep shipping across web, mobile, and hardware. One team when you need the full picture, a focused build when you don't."
+      }
+    }
+  },
+  "detail": {
+    "breadcrumbHome": "Home",
+    "breadcrumbServices": "Services",
+    "allServices": "All services",
+    "contactCta": "Start a project",
+    "buildTitle": "What we build",
+    "fitTitle": "Who this is for",
+    "approachTitle": "How we work",
+    "pages": {
+      "web-systems": {
+        "meta": {
+          "title": "Web systems & SaaS development",
+          "description": "Caliber Systems builds production web platforms: SaaS with auth and billing, admin dashboards, CRM/ERP, APIs, and multi-tenant architecture — as a full product or the web layer of a larger stack.",
+          "keywords": "SaaS development, web platforms, admin dashboards, Next.js, NestJS, multi-tenancy, custom software"
+        },
+        "title": "Web systems built for production",
+        "lead": "If you are hiring for a SaaS product, an internal dashboard, or a customer-facing platform, you need a team that owns architecture, delivery, and the messy integrations — not just UI screens.",
+        "build": {
+          "1": "SaaS platforms with auth, billing, subscriptions, and multi-tenancy",
+          "2": "Enterprise dashboards, CRM, ERP, admin panels, and BI views",
+          "3": "API-first backends, integrations, and third-party connectors",
+          "4": "High-performance Next.js / React frontends with clear UX",
+          "5": "Cloud infrastructure patterns that can scale after launch"
+        },
+        "fit": {
+          "1": "Founders shipping a web MVP or first paid SaaS release",
+          "2": "Operators replacing spreadsheets with a real internal system",
+          "3": "Companies that need a web control plane for mobile or IoT products",
+          "4": "Teams that want senior engineering without building a full in-house stack first"
+        },
+        "approach": "We start from users, constraints, and the first release that can earn trust. Scope stays honest: what ships now, what waits, and how the architecture leaves room to grow."
+      },
+      "mobile-products": {
+        "meta": {
+          "title": "Mobile app development",
+          "description": "Native and cross-platform mobile products from Caliber Systems: iOS and Android apps with shared backends, offline-first flows, push, payments, and optional AI — as a standalone product or part of a larger system.",
+          "keywords": "mobile app development, iOS, Android, React Native, offline-first, mobile product engineering"
+        },
+        "title": "Mobile products that share one system",
+        "lead": "A mobile buyer is usually solving field access, customer retention, or an app-first product — not the same brief as a SaaS admin panel. We design the client around that job.",
+        "build": {
+          "1": "Native and cross-platform apps for iOS and Android",
+          "2": "Offline-first flows, sync, and resilient field UX",
+          "3": "Push notifications, deep links, and in-app payments",
+          "4": "Biometrics and secure local storage",
+          "5": "Mobile clients wired to the same APIs as web and hardware"
+        },
+        "fit": {
+          "1": "Products where the phone is the primary surface",
+          "2": "Field teams that need reliable access away from the desk",
+          "3": "Companies extending an existing SaaS or IoT stack to mobile",
+          "4": "Teams that want one engineering partner across app and backend"
+        },
+        "approach": "We define the mobile job to be done, the offline rules, and the API contract early — so the app stays thin where it should and robust where the business depends on it."
+      },
+      "hardware-iot": {
+        "meta": {
+          "title": "Hardware & IoT software",
+          "description": "Caliber Systems connects devices to products: firmware-adjacent logic, MQTT/BLE/Wi-Fi bridges, telemetry, edge processing, and operator dashboards — from device to cloud to web and mobile.",
+          "keywords": "IoT development, hardware software, MQTT, BLE, telemetry, edge computing, embedded systems"
+        },
+        "title": "Hardware and IoT as one product",
+        "lead": "Firmware and field devices fail differently than dashboards. Buyers here care about telemetry reliability, remote control, and a path from the sensor to the operator screen.",
+        "build": {
+          "1": "Device-to-cloud bridges over MQTT, BLE, and Wi-Fi",
+          "2": "Telemetry pipelines, alerts, and remote control flows",
+          "3": "Edge processing with centralized analytics",
+          "4": "Operator dashboards for monitoring and actions",
+          "5": "End-to-end paths from device to web and mobile clients"
+        },
+        "fit": {
+          "1": "Companies with physical products that need a software shell",
+          "2": "Operations teams that must see and control devices remotely",
+          "3": "Teams stitching firmware, cloud, and operator UX together",
+          "4": "Buyers who need a vertical slice, not a gadget without a product"
+        },
+        "approach": "We map the physical constraint first — latency, connectivity, safety — then build the smallest reliable path from device event to human decision."
+      },
+      "ai-applications": {
+        "meta": {
+          "title": "AI product development",
+          "description": "Caliber Systems embeds AI into real workflows: agents, chat, document processing, and automation on OpenAI and Claude — inside SaaS, dashboards, and mobile apps where people already work.",
+          "keywords": "AI product development, AI agents, OpenAI, Claude, document processing, AI automation"
+        },
+        "title": "AI inside the workflow, not as a demo",
+        "lead": "AI buyers usually need a concrete job done — triage documents, assist operators, automate a step — with clear cost and failure modes. We build for that, not for a slide deck.",
+        "build": {
+          "1": "Chat and agent experiences wired to your product data",
+          "2": "Document processing and structured extraction pipelines",
+          "3": "Automation that sits inside existing SaaS and dashboards",
+          "4": "Browser and mobile assistants for real operator tasks",
+          "5": "Guarded integrations with OpenAI, Claude, and custom tools"
+        },
+        "fit": {
+          "1": "Teams with repetitive document or support workflows",
+          "2": "Products that need AI as a feature, not a separate app",
+          "3": "Operators who need recommendations inside the tools they use",
+          "4": "Companies that want a measured pilot before a wide rollout"
+        },
+        "approach": "We pick one success metric, constrain model spend, and ship a vertical slice people will actually use — then expand only what proves value."
+      },
+      "product-partnership": {
+        "meta": {
+          "title": "Product engineering partnership",
+          "description": "Long-term product partnership with Caliber Systems: architecture, performance, scaling, DevOps, and continuous delivery across web, mobile, and hardware — or a clearly scoped engineering engagement.",
+          "keywords": "product engineering partner, software delivery, architecture, DevOps, scaling, technical partnership"
+        },
+        "title": "A partner after launch, not only before it",
+        "lead": "Some buyers need a build. Others need a team that stays for roadmap, scaling, and delivery discipline. Partnership is for the second case — with clear ownership either way.",
+        "build": {
+          "1": "Architecture reviews and growth-ready refactors",
+          "2": "Performance, reliability, and scaling work",
+          "3": "CI/CD, environments, and delivery hygiene",
+          "4": "Roadmap support across web, mobile, and hardware",
+          "5": "Focused engagements when you only need one slice"
+        },
+        "fit": {
+          "1": "Teams that shipped an MVP and now need sustained delivery",
+          "2": "Founders who want senior ownership without a large hire wave",
+          "3": "Companies scaling a product across more than one surface",
+          "4": "Leaders who value clear scope and honest trade-offs"
+        },
+        "approach": "We agree on cadence, decision rights, and what “done” means for each slice — so partnership stays accountable instead of becoming an open-ended retainers blur."
       }
     }
   }
