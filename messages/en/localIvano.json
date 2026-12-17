@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "Website, app, and systems development | Caliber Systems",
+    "description": "Caliber Systems builds web products, mobile apps, and IoT solutions.",
+    "keywords": "software development, Caliber Systems"
+  },
+  "hero": {
+    "titleLine1": "Website, app, and digital systems development",
+    "titleLine2": "",
+    "lead": "",
+    "leadGeo": "",
+    "ctaPrimary": "Start a project",
+    "ctaSecondary": "See our work"
+  },
+  "services": {
+    "title": "Web. Mobile. Hardware.",
+    "web": { "title": "Web", "text": "", "link": "" },
+    "mobile": { "title": "Mobile", "text": "", "link": "" },
+    "hardware": { "title": "Hardware / IoT", "text": "", "link": "" },
+    "connector": ""
+  },
+  "works": {
+    "title": "",
+    "all": "",
+    "cursor": ""
+  },
+  "process": {
+    "title": "",
+    "text": ""
+  },
+  "geo": {
+    "title": "",
+    "text": ""
+  },
+  "cta": {
+    "title": "",
+    "text": "",
+    "button": ""
+  },
+  "homeTeaser": {
+    "title": "",
+    "text": "",
+    "link": ""
+  }
+}

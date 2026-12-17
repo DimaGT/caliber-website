@@ -72,5 +72,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  return [...staticEntries, ...serviceEntries, ...articleEntries];
+  // Ukrainian-only local landing — no EN alternate / no fake hreflang pair.
+  const localIvanoPath = "/website-development-ivano-frankivsk";
+  const localIvanoEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/uk${localIvanoPath}`,
+      lastModified: lastInsight,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+
+  return [
+    ...staticEntries,
+    ...serviceEntries,
+    ...articleEntries,
+    ...localIvanoEntries,
+  ];
 }

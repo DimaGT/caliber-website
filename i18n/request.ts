@@ -13,6 +13,7 @@ const NAMESPACES = [
   "works",
   "project",
   "blog",
+  "localIvano",
 ] as const;
 
 export default getRequestConfig(async ({ requestLocale }) => {

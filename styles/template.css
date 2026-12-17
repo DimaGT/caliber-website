@@ -1575,10 +1575,11 @@ html[color-scheme="dark"] .menu-logo .caliber-logo--menu-white {
   }
 }
 
-/* Insight article chapters use H2; keep visual weight close to former H3 */
+/* Insight article chapters use H2; override template display-h2 tracking */
 .mxd-article__content .mxd-article__chapter-title {
-  font: normal 700 2.8rem/1.2 var(--_font-default);
   margin-bottom: 1.6rem;
+  font: normal 700 2.8rem/1.3 var(--_font-default);
+  letter-spacing: -0.01em;
 }
 
 .mxd-article__faq-item + .mxd-article__faq-item {
@@ -1648,9 +1649,19 @@ html[color-scheme="dark"] .menu-logo .caliber-logo--menu-white {
   margin-bottom: 3.2rem;
 }
 
+/* Section labels — reset global h2 display tracking (-0.18rem…-0.3rem) */
 .caliber-service-detail__heading {
   margin-bottom: 1.6rem;
-  font: normal 500 2.4rem/1.2 var(--_font-default);
+  font: normal 500 2.4rem/1.35 var(--_font-default);
+  letter-spacing: -0.01em;
+  color: var(--t-bright);
+}
+
+@media only screen and (min-width: 1200px) {
+  .caliber-service-detail__heading {
+    font-size: 2.6rem;
+    letter-spacing: -0.01em;
+  }
 }
 
 .caliber-service-detail__list {
@@ -1690,5 +1701,80 @@ html[color-scheme="dark"] .menu-logo .caliber-logo--menu-white {
 
   .caliber-service-detail__body {
     margin-top: 6rem;
+  }
+}
+
+/* Local SEO landing (Ivano-Frankivsk) + UK home teaser */
+.caliber-local-ivano__actions,
+.caliber-local-ivano__final,
+.caliber-ukraine-teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+}
+
+.caliber-local-ivano__actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  margin-top: 2.4rem;
+}
+
+.caliber-local-ivano__heading {
+  margin-bottom: 1.6rem;
+  font: normal 500 2.4rem/1.35 var(--_font-default);
+  letter-spacing: -0.01em;
+  color: var(--t-bright);
+}
+
+.caliber-local-ivano__service {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin-bottom: 2.4rem;
+}
+
+.caliber-local-ivano__service h3 {
+  margin: 0;
+  font: normal 700 2rem/1.3 var(--_font-default);
+  letter-spacing: -0.01em;
+}
+
+.caliber-local-ivano__also {
+  margin-top: 0.8rem;
+  max-width: 64rem;
+}
+
+.caliber-local-ivano__works-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 2.4rem;
+}
+
+.caliber-local-ivano__works-head .caliber-local-ivano__heading {
+  margin-bottom: 0;
+}
+
+.caliber-local-ivano__copy {
+  max-width: 72rem;
+}
+
+.caliber-ukraine-teaser {
+  max-width: 72rem;
+  padding-top: 1.2rem;
+}
+
+@media only screen and (min-width: 1200px) {
+  .caliber-local-ivano__heading {
+    font-size: 2.8rem;
+  }
+
+  .caliber-local-ivano__service h3 {
+    font-size: 2.2rem;
   }
 }

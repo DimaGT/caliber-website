@@ -21,6 +21,11 @@ export type PageMetadataInput = {
   noIndex?: boolean;
   /** Use the title as-is (home). Inner pages go through `%s | Caliber Systems`. */
   absoluteTitle?: boolean;
+  /**
+   * When false, omit hreflang / alternateLocale (locale-only pages with no translation).
+   * Default true.
+   */
+  hreflang?: boolean;
 };
 
 function asLocale(locale: string): (typeof routing.locales)[number] {
@@ -82,6 +87,7 @@ export function pageMetadata({
   authors,
   noIndex = false,
   absoluteTitle = false,
+  hreflang = true,
 }: PageMetadataInput): Metadata {
   const path = getPathname({
     locale: asLocale(locale),
@@ -102,14 +108,20 @@ export function pageMetadata({
     robots: noIndex
       ? { index: false, follow: false }
       : { index: true, follow: true },
-    alternates: {
-      canonical: path,
-      languages: localeLanguageAlternates(href),
-    },
+    alternates: hreflang
+      ? {
+          canonical: path,
+          languages: localeLanguageAlternates(href),
+        }
+      : {
+          canonical: path,
+        },
     openGraph: {
       type,
       locale: ogLocale(locale),
-      alternateLocale: [locale === "uk" ? "en_US" : "uk_UA"],
+      ...(hreflang
+        ? { alternateLocale: [locale === "uk" ? "en_US" : "uk_UA"] }
+        : {}),
       url,
       siteName: SITE_NAME,
       title: displayTitle,

@@ -5,6 +5,7 @@ import ProjectsGrid from "@/components/home/ProjectsGrid";
 import ServicesList from "@/components/home/ServicesList";
 import SplitDescription from "@/components/home/SplitDescription";
 import TestimonialsSticky from "@/components/home/TestimonialsSticky";
+import UkraineLocalTeaser from "@/components/home/UkraineLocalTeaser";
 import { pageMetadata } from "@/i18n/metadata";
 import { Metadata } from "next";
 import { Locale } from "next-intl";
@@ -33,6 +34,7 @@ export default async function HomePage({ params }: Props) {
       <Hero />
       <SplitDescription />
       <ServicesList />
+      <UkraineLocalTeaser />
       <div id="works">
         <ProjectsGrid />
       </div>

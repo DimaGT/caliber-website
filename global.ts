@@ -5,6 +5,7 @@ import common from "@/messages/en/common.json";
 import contact from "@/messages/en/contact.json";
 import faq from "@/messages/en/faq.json";
 import home from "@/messages/en/home.json";
+import localIvano from "@/messages/en/localIvano.json";
 import notFound from "@/messages/en/notFound.json";
 import project from "@/messages/en/project.json";
 import services from "@/messages/en/services.json";
@@ -24,6 +25,7 @@ declare module "next-intl" {
       works: typeof works;
       project: typeof project;
       blog: typeof blog;
+      localIvano: typeof localIvano;
     };
   }
 }
