@@ -17,8 +17,11 @@ import CaliberSectionTitle from "@/components/branding/CaliberSectionTitle";
 import ProjectGridCard from "@/components/projects/ProjectGridCard";
 import { getAllWorks, getFeaturedWorks } from "@/data/works-projects";
 import { Link } from "@/i18n/navigation";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
+
+const GEO_TAG_KEYS = ["ivano", "online", "ukraine", "remote"] as const;
 
 const SERVICE_ITEMS = [
   {
@@ -222,13 +225,19 @@ export default function IvanoFrankivskLanding() {
                     </Link>
                   ))}
                 </div>
-                <CommonScrollAnimated
-                  as="p"
-                  className="t-bold t-large anim-uni-in-up caliber-local-ivano__connector"
-                  animation="inUp"
-                >
-                  {t("services.connector")}
-                </CommonScrollAnimated>
+                <div className="container-fluid p-0">
+                  <div className="row g-0">
+                    <div className="col-12 mxd-grid-item">
+                      <CommonScrollAnimated
+                        as="p"
+                        className="t-bold t-large anim-uni-in-up caliber-local-ivano__connector"
+                        animation="inUp"
+                      >
+                        {t("services.connector")}
+                      </CommonScrollAnimated>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <PinnedSection.Trigger />
@@ -440,40 +449,91 @@ export default function IvanoFrankivskLanding() {
                 }
               />
               <div className="mxd-block">
-                <div className="container-fluid p-0">
-                  <div className="row g-0">
-                    <div className="col-12 col-xl-8 mxd-grid-item">
-                      <CommonAnimatedText
-                        as="p"
-                        className="t-bold t-large mxd-split-lines"
-                        animation="splitLines"
-                      >
-                        {t("geo.text")}
-                      </CommonAnimatedText>
-                      <CommonScrollAnimated
-                        as="div"
-                        className="anim-uni-in-up caliber-local-ivano__geo-cta"
-                        animation="inUp"
-                      >
-                        <Link
-                          className="btn btn-default-icon btn-default-accent slide-right"
-                          href="/contact"
-                        >
-                          <TextScramble className="btn-caption mxd-scramble">
-                            {t("hero.ctaPrimary")}
-                          </TextScramble>
-                          <i className="btn-icon">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              version="1.1"
-                              viewBox="0 0 18 18"
-                              aria-hidden
+                <div className="mxd-split-descr">
+                  <div className="container-fluid p-0">
+                    <div className="row g-0">
+                      <div className="col-12 col-lg-7 mxd-grid-item">
+                        <div className="mxd-split-descr__wrap">
+                          <div className="mxd-split-descr__content">
+                            <CommonAnimatedText
+                              as="p"
+                              className="t-bold t-large mxd-split-lines"
+                              animation="splitLines"
                             >
-                              <path d="M10.8,0v3.6h-3.6V0h3.6ZM14.4,10.8h3.6v-3.6h-3.6v-3.6h-3.6v3.6H0v3.6h10.8v3.6h3.6v-3.6ZM10.8,14.4h-3.6v3.6h3.6v-3.6Z" />
-                            </svg>
-                          </i>
-                        </Link>
-                      </CommonScrollAnimated>
+                              {t("geo.text1")}
+                            </CommonAnimatedText>
+                            <CommonAnimatedText
+                              as="p"
+                              className="t-bold t-large mxd-split-lines"
+                              animation="splitLines"
+                            >
+                              {t("geo.text2")}
+                            </CommonAnimatedText>
+                          </div>
+                          <div className="mxd-split-descr__tags">
+                            <div className="caliber-split-descr__tags-row">
+                              <CommonScrollAnimated
+                                className="caliber-split-descr__tag-mark anim-uni-in-up"
+                                as="div"
+                                animation="inUp"
+                              >
+                                <CaliberBrandMark
+                                  variant="double-rectangle"
+                                  size={36}
+                                />
+                              </CommonScrollAnimated>
+                              <div className="caliber-split-descr__tag-list">
+                                {GEO_TAG_KEYS.map((key) => (
+                                  <CommonScrollAnimated
+                                    key={key}
+                                    className="tag meta-tag tag-m anim-uni-in-up"
+                                    as="span"
+                                    animation="inUp"
+                                  >
+                                    <TextScramble className="mxd-scramble">
+                                      {t(`geo.tags.${key}`)}
+                                    </TextScramble>
+                                  </CommonScrollAnimated>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                          <CommonScrollAnimated
+                            as="div"
+                            className="anim-uni-in-up caliber-local-ivano__geo-cta"
+                            animation="inUp"
+                          >
+                            <Link
+                              className="btn btn-default-icon btn-default-accent slide-right"
+                              href="/contact"
+                            >
+                              <TextScramble className="btn-caption mxd-scramble">
+                                {t("hero.ctaPrimary")}
+                              </TextScramble>
+                              <i className="btn-icon">
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  version="1.1"
+                                  viewBox="0 0 18 18"
+                                  aria-hidden
+                                >
+                                  <path d="M10.8,0v3.6h-3.6V0h3.6ZM14.4,10.8h3.6v-3.6h-3.6v-3.6h-3.6v3.6H0v3.6h10.8v3.6h3.6v-3.6ZM10.8,14.4h-3.6v3.6h3.6v-3.6Z" />
+                                </svg>
+                              </i>
+                            </Link>
+                          </CommonScrollAnimated>
+                        </div>
+                      </div>
+                      <div className="col-12 col-lg-5 mxd-grid-item">
+                        <div className="mxd-split-descr__image caliber-split-descr__image caliber-local-ivano__geo-media">
+                          <Image
+                            src="/img/avatars/AVATAR_3.png"
+                            width={800}
+                            height={800}
+                            alt={t("geo.imageAlt")}
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>

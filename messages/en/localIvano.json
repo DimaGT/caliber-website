@@ -67,7 +67,15 @@
     "titleLine1": "From Ivano-Frankivsk —",
     "titleLine2": "across Ukraine",
     "cursor": "Geography",
-    "text": ""
+    "text1": "",
+    "text2": "",
+    "imageAlt": "Caliber Systems",
+    "tags": {
+      "ivano": "Ivano-Frankivsk",
+      "online": "Online",
+      "ukraine": "Ukraine",
+      "remote": "Remote"
+    }
   },
   "homeTeaser": {
     "number": "UA/01",

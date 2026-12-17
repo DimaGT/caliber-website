@@ -16,6 +16,7 @@ export default function BlogPreview() {
     <>
       <PinnedSection
         blurSection
+        pinOnScroll={false}
         className="mxd-section padding-top-number padding-bottom-preview mxd-pinned-scroll-surface mxd-pinned-scroll-surface--5"
       >
         <PinnedSection.Inner>

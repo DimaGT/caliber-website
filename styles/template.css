@@ -1762,8 +1762,37 @@ html[color-scheme="dark"] .menu-logo .caliber-logo--menu-white {
   max-width: 64rem;
 }
 
+@media only screen and (max-width: 767px) {
+  .caliber-local-ivano__connector {
+    margin-top: 2.4rem;
+  }
+}
+
 .caliber-local-ivano__geo-cta {
   margin-top: 2.4rem;
+}
+
+.caliber-local-ivano__geo-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.caliber-local-ivano__geo-media img {
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+  object-fit: contain;
+}
+
+@media only screen and (max-width: 991px) {
+  .caliber-local-ivano__geo-media {
+    margin-top: 3.2rem;
+  }
+
+  .caliber-local-ivano__geo-media img {
+    max-width: 28rem;
+  }
 }
 
 .caliber-service-detail__actions + .caliber-service-detail__tags {

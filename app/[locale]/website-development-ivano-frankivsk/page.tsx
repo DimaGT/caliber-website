@@ -34,7 +34,7 @@ export default async function IvanoFrankivskPage({ params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <div className="mxd-page-content inner-page-content">
+    <div className="caliber-home">
       <IvanoFrankivskLanding />
       <BlogPreview />
       <CTA />
