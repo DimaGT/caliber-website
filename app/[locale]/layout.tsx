@@ -1,4 +1,7 @@
 import "@/styles/template.css";
+import GoogleTagManager, {
+  GoogleTagManagerNoscript,
+} from "@/components/analytics/GoogleTagManager";
 import Header1 from "@/components/headers/Header1";
 import Footer2 from "@/components/footers/Footer2";
 import TemplateRuntimeProvider from "@/components/common/TemplateRuntimeProvider";
@@ -136,6 +139,8 @@ export default async function RootLayout({ children, params }: Props) {
           } as React.CSSProperties
         }
       >
+        <GoogleTagManagerNoscript />
+        <GoogleTagManager />
         <NextIntlClientProvider>
           <TemplateRuntimeProvider>
             <Header1 />
