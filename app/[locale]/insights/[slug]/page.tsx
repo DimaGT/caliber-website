@@ -22,16 +22,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = getInsightBySlug(slug);
   if (!post) return {};
+  const metaTitle = pickLocalized(post.metaTitle ?? post.title, locale);
   return pageMetadata({
     href: `/insights/${slug}`,
     locale,
-    title: pickLocalized(post.title, locale),
-    description: pickLocalized(post.excerpt, locale),
+    title: metaTitle,
+    description: pickLocalized(post.metaDescription ?? post.excerpt, locale),
     keywords: pickLocalized(post.tags, locale).join(", "),
     image: post.image,
     type: "article",
     publishedTime: post.date,
     authors: [insightAuthor.name],
+    absoluteTitle: Boolean(post.metaTitle),
   });
 }
 

@@ -266,6 +266,7 @@
     "respond": {
       "title": "Have a project in mind?",
       "note": "Leave your name and a way to reach you. We will get back with a clear next step.",
+      "servicesLink": "Our services",
       "successMessage": "Thanks — we will get back to you shortly.",
       "errorGeneric": "Something went wrong. Please try again in a moment.",
       "errorNetwork": "Request failed. Check your connection and try again.",

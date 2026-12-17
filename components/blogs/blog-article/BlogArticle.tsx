@@ -8,6 +8,7 @@ import CommonLoadAnimation, {
 } from "@/components/animations/CommonLoadAnimation";
 import TextScramble from "@/components/animations/TextScramble";
 import ArticleContactForm from "@/components/blogs/blog-article/ArticleContactForm";
+import InsightRichText from "@/components/blogs/blog-article/InsightRichText";
 import SmoothAnchorLink from "@/components/common/SmoothAnchorLink";
 import {
   formatInsightDate,
@@ -28,7 +29,12 @@ export default function BlogArticle({ post }: { post: InsightPost }) {
   const title = pickLocalized(post.title, locale);
   const tags = pickLocalized(post.tags, locale);
   const excerpt = pickLocalized(post.excerpt, locale);
+  const lead = post.lead ? pickLocalized(post.lead, locale) : null;
   const { prev, next } = getAdjacentInsights(post.slug);
+  const ctaTitle = post.cta?.title
+    ? pickLocalized(post.cta.title, locale)
+    : undefined;
+  const ctaNote = post.cta ? pickLocalized(post.cta.note, locale) : undefined;
 
   return (
     <CommonLoadAnimation>
@@ -112,7 +118,14 @@ export default function BlogArticle({ post }: { post: InsightPost }) {
                   </CommonLoadItem>
                   <div className="mxd-article__content">
                     <div className="mxd-article__block">
-                      <p className="mxd-article__excerpt">{excerpt}</p>
+                      <p className="mxd-article__excerpt">
+                        <InsightRichText text={excerpt} />
+                      </p>
+                      {lead ? (
+                        <p className="mxd-article__normal mxd-article__lead">
+                          <InsightRichText text={lead} />
+                        </p>
+                      ) : null}
                     </div>
                     <div className="mxd-article__block block-table-of-contents">
                       <p className="table-of-contents__title">
@@ -148,24 +161,53 @@ export default function BlogArticle({ post }: { post: InsightPost }) {
                           id={`chapter-${index + 1}`}
                           className="mxd-article__block"
                         >
-                          <h3>{pickLocalized(chapter.title, locale)}</h3>
+                          <h2 className="mxd-article__chapter-title">
+                            {pickLocalized(chapter.title, locale)}
+                          </h2>
                           {chapter.paragraphs.map((paragraph) => (
                             <p
                               key={paragraph.en}
                               className="mxd-article__normal"
                             >
-                              {pickLocalized(paragraph, locale)}
+                              <InsightRichText
+                                text={pickLocalized(paragraph, locale)}
+                              />
                             </p>
                           ))}
                           {chapter.list ? (
                             <ul>
                               {chapter.list.map((item) => (
                                 <li key={item.en}>
-                                  {pickLocalized(item, locale)}
+                                  <InsightRichText
+                                    text={pickLocalized(item, locale)}
+                                  />
                                 </li>
                               ))}
                             </ul>
                           ) : null}
+                          {chapter.paragraphsAfterList?.map((paragraph) => (
+                            <p
+                              key={paragraph.en}
+                              className="mxd-article__normal"
+                            >
+                              <InsightRichText
+                                text={pickLocalized(paragraph, locale)}
+                              />
+                            </p>
+                          ))}
+                          {chapter.faq?.map((item) => (
+                            <div
+                              key={item.question.en}
+                              className="mxd-article__faq-item"
+                            >
+                              <h3>{pickLocalized(item.question, locale)}</h3>
+                              <p className="mxd-article__normal">
+                                <InsightRichText
+                                  text={pickLocalized(item.answer, locale)}
+                                />
+                              </p>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     ))}
@@ -285,7 +327,32 @@ export default function BlogArticle({ post }: { post: InsightPost }) {
                     </div>
                   </div>
                 </div>
-                <ArticleContactForm />
+                {post.cta ? (
+                  <div className="mxd-article__block caliber-insight-cta">
+                    <p className="mxd-article__normal t-bold t-large">
+                      <InsightRichText text={ctaNote ?? ""} />
+                    </p>
+                    <div className="caliber-insight-cta__actions">
+                      <Link
+                        className="btn btn-line btn-line-default caliber-signal-btn"
+                        href="/contact"
+                      >
+                        <TextScramble className="btn-caption mxd-scramble">
+                          {t("article.respond.form.submit")}
+                        </TextScramble>
+                      </Link>
+                      <Link
+                        className="btn btn-line btn-line-default"
+                        href="/services"
+                      >
+                        <TextScramble className="btn-caption mxd-scramble">
+                          {t("article.respond.servicesLink")}
+                        </TextScramble>
+                      </Link>
+                    </div>
+                  </div>
+                ) : null}
+                <ArticleContactForm title={ctaTitle} note={ctaNote} />
               </div>
             </div>
           </div>

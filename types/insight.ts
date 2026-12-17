@@ -1,9 +1,18 @@
 import type { LocalizedList, LocalizedText } from "@/types/project";
 
+export type InsightFaqItem = {
+  question: LocalizedText;
+  answer: LocalizedText;
+};
+
 export type InsightChapter = {
   title: LocalizedText;
   paragraphs: LocalizedText[];
   list?: LocalizedText[];
+  /** Extra body copy rendered after an optional list. */
+  paragraphsAfterList?: LocalizedText[];
+  /** When set, rendered as Q&A under the chapter heading (no FAQ JSON-LD yet). */
+  faq?: InsightFaqItem[];
 };
 
 export type InsightPost = {
@@ -15,8 +24,21 @@ export type InsightPost = {
   imageHeight: number;
   /** Cover video. Paused by default; plays on hover. */
   video?: string;
+  /** Visible H1 */
   title: LocalizedText;
+  /** Optional document/OG title when it should differ from H1 */
+  metaTitle?: LocalizedText;
+  /** Card / listing blurb */
   excerpt: LocalizedText;
+  /** Optional meta description when it should differ from excerpt */
+  metaDescription?: LocalizedText;
+  /** Optional lead under H1 (falls back to excerpt) */
+  lead?: LocalizedText;
+  /** Optional contact CTA copy at the end of the article */
+  cta?: {
+    title?: LocalizedText;
+    note: LocalizedText;
+  };
   tags: LocalizedList;
   quote: {
     text: LocalizedText;

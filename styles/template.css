@@ -1575,6 +1575,44 @@ html[color-scheme="dark"] .menu-logo .caliber-logo--menu-white {
   }
 }
 
+/* Insight article chapters use H2; keep visual weight close to former H3 */
+.mxd-article__content .mxd-article__chapter-title {
+  font: normal 700 2.8rem/1.2 var(--_font-default);
+  margin-bottom: 1.6rem;
+}
+
+.mxd-article__faq-item + .mxd-article__faq-item {
+  margin-top: 2.4rem;
+}
+
+.mxd-article__lead {
+  margin-top: 1.6rem;
+}
+
+.caliber-insight-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 2.4rem;
+}
+
+.caliber-insight-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+}
+
+.mxd-article__faq-item h3 {
+  margin-bottom: 0.8rem;
+}
+
+.mxd-article__normal a,
+.mxd-article__excerpt a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* Services overview → detail CTA */
 .services-card__bottom .services-card__descr {
   margin-bottom: 1.6rem;

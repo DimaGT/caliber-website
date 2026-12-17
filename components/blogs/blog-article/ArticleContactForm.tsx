@@ -6,10 +6,20 @@ import TextScramble from "@/components/animations/TextScramble";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
-export default function ArticleContactForm() {
+type ArticleContactFormProps = {
+  title?: string;
+  note?: string;
+};
+
+export default function ArticleContactForm({
+  title,
+  note,
+}: ArticleContactFormProps) {
   const t = useTranslations("blog.article.respond");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [feedback, setFeedback] = useState("");
+  const heading = title ?? t("title");
+  const body = note ?? t("note");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,8 +70,8 @@ export default function ArticleContactForm() {
   return (
     <div className="mxd-article-comments">
       <div className="mxd-article-comments__respond">
-        <h3>{t("title")}</h3>
-        <p className="mxd-article__normal">{t("note")}</p>
+        <h3>{heading}</h3>
+        <p className="mxd-article__normal">{body}</p>
         {status === "success" ? (
           <p className="reply__text" role="status">
             {feedback}

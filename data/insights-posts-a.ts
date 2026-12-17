@@ -6,19 +6,37 @@ const T = (en: string[], uk: string[]) => ({ en, uk });
 export const insightPosts: InsightPost[] = [
   {
     slug: "how-to-choose-a-custom-software-partner",
-    date: "2026-03-12",
-    readMinutes: 8,
+    date: "2026-12-17",
+    readMinutes: 9,
     image: "/img/blog/leaf.webp",
     imageWidth: 1170,
     imageHeight: 800,
     title: L(
-      "How to Choose a Custom Software Partner in 2026",
+      "How to Choose a Custom Software Development Partner in 2026",
       "Як обрати партнера з кастомної розробки у 2026",
+    ),
+    metaTitle: L(
+      "How to Choose a Custom Software Development Partner (2026)",
+      "Як обрати партнера з кастомної розробки (2026)",
     ),
     excerpt: L(
       "Price is the worst first filter. Here is what founders should check before signing with a development partner.",
       "Ціна — найгірший перший фільтр. На що дивитись фаундеру, перш ніж підписувати контракт із командою розробки.",
     ),
+    metaDescription: L(
+      "Choosing a software development partner? Check how they run discovery, how they deliver, and why price should come last.",
+      "Обираєте партнера з розробки? Перевірте discovery, поставку і чому ціну варто дивитись останньою.",
+    ),
+    lead: L(
+      "How do you choose a custom software partner, or select a vendor for custom software development? Start with the problem, not the stack. Then check how the team runs discovery, how they deliver after kickoff, and who stays after launch. Compare price last, and only on the same slice of work. Below is what to check before you sign.",
+      "Як обрати custom software partner або select a vendor for custom software development? Почніть з проблеми, не зі стеку. Далі перевірте, як команда веде discovery, як постачає після старту і хто лишається після запуску. Ціну порівнюйте останньою — і лише на одному зрізі роботи. Нижче — що перевірити перед підписанням.",
+    ),
+    cta: {
+      note: L(
+        "Comparing development partners and want a second opinion? Send us your brief, and we will tell you what a realistic discovery phase looks like and what to ask any vendor before you commit.",
+        "Порівнюєте підрядників і хочете другу думку? Надішліть бриф — скажемо, як виглядає реалістичний discovery і що запитати будь-якого vendor перед рішенням.",
+      ),
+    },
     tags: T(
       ["Software", "Agency", "Founders"],
       ["Софт", "Агенція", "Фаундери"],
@@ -32,11 +50,14 @@ export const insightPosts: InsightPost[] = [
     },
     chapters: [
       {
-        title: L("Start with the problem, not the stack", "Починайте з проблеми, не зі стеку"),
+        title: L(
+          "Start with the problem, not the stack",
+          "Починайте з проблеми, не зі стеку",
+        ),
         paragraphs: [
           L(
-            "Most RFPs open with a list of technologies. That is backwards. A partner should first prove they understand the business constraint: time to revenue, compliance, a messy legacy system, or a market that will not wait. If they jump to React, Flutter, or an AI layer before they can restate your problem in plain language, keep looking.",
-            "Більшість брифів починаються зі списку технологій. Це навпаки. Партнер спершу має показати, що розуміє бізнес-обмеження: час до виручки, комплаєнс, застарілу систему чи ринок, який не чекає. Якщо одразу стрибають у React, Flutter чи шар AI, не переказавши задачу простими словами — шукайте далі.",
+            "Most RFPs open with a list of technologies. That is backwards. A partner should first prove they understand the business constraint: time to revenue, compliance, a messy legacy system, or a market that will not wait. If a bespoke (custom) software vendor jumps to React, Flutter, or an AI layer before they can restate your problem in plain language, keep looking.",
+            "Більшість брифів починаються зі списку технологій. Це навпаки. Партнер спершу має показати, що розуміє бізнес-обмеження: час до виручки, комплаєнс, застарілу систему чи ринок, який не чекає. Якщо bespoke (custom) software vendor одразу стрибає в React, Flutter чи шар AI, не переказавши задачу простими словами — шукайте далі.",
           ),
           L(
             "Ask them to describe a similar product they shipped, including what they would not do again. Specifics beat a polished case-study deck. You want a team that has already paid the tuition on a problem close to yours.",
@@ -45,55 +66,168 @@ export const insightPosts: InsightPost[] = [
         ],
       },
       {
-        title: L("Look at how they run discovery", "Дивіться, як вони ведуть discovery"),
+        title: L(
+          "How to evaluate a software partner's discovery process",
+          "Як оцінити discovery-процес партнера з розробки",
+        ),
         paragraphs: [
           L(
-            "A serious partner will not quote a full build from a one-page brief. They will want a short discovery: users, constraints, success metrics, and a cut of the first release. That is not upselling. That is how you avoid building a six-month roadmap for a two-month window.",
-            "Серйозний партнер не оцінить увесь продукт з односторінкового брифу. Він запропонує короткий discovery: користувачі, обмеження, метрики успіху і зріз першого релізу. Це не апсейл. Так ви не будуєте піврічний роадмап під двомісячне вікно.",
+            "A serious partner will not quote a full build from a one-page brief. They will want a short discovery: users, constraints, success metrics, and a cut of the first release. That is not upselling. That is how you avoid building a six-month roadmap for a two-month window. For a sense of [what a first release should cost](/insights/how-much-does-it-cost-to-build-an-mvp), start from that same scoped slice — not from a fantasy full-product number.",
+            "Серйозний партнер не оцінить увесь продукт з односторінкового брифу. Він запропонує короткий discovery: користувачі, обмеження, метрики успіху і зріз першого релізу. Це не апсейл. Так ви не будуєте піврічний роадмап під двомісячне вікно. Щоб зрозуміти [what a first release should cost](/insights/how-much-does-it-cost-to-build-an-mvp), виходьте з того самого зрізу — не з фантазійної суми «за весь продукт».",
           ),
         ],
         list: [
-          L("Who owns product decisions week to week?", "Хто приймає продуктові рішення щотижня?"),
-          L("How are scope changes written down and priced?", "Як фіксують і оцінюють зміну скоупу?"),
-          L("What does the first demo actually include?", "Що реально входить у перше демо?"),
-        ],
-      },
-      {
-        title: L("Check delivery, not just design", "Перевіряйте поставку, не лише дизайн"),
-        paragraphs: [
           L(
-            "Ask for a walkthrough of their process after kickoff: branching, reviews, staging, QA, and how production incidents are handled. If the answer is “we are agile” with no cadence, you are buying a vibe, not a system. Also ask who stays after launch. A partner that disappears at go-live leaves you with a product you cannot operate.",
-            "Попросіть пройти процес після старту: гілки, рев’ю, стейджинг, QA і як закривають інциденти в проді. Якщо відповідь «ми agile» без ритму — ви купуєте атмосферу, не систему. Запитайте, хто лишається після запуску. Партнер, який зникає в день релізу, лишає продукт, яким ви не можете керувати.",
+            "Who owns product decisions week to week?",
+            "Хто приймає продуктові рішення щотижня?",
+          ),
+          L(
+            "How are scope changes written down and priced?",
+            "Як фіксують і оцінюють зміну скоупу?",
+          ),
+          L(
+            "What does the first demo actually include?",
+            "Що реально входить у перше демо?",
           ),
         ],
       },
       {
-        title: L("Price last, structure first", "Ціну — наостанок, структуру — спочатку"),
+        title: L(
+          "Check delivery, not just design",
+          "Перевіряйте поставку, не лише дизайн",
+        ),
         paragraphs: [
           L(
-            "Compare two or three partners on the same slice of work, not on a fantasy full-product number. Look at communication, senior involvement, and what is excluded. The right partner is the one who can say no to a feature that will delay revenue — and explain why in one paragraph.",
-            "Порівнюйте двох-трьох партнерів на одному зрізі роботи, а не на фантазійній сумі «за весь продукт». Дивіться на комунікацію, участь сеньйорів і що виключено з оцінки. Правильний партнер — той, хто вміє сказати «ні» фічі, яка відкладе виручку, і пояснити це одним абзацом.",
+            "Ask for a walkthrough of their process after kickoff: branching, reviews, staging, QA, and how production incidents are handled. If the answer is “we are agile” with no cadence, you are buying a vibe, not a system. Also ask who stays after launch. A partner that disappears at go-live leaves you with a product you cannot operate. A clear brief helps here too — see [how to brief a dev team](/insights/how-to-brief-a-dev-team).",
+            "Попросіть пройти процес після старту: гілки, рев’ю, стейджинг, QA і як закривають інциденти в проді. Якщо відповідь «ми agile» без ритму — ви купуєте атмосферу, не систему. Запитайте, хто лишається після запуску. Партнер, який зникає в день релізу, лишає продукт, яким ви не можете керувати. Чіткий бриф теж допомагає — дивіться [how to brief a dev team](/insights/how-to-brief-a-dev-team).",
           ),
+        ],
+      },
+      {
+        title: L("Before you sign, ask:", "Перед підписанням запитайте:"),
+        paragraphs: [],
+        list: [
+          L(
+            "Can they restate your problem in plain language before proposing technology?",
+            "Чи можуть переказати вашу задачу простою мовою до пропозиції технологій?",
+          ),
+          L(
+            "Can they describe a similar product they shipped, and what they would not do again?",
+            "Чи можуть описати схожий продукт, який уже випустили, і що більше не повторили б?",
+          ),
+          L(
+            "Who owns product decisions week to week?",
+            "Хто приймає продуктові рішення щотижня?",
+          ),
+          L(
+            "How are scope changes written down and priced?",
+            "Як фіксують і оцінюють зміну скоупу?",
+          ),
+          L(
+            "What does the first demo include?",
+            "Що входить у перше демо?",
+          ),
+          L(
+            "How do they handle branching, reviews, staging, QA, and production incidents?",
+            "Як ведуть гілки, рев’ю, стейджинг, QA та інциденти в проді?",
+          ),
+          L("Who stays after launch?", "Хто лишається після запуску?"),
+        ],
+      },
+      {
+        title: L(
+          "Price last, structure first: how to compare vendors",
+          "Ціну — наостанок, структуру — спочатку: як порівнювати vendors",
+        ),
+        paragraphs: [
+          L(
+            "Compare two or three partners on the same slice of work, not on a fantasy full-product number. Look at communication, senior involvement, and what is excluded. The right partner is the one who can say no to a feature that will delay revenue — and explain why in one paragraph. If you are still weighing [agency vs in-house team](/insights/hiring-an-agency-vs-building-an-in-house-team), run the same structured comparison. And if part of the stack should not be custom at all, revisit [build vs buy](/insights/build-vs-buy-when-custom-software-pays-off) before you sign a build.",
+            "Порівнюйте двох-трьох партнерів на одному зрізі роботи, а не на фантазійній сумі «за весь продукт». Дивіться на комунікацію, участь сеньйорів і що виключено з оцінки. Правильний партнер — той, хто вміє сказати «ні» фічі, яка відкладе виручку, і пояснити це одним абзацом. Якщо ще вагаєтесь між [agency vs in-house team](/insights/hiring-an-agency-vs-building-an-in-house-team) — застосовуйте той самий структурований порівняльний підхід. А якщо частину стеку взагалі не варто робити кастомно — поверніться до [build vs buy](/insights/build-vs-buy-when-custom-software-pays-off) до підписання білду.",
+          ),
+        ],
+      },
+      {
+        title: L("FAQ", "FAQ"),
+        paragraphs: [],
+        faq: [
+          {
+            question: L(
+              "How do I choose a custom software development partner?",
+              "Як обрати партнера з кастомної розробки?",
+            ),
+            answer: L(
+              "Start with whether they understand your business problem, then check discovery, delivery process, and post-launch support. Compare price last.",
+              "Почніть з того, чи розуміють вони бізнес-проблему, далі перевірте discovery, процес поставки і підтримку після запуску. Ціну порівнюйте останньою.",
+            ),
+          },
+          {
+            question: L(
+              "What should a software vendor's discovery include?",
+              "Що має входити в discovery у software vendor?",
+            ),
+            answer: L(
+              "Users, constraints, success metrics, and a defined first release. A serious partner will not quote a full build from a one-page brief.",
+              "Користувачі, обмеження, метрики успіху і визначений перший реліз. Серйозний партнер не оцінить увесь білд з односторінкового брифу.",
+            ),
+          },
+          {
+            question: L(
+              "What questions should I ask a software development company?",
+              "Які питання ставити software development company?",
+            ),
+            answer: L(
+              "Who owns product decisions, how scope changes are priced, what the first demo includes, and who stays after launch.",
+              "Хто володіє продуктовими рішеннями, як оцінюють зміну скоупу, що входить у перше демо і хто лишається після запуску.",
+            ),
+          },
+          {
+            question: L(
+              "Should price be the first filter?",
+              "Чи має ціна бути першим фільтром?",
+            ),
+            answer: L(
+              "No. Compare two or three partners on the same slice of work, and look at communication, senior involvement, and what is excluded.",
+              "Ні. Порівнюйте двох-трьох партнерів на одному зрізі роботи й дивіться на комунікацію, участь сеньйорів і що виключено.",
+            ),
+          },
         ],
       },
     ],
   },
   {
     slug: "how-much-does-it-cost-to-build-an-mvp",
-    date: "2026-01-20",
-    readMinutes: 7,
+    date: "2026-12-17",
+    readMinutes: 9,
     image: "/img/blog/girl_video_img.png",
     imageWidth: 3456,
     imageHeight: 1944,
     video: "/img/blog/girl_video.mp4",
     title: L(
-      "How Much Does It Cost to Build an MVP",
-      "Скільки коштує зробити MVP",
+      "How Much Does It Cost to Build an MVP?",
+      "Скільки коштує зробити MVP?",
+    ),
+    metaTitle: L(
+      "How Much Does It Cost to Build an MVP? Budget Guide (2026)",
+      "Скільки коштує MVP? Гайд по бюджету (2026)",
     ),
     excerpt: L(
-      "An honest range for a first release — what is included, what is not, and where budgets actually go.",
-      "Чесний діапазон для першого релізу: що входить, що ні, і куди насправді йде бюджет.",
+      "How much should you spend on an MVP? See where the budget goes, realistic timelines, and how to keep your first release focused.",
+      "Скільки варто витрачати на MVP? Куди йде бюджет, реалістичні терміни і як тримати перший реліз у фокусі.",
     ),
+    metaDescription: L(
+      "How much should you spend on an MVP? See where the budget goes, realistic timelines, and how to keep your first release focused.",
+      "Скільки варто витрачати на MVP? Куди йде бюджет, реалістичні терміни і як тримати перший реліз у фокусі.",
+    ),
+    lead: L(
+      "How much should you spend on an MVP? It depends on scope, but two things hold in most cases: a focused web MVP takes months, not weeks, and engineering is the largest share of the budget. A narrow tool can reach real users in 6–10 weeks. A product with roles, payments, or regulated workflows usually needs 3–5 months. Below, we break down where an MVP budget goes and what the cost to build an MVP actually covers — without inventing a fake price tag.",
+      "Скільки варто витрачати на MVP? Залежить від скоупу, але у більшості випадків правдиві дві речі: сфокусований веб-MVP займає місяці, не тижні, а найбільша частка бюджету — інженерія. Вузький інструмент може дійти до реальних користувачів за 6–10 тижнів. Продукт з ролями, платежами чи регульованими процесами зазвичай потребує 3–5 місяців. Нижче розбираємо, куди йде MVP budget і що насправді покриває cost to build an MVP — без вигаданого прайсу.",
+    ),
+    cta: {
+      note: L(
+        "Planning an MVP and want a realistic budget before you commit? Tell us the core job your product must do, and we will outline scope, timeline, and what to leave out of v1.",
+        "Плануєте MVP і хочете реалістичний бюджет до старту? Опишіть ключову задачу продукту — окреслимо скоуп, терміни і що лишити поза v1.",
+      ),
+    },
     tags: T(["MVP", "Budget", "Product"], ["MVP", "Бюджет", "Продукт"]),
     quote: {
       text: L(
@@ -107,61 +241,146 @@ export const insightPosts: InsightPost[] = [
         title: L("What “MVP” should mean", "Що має означати MVP"),
         paragraphs: [
           L(
-            "If the first version tries to please every stakeholder, it is not an MVP. It is a compressed v1. A useful MVP has one primary user, one core job, and a way to measure whether that job got done. Everything else is a backlog, not a launch requirement.",
-            "Якщо перша версія намагається задовольнити всіх стейкхолдерів — це не MVP. Це стиснутий v1. Корисний MVP має одного основного користувача, одну ключову задачу і спосіб виміряти, чи її виконано. Решта — беклог, не вимога до запуску.",
+            "If the first version tries to please every stakeholder, it is not an MVP. It is a compressed v1. A useful MVP has one primary user, one core job, and a way to measure whether that job got done. Everything else is a backlog, not a launch requirement. Good [MVP scope and discovery](/insights/how-to-choose-a-custom-software-partner) is what keeps that definition honest before build starts.",
+            "Якщо перша версія намагається задовольнити всіх стейкхолдерів — це не MVP. Це стиснутий v1. Корисний MVP має одного основного користувача, одну ключову задачу і спосіб виміряти, чи її виконано. Решта — беклог, не вимога до запуску. Якісний [MVP scope and discovery](/insights/how-to-choose-a-custom-software-partner) тримає це визначення чесним ще до старту розробки.",
           ),
         ],
       },
       {
-        title: L("Where the money goes", "Куди йдуть гроші"),
+        title: L(
+          "How much should you spend on an MVP? Where the budget goes",
+          "Скільки витрачати на MVP? Куди йде бюджет",
+        ),
         paragraphs: [
           L(
-            "Budgets usually split across discovery, design, engineering, and a thin layer of infrastructure. Engineering takes most of it. What founders underestimate is integration work: auth, payments, email, admin, and the unglamorous glue that makes a demo feel like a product. That glue is often 30–40% of the first release.",
-            "Бюджет зазвичай ділиться між discovery, дизайном, інженерією і тонким шаром інфраструктури. Інженерія забирає більшість. Фаундери недооцінюють інтеграції: логін, платежі, пошта, адмінка і «клей», через який демо стає продуктом. Цей клей часто 30–40% першого релізу.",
+            "Budgets usually split across discovery, design, engineering, and a thin layer of infrastructure. Engineering takes most of it. What founders underestimate is integration work: auth, payments, email, admin, and the unglamorous glue that makes a demo feel like a product. That glue is often 30–40% of the first release. When [build vs buy decisions](/insights/build-vs-buy-when-custom-software-pays-off) are unclear, that glue expands fast.",
+            "Бюджет зазвичай ділиться між discovery, дизайном, інженерією і тонким шаром інфраструктури. Інженерія забирає більшість. Фаундери недооцінюють інтеграції: логін, платежі, пошта, адмінка і «клей», через який демо стає продуктом. Цей клей часто 30–40% першого релізу. Коли [build vs buy decisions](/insights/build-vs-buy-when-custom-software-pays-off) розмиті, цей клей розростається швидко.",
           ),
         ],
         list: [
           L("Discovery and scope: 10–15%", "Discovery і скоуп: 10–15%"),
           L("UI and product design: 15–25%", "UI і продакт-дизайн: 15–25%"),
           L("Engineering and QA: 50–65%", "Інженерія і QA: 50–65%"),
-          L("Infra, analytics, launch support: 5–10%", "Інфра, аналітика, підтримка запуску: 5–10%"),
-        ],
-      },
-      {
-        title: L("A practical range", "Практичний діапазон"),
-        paragraphs: [
           L(
-            "For a focused web MVP with a small team, think in months, not a one-week prototype. A narrow tool can land in 6–10 weeks. A marketplace, health workflow, or anything with roles and payments usually needs 3–5 months for something you can put in front of real users. Quotes far below that either skip QA or skip the hard parts.",
-            "Для сфокусованого веб-MVP з невеликою командою думайте місяцями, не тижневим прототипом. Вузький інструмент можна зібрати за 6–10 тижнів. Маркетплейс, health-флоу чи будь-що з ролями й платежами зазвичай потребує 3–5 місяців, щоб показати реальним користувачам. Оцінки значно нижчі або без QA, або без складних частин.",
+            "Infra, analytics, launch support: 5–10%",
+            "Інфра, аналітика, підтримка запуску: 5–10%",
           ),
         ],
       },
       {
-        title: L("How to keep the first release honest", "Як не роздути перший реліз"),
+        title: L(
+          "MVP cost and timeline: a practical range",
+          "Вартість і терміни MVP: практичний діапазон",
+        ),
         paragraphs: [
           L(
-            "Write a “not in v1” list before you write the feature list. Protect one metric: sign-ups, paid conversions, or weekly active use. If a request does not move that metric, it waits. That discipline is cheaper than any discount a vendor can offer.",
-            "Складіть список «не в v1» раніше за список фіч. Захистіть одну метрику: реєстрації, оплати чи щотижневе використання. Якщо запит її не рухає — він чекає. Ця дисципліна дешевша за будь-яку знижку вендора.",
+            "For a focused web MVP with a small team, think in months, not a one-week prototype. A narrow tool can land in 6–10 weeks. A marketplace, health workflow, or anything with roles and payments usually needs 3–5 months for something you can put in front of real users. MVP quotes far below that range either skip QA or skip the hard parts. For a deeper look at delivery speed, see [how long a web app takes](/insights/how-long-does-it-take-to-build-a-web-app).",
+            "Для сфокусованого веб-MVP з невеликою командою думайте місяцями, не тижневим прототипом. Вузький інструмент можна зібрати за 6–10 тижнів. Маркетплейс, health-флоу чи будь-що з ролями й платежами зазвичай потребує 3–5 місяців, щоб показати реальним користувачам. Оцінки MVP далеко нижче цього діапазону або без QA, або без складних частин. Глибше про швидкість доставки — у [how long a web app takes](/insights/how-long-does-it-take-to-build-a-web-app).",
           ),
+        ],
+      },
+      {
+        title: L("What drives MVP cost up", "Що піднімає вартість MVP"),
+        paragraphs: [
+          L(
+            "Cost rises when the first release quietly becomes a platform. Integrations — auth, payments, email, admin — are the most common surprise and often take 30–40% of the work. Roles and permissions multiply every screen. Payments add edge cases, refunds, and compliance. QA is not optional if real users will trust the product. Each of these is reasonable; stacking all of them into “v1” is what breaks the budget.",
+            "Вартість росте, коли перший реліз тихо стає платформою. Інтеграції — auth, платежі, пошта, адмінка — найчастіший сюрприз і часто забирають 30–40% роботи. Ролі й права розмножують кожен екран. Платежі додають крайні кейси, рефанди й комплаєнс. QA не опція, якщо продукту мають довіряти реальні користувачі. Кожен пункт окремо нормальний; зібрати все в «v1» — ось що ламає бюджет.",
+          ),
+        ],
+      },
+      {
+        title: L(
+          "How to keep your MVP budget under control",
+          "Як тримати MVP budget під контролем",
+        ),
+        paragraphs: [
+          L(
+            "Write a “not in v1” list before you write the feature list. Protect one metric: sign-ups, paid conversions, or weekly active use. If a request does not move that metric, it waits. That discipline is cheaper than any discount a vendor can offer — and it is how you protect an MVP budget and keep the cost to build an MVP honest. After launch, plan [scaling after your MVP](/insights/scaling-after-mvp-architecture-decisions) instead of rebuilding under pressure. If you want help framing the first release, see [our product development services](/services).",
+            "Складіть список «не в v1» раніше за список фіч. Захистіть одну метрику: реєстрації, оплати чи щотижневе використання. Якщо запит її не рухає — він чекає. Ця дисципліна дешевша за будь-яку знижку вендора — і саме так ви захищаєте MVP budget і тримаєте cost to build an MVP чесним. Після запуску плануйте [scaling after your MVP](/insights/scaling-after-mvp-architecture-decisions), а не переписування під тиском. Якщо потрібна допомога зі скоупом першого релізу — дивіться [our product development services](/services).",
+          ),
+        ],
+      },
+      {
+        title: L("FAQ", "FAQ"),
+        paragraphs: [],
+        faq: [
+          {
+            question: L(
+              "How much should I spend on an MVP?",
+              "Скільки варто витрачати на MVP?",
+            ),
+            answer: L(
+              "Spend what lets you test one core job for one primary user. Budgets split roughly into discovery (10–15%), design (15–25%), engineering and QA (50–65%), and infrastructure, analytics and launch (5–10%).",
+              "Витрачайте стільки, щоб перевірити одну ключову задачу для одного основного користувача. Бюджет орієнтовно ділиться на discovery (10–15%), дизайн (15–25%), інженерію і QA (50–65%) та інфраструктуру, аналітику й запуск (5–10%).",
+            ),
+          },
+          {
+            question: L(
+              "How long does it take to build an MVP?",
+              "Скільки часу займає зробити MVP?",
+            ),
+            answer: L(
+              "A narrow web tool can take 6–10 weeks. Products with roles, payments, or complex workflows usually need 3–5 months.",
+              "Вузький веб-інструмент може зайняти 6–10 тижнів. Продукти з ролями, платежами чи складними процесами зазвичай потребують 3–5 місяців.",
+            ),
+          },
+          {
+            question: L(
+              "What is the most underestimated MVP cost?",
+              "Яку статтю витрат на MVP найчастіше недооцінюють?",
+            ),
+            answer: L(
+              "Integration work: auth, payments, email, admin, and the glue that turns a demo into a product. It is often 30–40% of the first release.",
+              "Інтеграції: auth, платежі, пошта, адмінка і «клей», що перетворює демо на продукт. Часто це 30–40% першого релізу.",
+            ),
+          },
+          {
+            question: L(
+              "Why are some MVP quotes much cheaper?",
+              "Чому деякі оцінки MVP набагато дешевші?",
+            ),
+            answer: L(
+              "Quotes far below realistic ranges usually skip QA or the hard parts of the product.",
+              "Оцінки далеко нижче реалістичного діапазону зазвичай без QA або без складних частин продукту.",
+            ),
+          },
         ],
       },
     ],
   },
   {
     slug: "build-vs-buy-when-custom-software-pays-off",
-    date: "2025-10-08",
-    readMinutes: 7,
+    date: "2026-12-17",
+    readMinutes: 8,
     image: "/img/blog/multicolor_glASS.webp",
     imageWidth: 1200,
     imageHeight: 800,
     title: L(
-      "Build vs Buy: When Custom Software Pays Off",
-      "Build vs Buy: коли кастомний софт окупається",
+      "Build vs Buy Software: When Custom Software Pays Off",
+      "Build vs Buy Software: коли кастомний софт окупається",
+    ),
+    metaTitle: L(
+      "Build vs Buy Software: When Custom Development Pays Off",
+      "Build vs Buy Software: коли кастомна розробка окупається",
     ),
     excerpt: L(
       "SaaS is faster until it is not. A simple test for when a custom product becomes the cheaper path.",
       "SaaS швидший — до певної межі. Простий тест, коли власний продукт стає дешевшим шляхом.",
     ),
+    metaDescription: L(
+      "Should you build or buy software? Use a simple decision test to see when custom software becomes cheaper than stitching SaaS tools together.",
+      "Build or buy? Простий тест, коли кастомний софт стає дешевшим за зшиті докупи SaaS-інструменти.",
+    ),
+    lead: L(
+      "Should you build or buy software? Buy what is a commodity, build what differentiates you. Custom software usually pays off when your workflow is the product, when stitched-together SaaS tools need a person to maintain them, or when your data must live in one place for reporting, compliance, or AI. Below is a simple test to decide, and why a hybrid approach is usually the answer.",
+      "Should you build or buy software? Купуйте commodity, будуйте те, що вас відрізняє. Кастомний софт зазвичай окупається, коли процес і є продуктом, коли зшиті SaaS потребують людини на підтримку інтеграцій, або коли дані мають жити в одному місці для звітності, комплаєнсу чи AI. Нижче — простий тест і чому відповідь найчастіше гібридна.",
+    ),
+    cta: {
+      note: L(
+        "Not sure which parts of your stack to build and which to buy? Describe your current tools and the workflow that hurts most, and we will tell you where custom software is worth it and where it is not.",
+        "Не впевнені, що в стеку будувати, а що купувати? Опишіть поточні інструменти і процес, який болить найбільше — скажемо, де кастом вартий грошей, а де ні.",
+      ),
+    },
     tags: T(
       ["Strategy", "SaaS", "Custom"],
       ["Стратегія", "SaaS", "Кастом"],
@@ -175,25 +394,38 @@ export const insightPosts: InsightPost[] = [
     },
     chapters: [
       {
-        title: L("Buy what does not differentiate you", "Купуйте те, що вас не відрізняє"),
+        title: L(
+          "Buy what does not differentiate you",
+          "Купуйте те, що вас не відрізняє",
+        ),
         paragraphs: [
           L(
             "Payroll, email, basic CRM, and accounting should almost never be custom. Those markets are mature, and you will not win by rebuilding them. Custom work pays off when the workflow is the product: a specific operational process, a unique data model, or a customer experience you cannot get from a template.",
             "Зарплата, пошта, базовий CRM і бухгалтерія майже ніколи не мають бути кастомними. Ці ринки зрілі, і ви не виграєте, переписуючи їх. Кастом окупається, коли процес і є продуктом: унікальний операційний флоу, своя модель даних або досвід, якого немає в шаблоні.",
           ),
-        ],
-      },
-      {
-        title: L("The hidden cost of “just one more integration”", "Прихована ціна «ще однієї інтеграції»"),
-        paragraphs: [
           L(
-            "Teams often stitch five tools together and call it a platform. Each connector is a small cost until someone leaves, an API changes, or a customer needs a flow that none of the tools own. At that point you are paying SaaS fees plus a full-time person to babysit the glue. That is usually the moment custom software becomes cheaper over 18–24 months.",
-            "Команди часто зшивають п’ять сервісів і називають це платформою. Кожен конектор коштує мало — доки хтось не звільниться, API не зміниться, або клієнту не знадобиться флоу, якого немає в жодному інструменті. Тоді ви платите за SaaS плюс людину, яка няньчить клей. Зазвичай саме тоді кастом стає дешевшим на горизонті 18–24 місяці.",
+            "The same logic applies to billing, payments, and email: use a proven tool unless the way you charge, deliver, or communicate is itself what customers pay you for.",
+            "Та сама логіка для billing, payments і email: беріть перевірений інструмент, якщо спосіб тарифікації, доставки чи комунікації не є тим, за що вам платять клієнти.",
           ),
         ],
       },
       {
-        title: L("A decision test", "Тест для рішення"),
+        title: L(
+          "The hidden cost of stitching SaaS tools together",
+          "Прихована ціна зшивання SaaS-інструментів",
+        ),
+        paragraphs: [
+          L(
+            "Teams often stitch five tools together and call it a platform. Each connector is a small cost until someone leaves, an API changes, or a customer needs a flow that none of the tools own. At that point you are paying SaaS fees plus a full-time person to babysit the glue. That is usually the moment custom software becomes cheaper over 18–24 months. If the glue work is eating the roadmap, compare [agency vs in-house](/insights/hiring-an-agency-vs-building-an-in-house-team) before you hire for connectors alone.",
+            "Команди часто зшивають п’ять сервісів і називають це платформою. Кожен конектор коштує мало — доки хтось не звільниться, API не зміниться, або клієнту не знадобиться флоу, якого немає в жодному інструменті. Тоді ви платите за SaaS плюс людину, яка няньчить клей. Зазвичай саме тоді кастом стає дешевшим на горизонті 18–24 місяці. Якщо клей з’їдає роадмап, порівняйте [agency vs in-house](/insights/hiring-an-agency-vs-building-an-in-house-team), перш ніж наймати лише під конектори.",
+          ),
+        ],
+      },
+      {
+        title: L(
+          "A build vs buy decision test",
+          "Тест build vs buy для рішення",
+        ),
         paragraphs: [
           L(
             "If two competitors can buy the same stack and look identical, you do not have an advantage. If your operators invent workarounds every week, the tool is fighting the business. If data has to live in one place for reporting, compliance, or AI features, owning the core system starts to matter.",
@@ -203,16 +435,74 @@ export const insightPosts: InsightPost[] = [
         list: [
           L("Is this workflow unique to us?", "Цей процес унікальний саме для нас?"),
           L("Will we still need this in three years?", "Чи потрібен він нам за три роки?"),
-          L("Can a vendor change pricing or kill the feature?", "Чи може вендор змінити ціну або прибрати фічу?"),
+          L(
+            "Can a vendor change pricing or kill the feature?",
+            "Чи може вендор змінити ціну або прибрати фічу?",
+          ),
+        ],
+        paragraphsAfterList: [
+          L(
+            "If you answered yes to the first question — and yes to needing this in three years or facing real vendor lock-in risk — custom software is worth pricing. If the workflow is not unique and a vendor can cover it safely, buy and revisit in a year. When you do decide to build, [choosing a custom software partner](/insights/how-to-choose-a-custom-software-partner) matters as much as the build-vs-buy call itself.",
+            "Якщо на перше питання відповідь «так» — і «так» щодо потреби за три роки або реального ризику vendor lock-in — кастом варто оцінити. Якщо процес не унікальний і вендор закриває його безпечно — купуйте й поверніться до питання за рік. Коли вирішуєте будувати, [choosing a custom software partner](/insights/how-to-choose-a-custom-software-partner) так само важливе, як і саме рішення build vs buy.",
+          ),
         ],
       },
       {
-        title: L("Hybrid is usually the answer", "Часто відповідь — гібрид"),
+        title: L(
+          "Hybrid is usually the answer: build the core, buy the edges",
+          "Часто відповідь — гібрид: ядро будувати, краї купувати",
+        ),
         paragraphs: [
           L(
-            "Build the core. Buy the edges. Use Stripe, not a homemade payments stack. Use a proven auth provider. Put your domain logic, customer data, and the screens that sell the product under your control. That mix is how most of our clients get speed without painting themselves into a corner.",
-            "Будуйте ядро. Купуйте краї. Stripe, а не самописний білінг. Перевірений auth. Доменна логіка, клієнтські дані й екрани, які продають продукт, — під вашим контролем. Саме так більшість наших клієнтів отримують швидкість і не заганяють себе в кут.",
+            "Build the core. Buy the edges. Use Stripe, not a homemade payments stack. Use a proven auth provider. Put your domain logic, customer data, and the screens that sell the product under your control. That mix is how most of our clients get speed without painting themselves into a corner. For [what it costs to build a first release](/insights/how-much-does-it-cost-to-build-an-mvp), start from scope — not from a full rewrite of every commodity tool.",
+            "Будуйте ядро. Купуйте краї. Stripe, а не самописний білінг. Перевірений auth. Доменна логіка, клієнтські дані й екрани, які продають продукт, — під вашим контролем. Саме так більшість наших клієнтів отримують швидкість і не заганяють себе в кут. Про [what it costs to build a first release](/insights/how-much-does-it-cost-to-build-an-mvp) думайте від скоупу — не від повного переписування кожного commodity-інструмента.",
           ),
+        ],
+      },
+      {
+        title: L("FAQ", "FAQ"),
+        paragraphs: [],
+        faq: [
+          {
+            question: L(
+              "When is custom software cheaper than SaaS?",
+              "Коли кастомний софт дешевший за SaaS?",
+            ),
+            answer: L(
+              "Often after 18–24 months, when you are paying SaaS fees plus a person to maintain the integrations between several tools.",
+              "Часто через 18–24 місяці, коли ви платите за SaaS плюс людину, яка підтримує інтеграції між кількома інструментами.",
+            ),
+          },
+          {
+            question: L(
+              "What should a company never build itself?",
+              "Що компанії майже ніколи не варто будувати самій?",
+            ),
+            answer: L(
+              "Commodity tools like payroll, email, basic CRM, and accounting. These markets are mature and rebuilding them rarely creates an advantage.",
+              "Commodity-інструменти на кшталт payroll, email, базового CRM і бухгалтерії. Ці ринки зрілі, і їхня перебудова майже ніколи не дає переваги.",
+            ),
+          },
+          {
+            question: L(
+              "What is a hybrid approach to build vs buy?",
+              "Що таке гібридний підхід до build vs buy?",
+            ),
+            answer: L(
+              "Build the core: domain logic, customer data, and the screens that sell the product. Buy the edges, such as payments (Stripe) and authentication.",
+              "Будуйте ядро: доменну логіку, клієнтські дані й екрани, які продають продукт. Купуйте краї — наприклад, платежі (Stripe) і authentication.",
+            ),
+          },
+          {
+            question: L(
+              "How do I know if a workflow is unique to my business?",
+              "Як зрозуміти, що процес унікальний для бізнесу?",
+            ),
+            answer: L(
+              "If competitors could buy the same stack and look identical, it is not. If your operators invent workarounds every week, the tool is fighting the business.",
+              "Якщо конкуренти можуть купити той самий стек і виглядати так само — ні. Якщо оператори щотижня вигадують обхідні шляхи — інструмент воює з бізнесом.",
+            ),
+          },
         ],
       },
     ],
