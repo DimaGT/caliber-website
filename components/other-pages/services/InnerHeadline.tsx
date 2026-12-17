@@ -33,15 +33,10 @@ export default function InnerHeadline() {
                       }}
                     >
                       <AutoplayLoopVideo
-                        poster="video/1280x720_stone-geometry-banner.webp"
                         sources={[
                           {
                             type: "video/mp4",
-                            src: "video/1280x720_stone-geometry.mp4",
-                          },
-                          {
-                            type: "video/webm",
-                            src: "video/1280x720_stone-geometry.webm",
+                            src: "/video/neon_main.mp4",
                           },
                         ]}
                       />
