@@ -1,0 +1,604 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "pages": {
+      "local": {
+        "screenshots": {
+          "top": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-desktop-local-top.png",
+          "full": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-desktop-local-full.png",
+          "services": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-desktop-local-services.png",
+          "works": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-desktop-local-works.png"
+        },
+        "headings": {
+          "h1": [
+            "Розробка сайтів, додатків і цифрових систем в Івано-Франківську"
+          ],
+          "h2": [
+            "Web. Mobile. Hardware.",
+            "Роботи Caliber Systems",
+            "Від ідеї до запуску",
+            "Працюємо з Івано-Франківська — співпрацюємо по всій Україні",
+            "Маєте ідею або задачу?"
+          ],
+          "h3": [
+            "Web",
+            "Mobile",
+            "Hardware / IoT"
+          ]
+        },
+        "ctas": [
+          {
+            "text": "Почати проєкт",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "/ 06Контакти",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "Контакти",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "Обговорити проєкт",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "Обговорити проєкт",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "Контакти",
+            "href": "/uk/contact"
+          }
+        ],
+        "services": [
+          {
+            "text": "Веб-системи",
+            "href": "/uk/services/web-systems"
+          },
+          {
+            "text": "Мобільні продукти",
+            "href": "/uk/services/mobile-products"
+          },
+          {
+            "text": "Hardware та IoT",
+            "href": "/uk/services/hardware-iot"
+          }
+        ],
+        "projects": [
+          {
+            "text": "",
+            "href": "https://www.bluenile.com/"
+          },
+          {
+            "text": "Blue Nile Jewelry",
+            "href": "https://www.bluenile.com/"
+          },
+          {
+            "text": "",
+            "href": "https://quechua-lookbook.com/ss25/"
+          },
+          {
+            "text": "Quechua Lookbook",
+            "href": "https://quechua-lookbook.com/ss25/"
+          },
+          {
+            "text": "",
+            "href": "https://www.wuvo.ai/?is_beta=wuvo"
+          },
+          {
+            "text": "Wuvo Health Coach",
+            "href": "https://www.wuvo.ai/?is_beta=wuvo"
+          }
+        ],
+        "overflow": {
+          "scrollW": 1440,
+          "clientW": 1440,
+          "hasHScroll": false,
+          "overflowing": [
+            {
+              "tag": "div",
+              "cls": "mxd-cursor__image",
+              "left": -180,
+              "right": 180
+            },
+            {
+              "tag": "div",
+              "cls": "menu-media__wrapper",
+              "left": -115,
+              "right": 691
+            },
+            {
+              "tag": "video",
+              "cls": "",
+              "left": -115,
+              "right": 691
+            }
+          ]
+        },
+        "focus": {
+          "tabStopsSample": [
+            {
+              "tag": "a",
+              "text": "Усі роботи",
+              "href": "/uk/works",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "",
+              "href": "https://www.bluenile.com/",
+              "outline": "none 0px rgb(0, 0, 238)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Blue Nile Jewelry",
+              "href": "https://www.bluenile.com/",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "",
+              "href": "https://quechua-lookbook.com/ss25/",
+              "outline": "none 0px rgb(0, 0, 238)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Quechua Lookbook",
+              "href": "https://quechua-lookbook.com/ss25/",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "",
+              "href": "https://www.wuvo.ai/?is_beta=wuvo",
+              "outline": "none 0px rgb(0, 0, 238)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Wuvo Health Coach",
+              "href": "https://www.wuvo.ai/?is_beta=wuvo",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Обговорити проєкт",
+              "href": "/uk/contact",
+              "outline": "none 0px rgb(255, 59, 0)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Головна",
+              "href": "/uk",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Про нас",
+              "href": "/uk/about",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Системи",
+              "href": "/uk/works",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Послуги",
+              "href": "/uk/services",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            }
+          ],
+          "focusIndicatorCount": 0,
+          "totalUseful": 24
+        },
+        "servicesY": 1330.578125
+      },
+      "contact": {
+        "ok": true,
+        "status": 200,
+        "screenshot": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-desktop-contact.png"
+      },
+      "home": {
+        "teaser": {
+          "found": true,
+          "text": "Розробка в Івано-Франківську",
+          "href": "/uk/website-development-ivano-frankivsk",
+          "heading": "Розробляємо цифрові продукти для бізнесу по всій Україні"
+        },
+        "overflow": {
+          "scrollW": 1440,
+          "clientW": 1440,
+          "hasHScroll": false,
+          "overflowing": [
+            {
+              "tag": "div",
+              "cls": "mxd-cursor__image",
+              "left": -180,
+              "right": 180
+            },
+            {
+              "tag": "div",
+              "cls": "menu-media__wrapper",
+              "left": -115,
+              "right": 691
+            },
+            {
+              "tag": "video",
+              "cls": "",
+              "left": -115,
+              "right": 691
+            }
+          ]
+        },
+        "screenshots": {
+          "top": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-desktop-home-top.png",
+          "teaser": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-desktop-home-teaser.png"
+        }
+      }
+    },
+    "projectChecks": [
+      {
+        "text": "",
+        "href": "https://www.bluenile.com/",
+        "status": 403
+      },
+      {
+        "text": "Blue Nile Jewelry",
+        "href": "https://www.bluenile.com/",
+        "status": 403
+      },
+      {
+        "text": "",
+        "href": "https://quechua-lookbook.com/ss25/",
+        "status": 200
+      },
+      {
+        "text": "Quechua Lookbook",
+        "href": "https://quechua-lookbook.com/ss25/",
+        "status": 200
+      },
+      {
+        "text": "",
+        "href": "https://www.wuvo.ai/?is_beta=wuvo",
+        "status": 200
+      },
+      {
+        "text": "Wuvo Health Coach",
+        "href": "https://www.wuvo.ai/?is_beta=wuvo",
+        "status": 200
+      }
+    ]
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "pages": {
+      "local": {
+        "screenshots": {
+          "top": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-mobile-local-top.png",
+          "full": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-mobile-local-full.png",
+          "services": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-mobile-local-services.png",
+          "works": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-mobile-local-works.png"
+        },
+        "headings": {
+          "h1": [
+            "Розробка сайтів, додатків і цифрових систем в Івано-Франківську"
+          ],
+          "h2": [
+            "Web. Mobile. Hardware.",
+            "Роботи Caliber Systems",
+            "Від ідеї до запуску",
+            "Працюємо з Івано-Франківська — співпрацюємо по всій Україні",
+            "Маєте ідею або задачу?"
+          ],
+          "h3": [
+            "Web",
+            "Mobile",
+            "Hardware / IoT"
+          ]
+        },
+        "ctas": [
+          {
+            "text": "Почати проєкт",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "/ 06Контакти",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "Контакти",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "Обговорити проєкт",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "Обговорити проєкт",
+            "href": "/uk/contact"
+          },
+          {
+            "text": "Контакти",
+            "href": "/uk/contact"
+          }
+        ],
+        "services": [
+          {
+            "text": "Веб-системи",
+            "href": "/uk/services/web-systems"
+          },
+          {
+            "text": "Мобільні продукти",
+            "href": "/uk/services/mobile-products"
+          },
+          {
+            "text": "Hardware та IoT",
+            "href": "/uk/services/hardware-iot"
+          }
+        ],
+        "projects": [
+          {
+            "text": "",
+            "href": "https://www.bluenile.com/"
+          },
+          {
+            "text": "Blue Nile Jewelry",
+            "href": "https://www.bluenile.com/"
+          },
+          {
+            "text": "",
+            "href": "https://quechua-lookbook.com/ss25/"
+          },
+          {
+            "text": "Quechua Lookbook",
+            "href": "https://quechua-lookbook.com/ss25/"
+          },
+          {
+            "text": "",
+            "href": "https://www.wuvo.ai/?is_beta=wuvo"
+          },
+          {
+            "text": "Wuvo Health Coach",
+            "href": "https://www.wuvo.ai/?is_beta=wuvo"
+          }
+        ],
+        "overflow": {
+          "scrollW": 390,
+          "clientW": 390,
+          "hasHScroll": false,
+          "overflowing": [
+            {
+              "tag": "div",
+              "cls": "mxd-cursor__image",
+              "left": -180,
+              "right": 180
+            }
+          ]
+        },
+        "focus": {
+          "tabStopsSample": [
+            {
+              "tag": "a",
+              "text": "Усі роботи",
+              "href": "/uk/works",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "",
+              "href": "https://www.bluenile.com/",
+              "outline": "none 0px rgb(0, 0, 238)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Blue Nile Jewelry",
+              "href": "https://www.bluenile.com/",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "",
+              "href": "https://quechua-lookbook.com/ss25/",
+              "outline": "none 0px rgb(0, 0, 238)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Quechua Lookbook",
+              "href": "https://quechua-lookbook.com/ss25/",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "",
+              "href": "https://www.wuvo.ai/?is_beta=wuvo",
+              "outline": "none 0px rgb(0, 0, 238)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Wuvo Health Coach",
+              "href": "https://www.wuvo.ai/?is_beta=wuvo",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Обговорити проєкт",
+              "href": "/uk/contact",
+              "outline": "none 0px rgb(255, 59, 0)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Головна",
+              "href": "/uk",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Про нас",
+              "href": "/uk/about",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Системи",
+              "href": "/uk/works",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            },
+            {
+              "tag": "a",
+              "text": "Послуги",
+              "href": "/uk/services",
+              "outline": "none 0px rgb(255, 255, 255)",
+              "boxShadow": "none",
+              "outlineOffset": "1px",
+              "visible": true
+            }
+          ],
+          "focusIndicatorCount": 0,
+          "totalUseful": 24
+        },
+        "servicesY": 1240.71875
+      },
+      "contact": {
+        "ok": true,
+        "status": 200,
+        "screenshot": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-mobile-contact.png"
+      },
+      "home": {
+        "teaser": {
+          "found": true,
+          "text": "Розробка в Івано-Франківську",
+          "href": "/uk/website-development-ivano-frankivsk",
+          "heading": "Розробляємо цифрові продукти для бізнесу по всій Україні"
+        },
+        "overflow": {
+          "scrollW": 390,
+          "clientW": 390,
+          "hasHScroll": false,
+          "overflowing": [
+            {
+              "tag": "div",
+              "cls": "mxd-cursor__image",
+              "left": -180,
+              "right": 180
+            }
+          ]
+        },
+        "screenshots": {
+          "top": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-mobile-home-top.png",
+          "teaser": "/Users/caliber/Home/Projects/Caliber-Website/azurio/.qa-screenshots/pw-mobile-home-teaser.png"
+        }
+      }
+    },
+    "projectChecks": [
+      {
+        "text": "",
+        "href": "https://www.bluenile.com/",
+        "status": 403
+      },
+      {
+        "text": "Blue Nile Jewelry",
+        "href": "https://www.bluenile.com/",
+        "status": 403
+      },
+      {
+        "text": "",
+        "href": "https://quechua-lookbook.com/ss25/",
+        "status": 200
+      },
+      {
+        "text": "Quechua Lookbook",
+        "href": "https://quechua-lookbook.com/ss25/",
+        "status": 200
+      },
+      {
+        "text": "",
+        "href": "https://www.wuvo.ai/?is_beta=wuvo",
+        "status": 200
+      },
+      {
+        "text": "Wuvo Health Coach",
+        "href": "https://www.wuvo.ai/?is_beta=wuvo",
+        "status": 200
+      }
+    ]
+  }
+}

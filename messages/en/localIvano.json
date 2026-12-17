@@ -5,40 +5,74 @@
     "keywords": "software development, Caliber Systems"
   },
   "hero": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Ivano-Frankivsk",
     "titleLine1": "Website, app, and digital systems development",
     "titleLine2": "",
     "lead": "",
     "leadGeo": "",
     "ctaPrimary": "Start a project",
-    "ctaSecondary": "See our work"
+    "ctaSecondary": "See our work",
+    "imageAlt": "Caliber Systems",
+    "tags": {
+      "web": "Web",
+      "mobile": "Mobile",
+      "hardware": "Hardware / IoT",
+      "saas": "SaaS",
+      "systems": "Systems"
+    }
   },
   "services": {
-    "title": "Web. Mobile. Hardware.",
-    "web": { "title": "Web", "text": "", "link": "" },
-    "mobile": { "title": "Mobile", "text": "", "link": "" },
-    "hardware": { "title": "Hardware / IoT", "text": "", "link": "" },
+    "number": "S/01",
+    "titleLine1": "Web. Mobile.",
+    "titleLine2": "Hardware.",
+    "cursor": "Services",
+    "web": {
+      "number": "[01]",
+      "title": "Web",
+      "text": ""
+    },
+    "mobile": {
+      "number": "[02]",
+      "title": "Mobile",
+      "text": ""
+    },
+    "hardware": {
+      "number": "[03]",
+      "title": "Hardware / IoT",
+      "text": ""
+    },
     "connector": ""
   },
   "works": {
-    "title": "",
-    "all": "",
-    "cursor": ""
+    "number": "W/02",
+    "titleLine1": "Works",
+    "titleLine2": "Caliber Systems",
+    "cursor": "All systems",
+    "viewSystem": "View system",
+    "viewAll": "View all systems",
+    "archive": "Project archive",
+    "allSystemsCursor": "Archive"
   },
   "process": {
-    "title": "",
+    "number": "P/03",
+    "titleLine1": "From idea",
+    "titleLine2": "to launch",
+    "cursor": "Process",
     "text": ""
   },
   "geo": {
-    "title": "",
+    "number": "G/04",
+    "titleLine1": "From Ivano-Frankivsk —",
+    "titleLine2": "across Ukraine",
+    "cursor": "Geography",
     "text": ""
   },
-  "cta": {
-    "title": "",
-    "text": "",
-    "button": ""
-  },
   "homeTeaser": {
-    "title": "",
+    "number": "UA/01",
+    "titleLine1": "Digital products",
+    "titleLine2": "across Ukraine",
+    "cursor": "Local page",
     "text": "",
     "link": ""
   }

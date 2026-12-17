@@ -1,3 +1,5 @@
+import BlogPreview from "@/components/home/BlogPreview";
+import CTA from "@/components/home/CTA";
 import IvanoFrankivskLanding from "@/components/local/IvanoFrankivskLanding";
 import { pageMetadata } from "@/i18n/metadata";
 import { Metadata } from "next";
@@ -32,8 +34,10 @@ export default async function IvanoFrankivskPage({ params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <div className="mxd-page-content inner-page-content caliber-local-ivano">
+    <div className="mxd-page-content inner-page-content">
       <IvanoFrankivskLanding />
+      <BlogPreview />
+      <CTA />
     </div>
   );
 }
